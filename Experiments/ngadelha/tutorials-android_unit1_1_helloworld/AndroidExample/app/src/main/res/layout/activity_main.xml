@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".MainActivity"
-    android:background="#06F211">
+    android:background="#F0EE06">
 
     <TextView
         android:id="@+id/main_msg_txt"

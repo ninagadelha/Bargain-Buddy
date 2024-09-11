@@ -13,8 +13,8 @@ import org.w3c.dom.Text;
 public class MainActivity extends AppCompatActivity {
 
     private TextView messageText;   // define message textview variable
-    private TextView messageText2;  //testing 2
-    private TextView messageText3;  //testing 3
+    private TextView messageText2;  // another text variable
+    private TextView messageText3;  // another text variable
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
