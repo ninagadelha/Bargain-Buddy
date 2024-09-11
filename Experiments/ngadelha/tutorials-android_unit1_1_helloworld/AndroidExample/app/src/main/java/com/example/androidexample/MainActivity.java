@@ -16,7 +16,6 @@ public class MainActivity extends AppCompatActivity {
     private TextView messageText2;  // another text variable
     private TextView messageText3;  // another text variable
 
-    //This is a test
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
