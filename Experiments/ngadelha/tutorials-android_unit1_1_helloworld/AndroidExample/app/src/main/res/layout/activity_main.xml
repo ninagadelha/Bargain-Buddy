@@ -14,9 +14,11 @@
         android:layout_gravity="end"
         android:layout_marginTop="100dp"
         android:layout_marginBottom="50dp"
-        android:text="cvbvcbcv"
+        android:text="I edited this text"
         android:textColor="#FF0019"
-        android:textSize="25dp"></TextView>
+        android:textSize="25dp">
+
+    </TextView>
 
     <TextView
         android:id="@+id/third_msg_txt"
@@ -25,9 +27,11 @@
         android:layout_gravity="center"
         android:layout_marginTop="100dp"
         android:layout_marginBottom="50dp"
-        android:text="xcvbb"
+        android:text="And added this text"
         android:textColor="#082BE7"
-        android:textSize="45dp"></TextView>
+        android:textSize="45dp">
+
+    </TextView>
 
     <TextView
         android:id="@+id/sub_msg_txt"
@@ -36,9 +40,11 @@
         android:layout_gravity="start"
         android:layout_marginTop="170dp"
         android:layout_marginBottom="50dp"
-        android:text="fgfdgd"
+        android:text="Aswell as this text"
         android:textColor="#673AB7"
         android:textSize="80dp"
-        android:visibility="visible"></TextView>
+        android:visibility="visible">
+
+    </TextView>
 
 </androidx.appcompat.widget.LinearLayoutCompat>

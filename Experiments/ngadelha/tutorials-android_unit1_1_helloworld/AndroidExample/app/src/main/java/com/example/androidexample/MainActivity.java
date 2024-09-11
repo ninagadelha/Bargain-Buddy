@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
         messageText2 = findViewById(R.id.sub_msg_txt);       //created a new ID tag for the second text
         messageText2.setText("Aswell as this text");         // and connected it in the Main activity XML
 
-        messageText3 = findViewById(R.id.third_msg_txt);
-        messageText3.setText("And added this text");
+        messageText3 = findViewById(R.id.third_msg_txt);    //created a new ID tag for the third text
+        messageText3.setText("And added this text");        // and connected it in the Main activity XML
     }
 }
