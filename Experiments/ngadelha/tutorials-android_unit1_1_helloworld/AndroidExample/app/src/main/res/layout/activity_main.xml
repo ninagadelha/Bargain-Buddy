@@ -28,7 +28,7 @@
         android:layout_marginTop="100dp"
         android:layout_marginBottom="50dp"
         android:text="And added this text"
-        android:textColor="#082BE7"
+        android:textColor="#082BE6"
         android:textSize="45dp">
 
     </TextView>
