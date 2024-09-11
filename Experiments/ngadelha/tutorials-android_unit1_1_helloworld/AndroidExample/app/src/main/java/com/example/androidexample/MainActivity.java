@@ -13,6 +13,8 @@ import org.w3c.dom.Text;
 public class MainActivity extends AppCompatActivity {
 
     private TextView messageText;   // define message textview variable
+    private TextView messageText2;
+    private TextView messageText3;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,7 +25,10 @@ public class MainActivity extends AppCompatActivity {
         messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
         messageText.setText("I edited this text");
 
-        messageText = findViewById(R.id.sub_msg_txt);       //created a new ID tag for the second text
-        messageText.setText("And added this text");         // and connected it in the Main activity XML
+        messageText2 = findViewById(R.id.sub_msg_txt);       //created a new ID tag for the second text
+        messageText2.setText("Aswell as this text");         // and connected it in the Main activity XML
+
+        messageText3 = findViewById(R.id.third_msg_txt);
+        messageText3.setText("And added this text");
     }
 }
