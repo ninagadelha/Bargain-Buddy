@@ -38,7 +38,7 @@ public class ProductController {
     // in this case because of @ResponseBody
     // Note: To CREATE we use POST method
     @PostMapping("/product")
-    public  String createProduct(@RequestBody Product product) {
+    public String createProduct(@RequestBody Product product) {
         System.out.println(product);
         productList.put(product.getProduct(), product);
         return "New product "+ product.getProduct() + " Saved";
@@ -50,9 +50,9 @@ public class ProductController {
     // springboot automatically converts Person to JSON format when we return it
     // in this case because of @ResponseBody
     // Note: To READ we use GET method
-    @GetMapping("/people/{firstName}")
-    public Person getPerson(@PathVariable String firstName) {
-        Person p = peopleList.get(firstName);
+    @GetMapping("/product/{product}")
+    public Product getProduct(@PathVariable String product) {
+        Product p = productList.get(product);
         return p;
     }
 
@@ -63,10 +63,10 @@ public class ProductController {
     // Here we are returning what we sent to the method
     // in this case because of @ResponseBody
     // Note: To UPDATE we use PUT method
-    @PutMapping("/people/{firstName}")
-    public Person updatePerson(@PathVariable String firstName, @RequestBody Person p) {
-        peopleList.replace(firstName, p);
-        return peopleList.get(firstName);
+    @PutMapping("/product/{product}")
+    public Product updateProduct(@PathVariable String product, @RequestBody Product p) {
+        productList.replace(product, p);
+        return productList.get(product);
     }
 
     // THIS IS THE DELETE OPERATION
@@ -75,10 +75,10 @@ public class ProductController {
     // in this case because of @ResponseBody
     // Note: To DELETE we use delete method
     
-    @DeleteMapping("/people/{firstName}")
-    public HashMap<String, Person> deletePerson(@PathVariable String firstName) {
-        peopleList.remove(firstName);
-        return peopleList;
+    @DeleteMapping("/product/{product}")
+    public HashMap<Object, Product> deleteProduct(@PathVariable String product) {
+        productList.remove(product);
+        return productList;
     }
 }
 
