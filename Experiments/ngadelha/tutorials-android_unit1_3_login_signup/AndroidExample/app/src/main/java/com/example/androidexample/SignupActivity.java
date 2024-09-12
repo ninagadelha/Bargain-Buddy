@@ -50,18 +50,23 @@ public class SignupActivity extends AppCompatActivity {
                 String password = passwordEditText.getText().toString();
                 String confirm = confirmEditText.getText().toString();
 
-                if (password.equals(confirm)){
-                    Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
-                }
-                else {
+                if(!password.equals(confirm)) {
                     Toast.makeText(getApplicationContext(), "Password don't match", Toast.LENGTH_LONG).show();
                 }
-                if(password.length() <= 5 && confirm.length() <= 5){
+                else if(password.length() <= 5 && confirm.length() <= 5){
                     Toast.makeText(getApplicationContext(), "Please enter a stronger password",Toast.LENGTH_LONG).show();
                 }
-                if(password.equals(username)){
+                else if(password.equals(username)){
                     Toast.makeText(getApplicationContext(), "Your username and password should not be the same",Toast.LENGTH_LONG).show();
                 }
+                else if (password.equals(confirm)){
+                    Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
+                    Intent intent = new Intent(SignupActivity.this, MainActivity.class);
+                    intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
+                    intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
+                    startActivity(intent);  // go to MainActivity with the key-value data
+                }
+
             }
         });
     }
