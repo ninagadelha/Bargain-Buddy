@@ -45,6 +45,12 @@ public class LoginActivity extends AppCompatActivity {
                 if(username.equals("ngadelha")){
                     Toast.makeText(getApplicationContext(), "Hey! That's me!", Toast.LENGTH_LONG).show();
                 }
+                else if (username.equals("smitra")){
+                    Toast.makeText(getApplicationContext(), "That's not your login...", Toast.LENGTH_LONG).show();
+
+                    Intent intent1 = new Intent(LoginActivity.this, MainActivity.class);
+                    startActivity(intent1);  // go to SignupActivity
+                }
             }
         });
 
