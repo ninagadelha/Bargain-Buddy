@@ -20,21 +20,19 @@
 
     <Button
         android:id="@+id/counter_increase_btn"
-        android:layout_width="250dp"
+        android:layout_width="150dp"
         android:layout_height="80dp"
         android:layout_gravity="center"
         android:layout_marginTop="100dp"
-        android:text="Increase">
-    </Button>
+        android:text="add 5"></Button>
 
     <Button
         android:id="@+id/counter_decrease_btn"
-        android:layout_width="250dp"
+        android:layout_width="150dp"
         android:layout_height="80dp"
         android:layout_gravity="center"
         android:layout_marginTop="10dp"
-        android:text="Decrease">
-    </Button>
+        android:text="divide by 2"></Button>
 
     <Button
         android:id="@+id/counter_back_btn"

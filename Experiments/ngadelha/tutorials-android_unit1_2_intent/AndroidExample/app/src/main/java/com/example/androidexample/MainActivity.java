@@ -53,6 +53,11 @@ public class MainActivity extends AppCompatActivity {
     public void updateText(View view){
         messageText.setText("I told you not to press it!");
     }
+
+    public void updateText2(View view){
+        messageText.setText("Nice job!");
+    }
+
 }
 
 //Theme.Material3.DayNight.NoActionBar
