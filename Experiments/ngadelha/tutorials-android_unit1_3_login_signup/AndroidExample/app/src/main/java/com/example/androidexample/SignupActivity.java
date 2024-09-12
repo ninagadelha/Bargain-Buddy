@@ -56,6 +56,12 @@ public class SignupActivity extends AppCompatActivity {
                 else {
                     Toast.makeText(getApplicationContext(), "Password don't match", Toast.LENGTH_LONG).show();
                 }
+                if(password.length() <= 5 && confirm.length() <= 5){
+                    Toast.makeText(getApplicationContext(), "Please enter a stronger password",Toast.LENGTH_LONG).show();
+                }
+                if(password.equals(username)){
+                    Toast.makeText(getApplicationContext(), "Your username and password should not be the same",Toast.LENGTH_LONG).show();
+                }
             }
         });
     }
