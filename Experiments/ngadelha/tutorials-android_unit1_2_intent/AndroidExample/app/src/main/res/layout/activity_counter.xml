@@ -24,7 +24,8 @@
         android:layout_height="80dp"
         android:layout_gravity="center"
         android:layout_marginTop="100dp"
-        android:text="add 5"></Button>
+        android:text="add 5">
+    </Button>
 
     <Button
         android:id="@+id/counter_decrease_btn"
@@ -32,7 +33,17 @@
         android:layout_height="80dp"
         android:layout_gravity="center"
         android:layout_marginTop="10dp"
-        android:text="divide by 2"></Button>
+        android:text="divide by 2">
+    </Button>
+
+    <Button
+        android:id="@+id/reset_button"
+        android:layout_width="150dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="50dp"
+        android:text="reset">
+    </Button>
 
     <Button
         android:id="@+id/counter_back_btn"
@@ -40,8 +51,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
-        android:text="Back to Main" >
-
+        android:text="Exit" >
     </Button>
 
 </androidx.appcompat.widget.LinearLayoutCompat>

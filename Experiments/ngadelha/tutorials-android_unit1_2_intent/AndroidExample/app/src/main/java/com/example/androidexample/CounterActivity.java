@@ -14,6 +14,7 @@ public class CounterActivity extends AppCompatActivity {
     private Button increaseBtn; // define increase button variable
     private Button decreaseBtn; // define decrease button variable
     private Button backBtn;     // define back button variable
+    private Button reset;
 
     private int counter = 0;    // counter variable
 
@@ -27,6 +28,7 @@ public class CounterActivity extends AppCompatActivity {
         increaseBtn = findViewById(R.id.counter_increase_btn);
         decreaseBtn = findViewById(R.id.counter_decrease_btn);
         backBtn = findViewById(R.id.counter_back_btn);
+        reset = findViewById(R.id.reset_button);
 
         /* when increase btn is pressed, counter++, reset number textview */
         increaseBtn.setOnClickListener(new View.OnClickListener() {
@@ -41,6 +43,13 @@ public class CounterActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 numberTxt.setText(String.valueOf(counter = counter/2));
+            }
+        });
+
+        reset.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                numberTxt.setText(String.valueOf(counter = 0));
             }
         });
 
