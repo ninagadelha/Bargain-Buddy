@@ -59,11 +59,7 @@ public class RetailerController {
         int quantity = productDatabase.getOrDefault(product, 0);
         productDatabase.put(product, quantity + 1);
 
-        if (quantity == 0) {
-            return "New product added: " + product.getBrand() + " " + product.getProduct();
-        } else {
-            return "Product quantity increased: " + product.getBrand() + " " + product.getProduct();
-        }
+        return "Product quantity increased: " + product.getBrand() + " " + product.getProduct();
     }
 
     // THIS IS THE READ OPERATION
@@ -80,7 +76,8 @@ public class RetailerController {
         while (collection.hasNext()) {
             Product temp = collection.next();
             //If name matches then add product to returned list
-            if ((temp.getProduct().compareTo(productDescription) == 0 || temp.getBrand().compareTo(productDescription) == 0)) {
+            if ((temp.getProduct().compareTo(productDescription) == 0 || temp.getBrand().compareTo(productDescription) == 0)
+                    && productDatabase.get(temp) != 0) {
                 list.add(temp);
             }
         }

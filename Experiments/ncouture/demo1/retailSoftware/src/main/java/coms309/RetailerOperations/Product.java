@@ -1,6 +1,8 @@
 package coms309.RetailerOperations;
 
 
+import java.util.Objects;
+
 /**
  * Provides the Definition/Structure for a product.
  *
@@ -73,6 +75,21 @@ public class Product {
                 + product + " costs "
                 + price + " and weighs "
                 + netWeight;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        //check class
+        if (this == obj) return true;
+        if (obj == null || obj.getClass() != this.getClass()) return false;
+        Product product = (Product) obj;
+        return Objects.equals(brand, product.brand) && Objects.equals(this.product, product.product);
+    }
+
+    //Ensures same product are hashed to same bucket
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.brand, this.product);
     }
 
 }
