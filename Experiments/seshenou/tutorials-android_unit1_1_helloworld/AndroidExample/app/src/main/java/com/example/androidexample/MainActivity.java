@@ -13,7 +13,8 @@ import org.w3c.dom.Text;
 public class MainActivity extends AppCompatActivity {
 
     private TextView messageText;   // define message textview variable
-
+    private TextView nextMessageText;
+    private TextView nextNextmessageText;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -21,6 +22,11 @@ public class MainActivity extends AppCompatActivity {
 
         /* initialize UI elements */
         messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
-        messageText.setText("Hellogido World");
+        messageText.setText("This screen is a sandbox");
+        messageText.setFocusable(true);
+        messageText.setFontFeatureSettings("Times New Roman");
+
+        nextMessageText = findViewById(R.id.sec_main_msg_txt);
+
     }
 }
