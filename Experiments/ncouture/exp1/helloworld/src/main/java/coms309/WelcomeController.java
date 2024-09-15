@@ -14,8 +14,8 @@ class WelcomeController {
 
     @GetMapping("/description")
     public String courseDescription() {
-        return "This is COMS 309, a class where you work" +
-                "on a group project with 3 other people, 2" +
+        return "This is COMS 309, a class where you work " +
+                "on a group project with 3 other people, 2 " +
                 "on frontend and one on backend.";
     }
 
