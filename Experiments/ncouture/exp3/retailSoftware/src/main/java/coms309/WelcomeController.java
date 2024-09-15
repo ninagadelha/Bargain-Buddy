@@ -16,6 +16,6 @@ class WelcomeController {
     public String welcome() {
         return "Hello to your operation software. Here are some of the things I can do: \n" +
                 "Add and keep track of products in your inventory. \n" +
-                "Search and sort goods based on price, brand name, or name";
+                "Search and sort goods based on name";
     }
 }
