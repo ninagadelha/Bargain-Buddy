@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
             messageText.setText("Intent Example");
         } else {
             String number = extras.getString("NUM");  // this will come from LoginActivity
-            messageText.setText("The number was " + number);
+            messageText.setText("The number was " + number + "! You have " + number + " points." );
         }
 
         /* click listener on counter button pressed */
