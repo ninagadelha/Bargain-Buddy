@@ -38,7 +38,7 @@ public class SignupActivity extends AppCompatActivity {
                 /* when login button is pressed, use intent to switch to Login Activity */
                 Intent intent = new Intent(SignupActivity.this, LoginActivity.class);
                 startActivity(intent);  // go to LoginActivity
-                
+
             }
 
 
