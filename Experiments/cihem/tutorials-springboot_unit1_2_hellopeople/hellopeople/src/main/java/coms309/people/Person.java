@@ -17,11 +17,13 @@ public class Person {
 
     private String telephone;
 
+    private Product products;
+
     public Person(){
         
     }
 
-    public Person(String firstName, String lastName, String address, String telephone){
+    public Person(String firstName, String lastName, String address, String telephone , Product products) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;

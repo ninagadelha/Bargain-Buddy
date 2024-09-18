@@ -17,6 +17,8 @@ public class ProductController {
     // Springboot system.
     HashMap<Object, Product> productList = new  HashMap<>();
 
+    private double total;
+
     //CRUDL (create/read/update/delete/list)
     // use POST, GET, PUT, DELETE, GET methods for CRUDL
 
@@ -41,7 +43,8 @@ public class ProductController {
     public String createProduct(@RequestBody Product product) {
         System.out.println(product);
         productList.put(product.getProduct(), product);
-        return "New product "+ product.getProduct() + " Saved";
+        total += product.getPrice();
+        return "New product "+ product.getProduct() + " Saved.\nCart total = $" + total;
     }
 
     // THIS IS THE READ OPERATION
@@ -51,7 +54,7 @@ public class ProductController {
     // in this case because of @ResponseBody
     // Note: To READ we use GET method
     @GetMapping("/product/{product}")
-    public Product getProduct(@PathVariable String product) {
+    public Product getProduct(@PathVariable Product product) {
         Product p = productList.get(product);
         return p;
     }
@@ -64,7 +67,9 @@ public class ProductController {
     // in this case because of @ResponseBody
     // Note: To UPDATE we use PUT method
     @PutMapping("/product/{product}")
-    public Product updateProduct(@PathVariable String product, @RequestBody Product p) {
+    public Product updateProduct(@PathVariable Product product, @RequestBody Product p) {
+        total -= product.getPrice();
+        total += p.getPrice();
         productList.replace(product, p);
         return productList.get(product);
     }
@@ -76,7 +81,8 @@ public class ProductController {
     // Note: To DELETE we use delete method
     
     @DeleteMapping("/product/{product}")
-    public HashMap<Object, Product> deleteProduct(@PathVariable String product) {
+    public HashMap<Object, Product> deleteProduct(@PathVariable Product product) {
+        total -= product.getPrice();
         productList.remove(product);
         return productList;
     }
