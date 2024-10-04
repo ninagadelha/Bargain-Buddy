@@ -1,4 +1,4 @@
-package onetoone.Relationship;
+package application.Relationship;
 
 //I think there may be a better way to fully model a friendship
 //Decide what to do with things like denied friend request, etc.

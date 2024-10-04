@@ -1,8 +1,8 @@
-package onetoone.Relationship;
+package application.Relationship;
 
 //Not sure if all of these necessary but some included in tutorials
 import jakarta.persistence.*;
-import onetoone.Users.User;
+import application.Users.User;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,7 +30,7 @@ public class Relationship{
     //vs cascade type (none vs all)
 
     //Cascade type unclear as of now
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "userTwo_id")
     private User userTwo;
 
