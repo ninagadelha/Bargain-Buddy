@@ -4,65 +4,67 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView messageText;   // define message textview variable
-    private TextView usernameText;  // define username textview variable
-    private Button loginButton;     // define login button variable
-    private Button signupButton;    // define signup button variable
-    private ImageView canvasLogo;
+    EditText userEmail, userPassword;
+    TextView signinBtn, signupBtn;
+    String email, password;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);             // link to Main activity XML
+        setContentView(R.layout.activity_signup2);
 
-        /* initialize UI elements */
-        messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
-        usernameText = findViewById(R.id.main_username_txt);// link to username textview in the Main activity XML
-        loginButton = findViewById(R.id.main_login_btn);    // link to login button in the Main activity XML
-        signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Main activity XML
-        canvasLogo = findViewById(R.id.canvas);
+        userEmail = findViewById(R.id.emailtext);
+        userPassword = findViewById(R.id.passwordtext);
+        signinBtn = findViewById(R.id.login);
+        signupBtn = findViewById(R.id.signup);
 
-        /* extract data passed into this activity from another activity */
-        Bundle extras = getIntent().getExtras();
-        if(extras == null) {
-            messageText.setText("Signup to Bargain Buddy!");
-            usernameText.setVisibility(View.INVISIBLE);             // set username text invisible initially
-        } else {
-            messageText.setText("Welcome to Bargain Buddy!");
-            usernameText.setText(extras.getString("USERNAME")); // this will come from LoginActivity
-            loginButton.setVisibility(View.INVISIBLE);              // set login button invisible
-            signupButton.setVisibility(View.INVISIBLE);             // set signup button invisible
-        }
-
-        /* click listener on login button pressed */
-        loginButton.setOnClickListener(new View.OnClickListener() {
+        signinBtn.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
+            public void onClick(View view) {
+                email = userEmail.getText().toString().trim();
+                password = userPassword.getText().toString().trim();
+                if (TextUtils.isEmpty(email)) {
+                    userEmail.setError("Please enter your email");
+                    userEmail.requestFocus();
+                    return;
+                }
+                if (TextUtils.isEmpty(password)) {
+                    userPassword.setError("Please enter your password");
+                    userPassword.requestFocus();
+                    return;
+                }
+                Signin();
+            }
+        });
 
-                /* when login button is pressed, use intent to switch to Login Activity */
-                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        signupBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(MainActivity.this, SignupActivity3.class);
                 startActivity(intent);
             }
         });
 
-        /* click listener on signup button pressed */
-        signupButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                /* when signup button is pressed, use intent to switch to Signup Activity */
-                Intent intent = new Intent(MainActivity.this, SignupActivity2.class);
-                startActivity(intent);
-            }
-        });
     }
+
+    private void Signin() {
+        Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
+        Intent intent = new Intent(MainActivity.this, SignupActivity2.class);
+//        intent.putExtra("USERNAME", email);
+//        intent.putExtra("PASSWORD", password);
+        startActivity(intent);
+    }
+
 }

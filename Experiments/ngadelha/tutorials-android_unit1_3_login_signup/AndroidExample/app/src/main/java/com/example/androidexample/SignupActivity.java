@@ -23,11 +23,11 @@ public class SignupActivity extends AppCompatActivity {
         setContentView(R.layout.activity_signup);
 
         /* initialize UI elements */
-        usernameEditText = findViewById(R.id.signup_username_edt);  // link to username edtext in the Signup activity XML
-        passwordEditText = findViewById(R.id.signup_password_edt);  // link to password edtext in the Signup activity XML
-        confirmEditText = findViewById(R.id.signup_confirm_edt);    // link to confirm edtext in the Signup activity XML
-        loginButton = findViewById(R.id.signup_login_btn);    // link to login button in the Signup activity XML
-        signupButton = findViewById(R.id.signup_signup_btn);  // link to signup button in the Signup activity XML
+//        usernameEditText = findViewById(R.id.signup_username_edt);  // link to username edtext in the Signup activity XML
+//        passwordEditText = findViewById(R.id.signup_password_edt);  // link to password edtext in the Signup activity XML
+//        confirmEditText = findViewById(R.id.signup_confirm_edt);    // link to confirm edtext in the Signup activity XML
+//        loginButton = findViewById(R.id.signup_login_btn);    // link to login button in the Signup activity XML
+//        signupButton = findViewById(R.id.signup_signup_btn);  // link to signup button in the Signup activity XML
 
         /* click listener on login button pressed */
         loginButton.setOnClickListener(new View.OnClickListener() {
