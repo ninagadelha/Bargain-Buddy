@@ -23,7 +23,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_signup2);
+        setContentView(R.layout.activity_main);
 
         userEmail = findViewById(R.id.emailtext);
         userPassword = findViewById(R.id.passwordtext);
@@ -52,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
         signupBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(MainActivity.this, SignupActivity3.class);
+                Intent intent = new Intent(MainActivity.this, SignupActivity2.class);
                 startActivity(intent);
             }
         });
@@ -62,8 +62,6 @@ public class MainActivity extends AppCompatActivity {
     private void Signin() {
         Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
         Intent intent = new Intent(MainActivity.this, SignupActivity2.class);
-//        intent.putExtra("USERNAME", email);
-//        intent.putExtra("PASSWORD", password);
         startActivity(intent);
     }
 

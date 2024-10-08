@@ -2,66 +2,29 @@ package com.example.androidexample;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class SignupActivity2 extends AppCompatActivity {
 
-    EditText userEmail, userPassword;
-    TextView signinBtn, signupBtn;
-    String email, password;
+    TextView messagesBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup2);
 
-        userEmail = findViewById(R.id.emailtext);
-        userPassword = findViewById(R.id.passwordtext);
-        signinBtn = findViewById(R.id.login);
-        signupBtn = findViewById(R.id.signup);
+        messagesBtn = findViewById(R.id.messages);
 
-        signinBtn.setOnClickListener(new View.OnClickListener() {
+        messagesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                email = userEmail.getText().toString().trim();
-                password = userPassword.getText().toString().trim();
-                if (TextUtils.isEmpty(email)) {
-                    userEmail.setError("Please enter your email");
-                    userEmail.requestFocus();
-                    return;
-                }
-                if (TextUtils.isEmpty(password)) {
-                    userPassword.setError("Please enter your password");
-                    userPassword.requestFocus();
-                    return;
-                }
-                 Signin();
+                Intent intent2 = new Intent(SignupActivity2.this, MessagingActivity.class);
+                startActivity(intent2);
             }
         });
-
-        signupBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(SignupActivity2.this, SignupActivity3.class);
-                startActivity(intent);
-            }
-        });
-
-    }
-
-    private void Signin() {
-        Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
-                    Intent intent = new Intent(SignupActivity2.this, LoginActivity.class);
-                    intent.putExtra("USERNAME", email);
-                    intent.putExtra("PASSWORD", password);
-                    startActivity(intent);
     }
 
 }
