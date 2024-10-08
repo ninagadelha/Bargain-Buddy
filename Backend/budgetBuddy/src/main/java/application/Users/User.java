@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 
 /**
  * 
- * @author Vivek Bengre
+ * @author Nate Couture and Caleb Hemmestead
  * 
  */ 
 
@@ -25,9 +25,6 @@ public class User {
     private String location;
     private int type;
     private String email;
-//    For now, keep these commented out as tables will not be set up immediately and these declarations are not finished
-//    private Settings settings;
-//    private Image image;
 
     /*
      * @OneToOne creates a relation between the current entity/table(Laptop) with the entity/table defined below it(User)
@@ -43,7 +40,9 @@ public class User {
         this.password = password;
         this.email = email;
         this.type = type;
+        this.location = "";
     }
+
     public User(){}
     // =============================== Getters and Setters for each field ================================== //
 
@@ -67,7 +66,7 @@ public class User {
         this.password = password;
     }
 
-    public String getPassword(String password){
+    public String getPassword(){
         return this.password;
     }
 

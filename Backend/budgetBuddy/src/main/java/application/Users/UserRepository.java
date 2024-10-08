@@ -7,6 +7,8 @@ import org.springframework.transaction.annotation.Transactional;
 public interface UserRepository extends JpaRepository<User, Long> {
     User findById(int id);
 
+    User findByName(String username);
+
     @Transactional
     void deleteByName(String username);
 }

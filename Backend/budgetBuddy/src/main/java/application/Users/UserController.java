@@ -33,21 +33,22 @@ public class UserController {
     @PostMapping(path = "/createUser")
     //How to make custom request body or do I even need one
     String createUser(@RequestBody User user){
-        if (user == null) {
+        if (user == null || (user.getName() == null || user.getPassword() == null) || user.getType() == 0 || user.getEmail() == null) {
+            //Will have to change to something like "Error in information"
             return failure;
         }
         userRepository.save(user);
         return success;
     }
 
-    @PutMapping("/users/{id}")
-    User updateUser(@PathVariable int id, @RequestBody User request){
-        User user = userRepository.findById(id);
-        if(user == null)
-            return null;
-        userRepository.save(request);
-        return userRepository.findById(id);
-    }   
+//    @PutMapping("/users/{id}")
+//    User updateUser(@PathVariable int id, @RequestBody User request){
+//        User user = userRepository.findById(id);
+//        if(user == null)
+//            return null;
+//        userRepository.save(request);
+//        return userRepository.findById(id);
+//    }
     
 //    @PutMapping("/users/{userId}/laptops/{laptopId}")
 //    String assignLaptopToUser(@PathVariable int userId,@PathVariable int laptopId){
@@ -62,14 +63,25 @@ public class UserController {
 //    }
 
     //Might want to make this stronger so username and password required
-    @DeleteMapping(path = "/users/{username}")
-    String deleteUser(@PathVariable String username){
+    @DeleteMapping(path = "/users/deleteUser")
+    String deleteUser(@RequestBody User user){
         //Delete relationships involving user from repository
         //Delete posts involving user from repository
         //Messages may still be visible so don't delete those
         //Delete comments involving user from repository
         //Delete user from repository
-        userRepository.deleteByName(username);
-        return success;
+        //Realistically probably not much need for error checking since api call isn't publicly available to app users
+        if (user == null) {
+            return failure;
+        }
+        //Check if they are a valid user
+        String username = user.getName();
+        String password = user.getPassword();
+        User temp = userRepository.findByName(username);
+        if (temp != null && temp.getPassword().compareTo(password) == 0) {
+            userRepository.deleteByName(username);
+            return success;
+        }
+        return failure;
     }
 }
