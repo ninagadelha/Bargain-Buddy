@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 
 /**
  * 
- * @author Vivek Bengre
+ * @author Nate Couture and Caleb Hemmestead
  * 
  */ 
 
@@ -25,9 +25,8 @@ public class User {
     private String location;
     private int type;
     private String email;
-//    For now, keep these commented out as tables will not be set up immediately and these declarations are not finished
-//    private Settings settings;
-//    private Image image;
+    private int DOB;
+    private boolean isActive;
 
     /*
      * @OneToOne creates a relation between the current entity/table(Laptop) with the entity/table defined below it(User)
@@ -38,12 +37,16 @@ public class User {
     //@OneToOne(cascade = CascadeType.ALL)
 
 
-    public User(String name, String password, String email, int type) {
+    public User(String name, String password, String email, int type, int DOB) {
         this.name = name;
         this.password = password;
         this.email = email;
         this.type = type;
+        this.location = "";
+        isActive = false;
+        this.DOB = DOB;
     }
+
     public User(){}
     // =============================== Getters and Setters for each field ================================== //
 
@@ -67,7 +70,7 @@ public class User {
         this.password = password;
     }
 
-    public String getPassword(String password){
+    public String getPassword(){
         return this.password;
     }
 
@@ -94,5 +97,13 @@ public class User {
     public void setType(int type){
         this.type = type;
     }
+
+    public int getDOB(){return DOB;}
+
+    public void setDOB(int DOB){this.DOB = DOB;}
+
+    public boolean getIsActive(){return isActive;}
+
+    public void setIsActive(boolean isActive){this.isActive = isActive;}
     
 }
