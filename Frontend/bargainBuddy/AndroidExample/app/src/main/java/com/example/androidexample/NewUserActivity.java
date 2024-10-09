@@ -1,7 +1,5 @@
 package com.example.androidexample;
 
-//test
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -36,6 +34,7 @@ public class NewUserActivity extends AppCompatActivity {
 
 
     private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
+    private static final String URL_POST_CREATE_USER = "http://coms-3090-027.class.las.iastate.edu:8080/users";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,43 +86,42 @@ public class NewUserActivity extends AppCompatActivity {
                     return;
                 }
 
+                sendJsonObjReq();
 
                 Intent intent = new Intent(NewUserActivity.this, RequestInfoActivity.class);
                 startActivity(intent);
             }
         });
 
-        //VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(sendJsonObjReq);
-
     }
 
-//    private void sendJsonObjReq() {
-//        JSONObject jsonObject = new JSONObject();
-//        try {
-//            //input your API parameters
-//            jsonObject.put("name", "imajsonobj");
-//            jsonObject.put("emailId", "this_is_pwd");
-//            jsonObject.put("ifActive", true);
-//        } catch (JSONException e) {
-//            e.printStackTrace();
-//        }
-//        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
-//                Const.URL_POST_CREATE_USER, jsonObject,
-//                new Response.Listener<JSONObject>() {
-//
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//                        Log.d("", response.toString());
-//                        msgResponse.setText(response.toString());
-//                    }
-//                }, new Response.ErrorListener() {
-//
-//            @Override
-//            public void onErrorResponse(VolleyError error) {
-//                VolleyLog.d("", "Error: " + error.getMessage());
-//            }
-//        });
-//
-//
-//    }
+    private void sendJsonObjReq() {
+        JSONObject jsonObject = new JSONObject();
+        try {
+            //input your API parameters
+            jsonObject.put("name", "imajsonobj");
+            jsonObject.put("emailId", "this_is_pwd");
+            jsonObject.put("ifActive", true);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
+                URL_POST_CREATE_USER, jsonObject,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("", response.toString());
+                        msgResponse.setText(response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    }
 }
