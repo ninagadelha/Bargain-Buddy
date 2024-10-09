@@ -3,17 +3,37 @@ package com.example.androidexample;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
-
 import androidx.appcompat.app.AppCompatActivity;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.StringRequest;
+import java.util.HashMap;
+import java.util.Map;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request.Method;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 
 public class NewUserActivity extends AppCompatActivity {
 
     EditText userEmail, userPassword, username, birthday, usertype;
-    TextView registerBTN;
+    TextView registerBTN, msgResponse;
     String email, usernameReg, password, custType, birthdayReg;
+
+
+    private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,12 +42,14 @@ public class NewUserActivity extends AppCompatActivity {
 
         userEmail = findViewById(R.id.emailtext);
         userPassword = findViewById(R.id.passwordtext);
-
         username = findViewById(R.id.usernametext);
         birthday = findViewById(R.id.DOBtext);
         usertype = findViewById(R.id.typetext);
-
         registerBTN = findViewById(R.id.buttonRegister);
+
+        btnJsonObj.setOnClickListener(this);
+        btnJsonArray.setOnClickListener(this);
+        btnSendJsonObj.setOnClickListener(this);
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -62,11 +84,44 @@ public class NewUserActivity extends AppCompatActivity {
                     birthday.requestFocus();
                     return;
                 }
+
+
                 Intent intent = new Intent(NewUserActivity.this, RequestInfoActivity.class);
                 startActivity(intent);
             }
         });
 
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(sendJsonObjReq);
+
     }
 
+    private void sendJsonObjReq() {
+        JSONObject jsonObject = new JSONObject();
+        try {
+            //input your API parameters
+            jsonObject.put("name", "imajsonobj");
+            jsonObject.put("emailId", "this_is_pwd");
+            jsonObject.put("ifActive", true);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
+                Const.URL_POST_CREATE_USER, jsonObject,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("", response.toString());
+                        msgResponse.setText(response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+
+
+    }
 }
