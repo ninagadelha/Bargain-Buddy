@@ -37,7 +37,7 @@ public class LoginActivity extends AppCompatActivity {
                 String password = passwordEditText.getText().toString();
 
                 /* when login button is pressed, use intent to switch to Login Activity */
-                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                Intent intent = new Intent(LoginActivity.this, MainPageActivity.class);
                 intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
                 intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
                 startActivity(intent);  // go to MainActivity with the key-value data
@@ -48,7 +48,7 @@ public class LoginActivity extends AppCompatActivity {
                 else if (username.equals("smitra")){
                     Toast.makeText(getApplicationContext(), "That's not your login...", Toast.LENGTH_LONG).show();
 
-                    Intent intent1 = new Intent(LoginActivity.this, MainActivity.class);
+                    Intent intent1 = new Intent(LoginActivity.this, MainPageActivity.class);
                     startActivity(intent1);  // go to SignupActivity
                 }
             }

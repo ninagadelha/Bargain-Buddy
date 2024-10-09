@@ -16,16 +16,16 @@
             android:name=".SignupActivity"
             android:exported="false" />
         <activity
-            android:name=".SignupActivity2"
+            android:name=".OptionsActivity"
             android:exported="false" />
         <activity
-            android:name=".MessagingActivity"
+            android:name=".ConvoTypeActivity"
             android:exported="false" />
         <activity
             android:name=".LoginActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".MainPageActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
