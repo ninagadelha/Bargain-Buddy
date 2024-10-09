@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:padding="10dp"
     android:background="@color/PrimaryVarient"
-    tools:context=".MainActivity"
+    tools:context=".MainPageActivity"
     android:orientation="vertical">
 
     <ImageView
@@ -17,36 +17,12 @@
         android:src="@drawable/bargainbuddy"
         />
 
-    <EditText
-        android:id="@+id/emailtext"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Email"
-        android:layout_below="@+id/image"
-        android:layout_marginVertical="5dp"
-        android:inputType="textEmailAddress"
-        android:background="@drawable/edit_style_box"
-        android:padding="15dp"
-        />
-
-    <EditText
-        android:id="@+id/passwordtext"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Password"
-        android:layout_below="@+id/emailtext"
-        android:layout_marginVertical="5dp"
-        android:inputType="textPassword"
-        android:background="@drawable/edit_style_box"
-        android:padding="15dp"
-        />
-
     <TextView
-        android:id="@+id/login"
+        android:id="@+id/shop"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/passwordtext"
-        android:text="Sign in"
+        android:layout_below="@id/image"
+        android:text="Shop BargainBuddy"
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
@@ -56,11 +32,11 @@
         />
 
     <TextView
-        android:id="@+id/signup"
+        android:id="@+id/messages"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/login"
-        android:text="New User Signup"
+        android:layout_below="@id/shop"
+        android:text="Message Friends"
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"

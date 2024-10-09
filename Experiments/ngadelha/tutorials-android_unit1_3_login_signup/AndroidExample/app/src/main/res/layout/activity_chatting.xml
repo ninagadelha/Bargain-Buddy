@@ -2,7 +2,7 @@
 <androidx.appcompat.widget.LinearLayoutCompat
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
-    tools:context=".MainActivity"
+    tools:context=".MainPageActivity"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
     android:orientation="vertical">
@@ -73,27 +73,27 @@
         android:layout_marginTop="50dp"
         android:orientation="horizontal">
 
-<!--        <Button-->
-<!--            android:id="@+id/login_login_btn"-->
-<!--            android:layout_width="150dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginRight="10dp"-->
-<!--            android:text="Login"-->
-<!--            android:textSize="20sp"-->
-<!--            android:textColor="#ffffff"-->
-<!--            android:background="@color/black">-->
-<!--        </Button>-->
+        <Button
+            android:id="@+id/loginBTN"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="10dp"
+            android:text="Login"
+            android:textSize="20sp"
+            android:textColor="#ffffff"
+            android:background="@color/black">
+        </Button>
 
-<!--        <Button-->
-<!--            android:id="@+id/login_signup_btn"-->
-<!--            android:layout_width="150dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginLeft="10dp"-->
-<!--            android:text="Signup"-->
-<!--            android:textSize="20sp"-->
-<!--            android:textColor="#ffffff"-->
-<!--            android:background="@color/black">-->
-<!--        </Button>-->
+        <Button
+            android:id="@+id/signinBTN"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:text="Signup"
+            android:textSize="20sp"
+            android:textColor="#ffffff"
+            android:background="@color/black">
+        </Button>
 
     </LinearLayout>
 

@@ -6,15 +6,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import org.w3c.dom.Text;
-
-public class MainActivity extends AppCompatActivity {
+public class MainPageActivity extends AppCompatActivity {
 
     EditText userEmail, userPassword;
     TextView signinBtn, signupBtn;
@@ -23,7 +19,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_mainpage);
 
         userEmail = findViewById(R.id.emailtext);
         userPassword = findViewById(R.id.passwordtext);
@@ -52,7 +48,7 @@ public class MainActivity extends AppCompatActivity {
         signupBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(MainActivity.this, SignupActivity2.class);
+                Intent intent = new Intent(MainPageActivity.this, NewUserActivity.class);
                 startActivity(intent);
             }
         });
@@ -61,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void Signin() {
         Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
-        Intent intent = new Intent(MainActivity.this, SignupActivity2.class);
+        Intent intent = new Intent(MainPageActivity.this, OptionsActivity.class);
         startActivity(intent);
     }
 
