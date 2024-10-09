@@ -1,8 +1,9 @@
-package onetoone.Users;
+//package onetoone.Users;
+package application.Users;
 
 import jakarta.persistence.*;
 
-import onetoone.Laptops.Laptop;
+//import onetoone.Laptops.Laptop;
 
 /**
  * 
