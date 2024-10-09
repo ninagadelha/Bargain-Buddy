@@ -1,5 +1,6 @@
 package application.Posts;
 
+import java.sql.Blob;
 import jakarta.persistence.*;
 import application.Users.*;
 
@@ -12,8 +13,10 @@ public class Post {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    //Either use remote server to store images, cloud storage, or convert images to byte arrays
-    private String image;
+
+    //Do we want to store them in the database
+    @Lob
+    private Blob image;
 
     private String caption;
 
@@ -28,7 +31,7 @@ public class Post {
     private User author;
 
     //Doesn't have knowledge of captions so no field needed (like a list)
-    public Post(String image, String caption, User retailer, User author) {
+    public Post(Blob image, String caption, User author, User retailer) {
         this.image = image;
         this.caption = caption;
         this.retailer = retailer;
@@ -43,10 +46,10 @@ public class Post {
     public void setId(int id) {
         this.id = id;
     }
-    public String getImage() {
+    public Blob getImage() {
         return image;
     }
-    public void setImage(String image) {
+    public void setImage(Blob image) {
         this.image = image;
     }
     public String getCaption() {
