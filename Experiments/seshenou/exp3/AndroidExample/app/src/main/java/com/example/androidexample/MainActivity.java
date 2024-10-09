@@ -8,6 +8,13 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
 import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
@@ -17,6 +24,8 @@ public class MainActivity extends AppCompatActivity {
     private Button loginButton;     // define login button variable
     private Button signupButton;    // define signup button variable
     private Button signOutButton;   // define signout button variable
+    private Button button;
+    private TextView textView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,6 +37,35 @@ public class MainActivity extends AppCompatActivity {
         loginButton = findViewById(R.id.main_login_btn);    // link to login button in the Main activity XML
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Main activity XML
         signOutButton = findViewById(R.id.sign_out_button); //link to sign out button in the Main activity XML
+        button = findViewById(R.id.button);
+        textView = findViewById(R.id.textView);
+
+        String url = "coms-3090-027.class.las.iastate.edu:8080/users";
+
+        RequestQueue queue = Volley.newRequestQueue( this );
+
+        StringRequest stringRequest = new StringRequest(Request.Method.GET, url, new Response.Listener<String>() {
+            @Override
+            public void onResponse(String response) {
+textView.setText(response);
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+        textView.setText(error.toString());
+            }
+
+
+        });
+
+        button.setOnClickListener(new View.OnClickListener(){
+            @Override
+
+            public void onClick(View view){
+                queue.add(stringRequest);
+            }
+
+        });
 
         /* extract data passed into this activity from another activity */
         Bundle extras = getIntent().getExtras();
@@ -60,7 +98,12 @@ public class MainActivity extends AppCompatActivity {
                 /* when login button is pressed, use intent to switch to Login Activity */
                 Intent intent = new Intent(MainActivity.this, LoginActivity.class);
                 startActivity(intent);
+
+
+
             }
+
+
         });
 
         /* click listener on signup button pressed */
@@ -73,5 +116,6 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
     }
 }
