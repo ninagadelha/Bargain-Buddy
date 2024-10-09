@@ -28,7 +28,7 @@ public class PostController {
     }
 
     @PostMapping(path = "/post/create")
-    String addPost(@RequestParam("image") MultipartFile image, @RequestParam("caption") String caption, @RequestParam("authorId") int authorId, @RequestParam("retailerId") int retailerId) {
+    String addPost(@RequestPart("image") MultipartFile image, @RequestPart("caption") String caption, @RequestPart("authorId") int authorId, @RequestParam("retailerId") int retailerId) {
         try{
             byte[] bytes = image.getBytes();
             Blob imageBlob = new javax.sql.rowset.serial.SerialBlob(bytes);

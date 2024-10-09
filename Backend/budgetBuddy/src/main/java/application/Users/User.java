@@ -25,6 +25,8 @@ public class User {
     private String location;
     private int type;
     private String email;
+    private int DOB;
+    private boolean isActive;
 
     /*
      * @OneToOne creates a relation between the current entity/table(Laptop) with the entity/table defined below it(User)
@@ -35,12 +37,14 @@ public class User {
     //@OneToOne(cascade = CascadeType.ALL)
 
 
-    public User(String name, String password, String email, int type) {
+    public User(String name, String password, String email, int type, int DOB) {
         this.name = name;
         this.password = password;
         this.email = email;
         this.type = type;
         this.location = "";
+        isActive = false;
+        this.DOB = DOB;
     }
 
     public User(){}
@@ -93,5 +97,13 @@ public class User {
     public void setType(int type){
         this.type = type;
     }
+
+    public int getDOB(){return DOB;}
+
+    public void setDOB(int DOB){this.DOB = DOB;}
+
+    public boolean getIsActive(){return isActive;}
+
+    public void setIsActive(boolean isActive){this.isActive = isActive;}
     
 }
