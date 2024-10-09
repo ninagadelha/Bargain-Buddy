@@ -25,6 +25,10 @@ import java.util.Map;
 public class RequestInfoActivity extends AppCompatActivity {
 
     TextView requestInfo, welcomemsg, responceBox;
+    Button btnJsonObjReq;
+    TextView msgResponse;
+
+    private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
 
 
     @Override
@@ -34,16 +38,15 @@ public class RequestInfoActivity extends AppCompatActivity {
 
         requestInfo = findViewById(R.id.buttonRequestInfo);
         welcomemsg = findViewById(R.id.welcomeMessage);
-        responceBox = findViewById(R.id.msgResponse);
+        responceBox = findViewById(R.id.ObjResponse);
 
         requestInfo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(RequestInfoActivity.this, NewUserActivity.class);
-                startActivity(intent);
+                makeJsonObjReq();
             }
         });
-
+    }
 
 //        loginButton.setOnClickListener(new View.OnClickListener() {
 //            @Override
@@ -85,59 +88,45 @@ public class RequestInfoActivity extends AppCompatActivity {
 //            }
 //        });
 
-        btnJsonObjReq = findViewById(R.id.btnJsonObj);
-        msgResponse = findViewById(R.id.msgResponse);
 
-        btnJsonObjReq.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                makeJsonObjReq();
-            }
-        });
-    }
-
-    private void makeJsonObjReq() {
-        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-                Request.Method.GET,
-                URL_JSON_OBJECT,
-                null, // Pass null as the request body since it's a GET request
-                new Response.Listener<JSONObject>() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        Log.d("Volley Response", response.toString());
-                        msgResponse.setText(response.toString());
+        private void makeJsonObjReq () {
+            JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                    Request.Method.GET,
+                    URL_JSON_OBJECT,
+                    null, // Pass null as the request body since it's a GET request
+                    new Response.Listener<JSONObject>() {
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            Log.d("Volley Response", response.toString());
+                            responceBox.setText(response.toString());
+                        }
+                    },
+                    new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            Log.e("Volley Error", error.toString());
+                        }
                     }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
-                    }
-                }
-        ) {
-            @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
+            ) {
+                @Override
+                public Map<String, String> getHeaders() throws AuthFailureError {
+                    HashMap<String, String> headers = new HashMap<String, String>();
 //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
 //                headers.put("Content-Type", "application/json");
-                return headers;
-            }
+                    return headers;
+                }
 
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
+                @Override
+                protected Map<String, String> getParams() {
+                    Map<String, String> params = new HashMap<String, String>();
 //                params.put("param1", "value1");
 //                params.put("param2", "value2");
-                return params;
-            }
-        };
+                    return params;
+                }
+            };
 
-        // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+            // Adding request to request queue
+            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+        }
     }
-}
-//    }
-//            }
-//
-//    }
-//}
+

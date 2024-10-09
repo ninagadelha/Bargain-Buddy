@@ -45,11 +45,19 @@
         />
 
     <TextView
-        android:id="@+id/msgResponse"
+        android:id="@+id/ObjResponse"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/buttonRequestInfo"
         android:layout_marginTop="25dp"
         android:text="" />
+
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/ObjResponse"
+        android:textSize="30sp"
+        android:text="Response: " />
+
 
 </RelativeLayout>
