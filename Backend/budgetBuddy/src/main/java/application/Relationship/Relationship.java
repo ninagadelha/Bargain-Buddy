@@ -30,7 +30,7 @@ public class Relationship{
     //vs cascade type (none vs all)
 
     //Cascade type unclear as of now
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "userTwo_id")
     private User userTwo;
 

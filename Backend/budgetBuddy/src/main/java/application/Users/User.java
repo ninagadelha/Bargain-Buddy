@@ -1,9 +1,6 @@
-//package onetoone.Users;
 package application.Users;
 
 import jakarta.persistence.*;
-
-//import onetoone.Laptops.Laptop;
 
 /**
  * 
@@ -38,8 +35,6 @@ public class User {
      * @JoinColumn defines the ownership of the foreign key i.e. the user table will have a field called laptop_id
      */
     //@OneToOne(cascade = CascadeType.ALL)
-
-    @OneToMany(cascade = CascadeType.ALL)
 
 
     public User(String name, String password, String email, int type) {
