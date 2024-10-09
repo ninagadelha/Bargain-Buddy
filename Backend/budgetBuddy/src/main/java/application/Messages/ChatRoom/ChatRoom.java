@@ -1,0 +1,125 @@
+package application.Messages.ChatRoom;
+
+import jakarta.persistence.*;
+import java.util.ArrayList;
+
+import application.Messages.Message.Message;
+import application.Users.User;
+/**
+ *
+ * @author Vivek Bengre
+ *
+ */
+
+@Entity
+public class ChatRoom {
+    /*
+     * The annotation @ID marks the field below as the primary key for the table created by springboot
+     * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @ManyToOne
+    @JoinColumn(name = "sender_id")
+    private User sender;
+
+    @ManyToOne
+    @JoinColumn(name = "recipient_id")
+    private User recipient;
+
+    /*
+     * @OneToOne creates a relation between the current entity/table(Laptop) with the entity/table defined below it(User)
+     * cascade is responsible propagating all changes, even to children of the class Eg: changes made to laptop within a user object will be reflected
+     * in the database (more info : https://www.baeldung.com/jpa-cascade-types)
+     * @JoinColumn defines the ownership of the foreign key i.e. the user table will have a field called laptop_id
+     */
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = "chatroom_id")
+    private ArrayList<Message> messages;
+
+    public ChatRoom(User sender, User recipient) {
+        this.sender = sender;
+        this.recipient = recipient;
+        this.messages = new ArrayList<>();
+    }
+
+    public ChatRoom() {
+    }
+
+    public User getRecipient() {
+        return recipient;
+    }
+
+    public void setRecipient(User recipient) {
+        this.recipient = recipient;
+    }
+
+    public User getSender() {
+        return sender;
+    }
+
+    public void setSender(User sender) {
+        this.sender = sender;
+    }
+
+    //TODO
+    //Uncomment out when added to users
+    /*
+    public boolean getSenderActive() {
+        return this.sender.getIsActive();
+    }
+
+    public boolean getRecipientActive() {
+        return this.recipient.getIsActive();
+    }
+    */
+
+    public int getChatId(){
+        return this.id;
+    }
+
+    public void setChatId(int id){
+        this.id = id;
+    }
+
+    public ArrayList<Message> getMessages(){
+        return messages;
+    }
+
+    public void setMessages(ArrayList<Message> messages){
+        this.messages = messages;
+    }
+
+    public void addMessage(Message message){
+        this.messages.add(message);
+    }
+
+    public void deleteMessage(Message message){
+        this.messages.remove(message);
+    }
+
+    //TODO
+//    public void editMessage(Message message){
+//        this.messages.set(this.messages.indexOf(message), message);
+//    }
+
+    public String getSenderName(){
+        return this.sender.getName();
+    }
+
+    public String getRecipientName(){
+        return this.recipient.getName();
+    }
+
+    //TODO
+//    public Image getSenderProfilePicture(){
+//        return this.sender.getProfilePicture();
+//    }
+//
+//    public Image getRecipientProfilePicture(){
+//        return this.recipient.getProfilePicture();
+//    }
+
+}
