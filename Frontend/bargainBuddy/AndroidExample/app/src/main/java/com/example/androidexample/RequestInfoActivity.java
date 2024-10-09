@@ -15,18 +15,14 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.JsonObjectRequest;
-
 import org.json.JSONObject;
-
 import java.util.HashMap;
 import java.util.Map;
 
 public class RequestInfoActivity extends AppCompatActivity {
 
     TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn;
-
     private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
