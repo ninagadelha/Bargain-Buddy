@@ -23,7 +23,7 @@ public class ConvoTypeActivity extends AppCompatActivity {
         chatOne.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(ConvoTypeActivity.this, ConvoTypeActivity.class);
+                Intent intent = new Intent(ConvoTypeActivity.this, ChattingActivity.class);
                 startActivity(intent);
             }
         });
@@ -31,7 +31,7 @@ public class ConvoTypeActivity extends AppCompatActivity {
         newChat.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(ConvoTypeActivity.this, ConvoTypeActivity.class);
+                Intent intent = new Intent(ConvoTypeActivity.this,ChattingActivity.class);
                 startActivity(intent);
             }
         });

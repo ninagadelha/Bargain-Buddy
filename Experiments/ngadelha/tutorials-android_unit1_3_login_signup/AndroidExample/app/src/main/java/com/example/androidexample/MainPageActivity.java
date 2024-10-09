@@ -48,7 +48,7 @@ public class MainPageActivity extends AppCompatActivity {
         signupBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(MainPageActivity.this, OptionsActivity.class);
+                Intent intent = new Intent(MainPageActivity.this, NewUserActivity.class);
                 startActivity(intent);
             }
         });

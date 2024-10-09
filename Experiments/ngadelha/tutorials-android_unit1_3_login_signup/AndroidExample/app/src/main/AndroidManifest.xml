@@ -19,10 +19,13 @@
             android:name=".OptionsActivity"
             android:exported="false" />
         <activity
+            android:name=".NewUserActivity"
+            android:exported="false" />
+        <activity
             android:name=".ConvoTypeActivity"
             android:exported="false" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".ChattingActivity"
             android:exported="false" />
         <activity
             android:name=".MainPageActivity"
