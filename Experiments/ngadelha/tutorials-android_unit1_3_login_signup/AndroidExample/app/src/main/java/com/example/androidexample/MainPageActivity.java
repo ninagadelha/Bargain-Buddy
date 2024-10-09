@@ -13,7 +13,7 @@ import android.widget.Toast;
 public class MainPageActivity extends AppCompatActivity {
 
     EditText userEmail, userPassword;
-    TextView signinBtn, signupBtn;
+    TextView signinBtn, signupBtn, homeBtn;
     String email, password;
 
     @Override
@@ -25,6 +25,7 @@ public class MainPageActivity extends AppCompatActivity {
         userPassword = findViewById(R.id.passwordtext);
         signinBtn = findViewById(R.id.login);
         signupBtn = findViewById(R.id.signup);
+        homeBtn = findViewById(R.id.returnHome);
 
         signinBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -49,6 +50,14 @@ public class MainPageActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(MainPageActivity.this, NewUserActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(MainPageActivity.this, MainPageActivity.class);
                 startActivity(intent);
             }
         });

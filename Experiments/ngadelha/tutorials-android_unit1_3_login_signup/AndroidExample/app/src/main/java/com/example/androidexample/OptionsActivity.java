@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class OptionsActivity extends AppCompatActivity {
 
-    TextView messagesBtn, shopBtn;
+    TextView messagesBtn, shopBtn, homeBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -18,6 +18,7 @@ public class OptionsActivity extends AppCompatActivity {
 
         messagesBtn = findViewById(R.id.messages);
         shopBtn = findViewById(R.id.shop);
+        homeBtn = findViewById(R.id.returnHome);
 
         messagesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -35,8 +36,14 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
 
-        //change "signupactivity2" ^^^^^
     }
 
 }

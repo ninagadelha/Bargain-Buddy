@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class DeleteActivity extends AppCompatActivity {
 
     EditText userEmail, userPassword;
-    TextView delBTN;
+    TextView delBTN, homeBtn;
     String email, password;
 
     @Override
@@ -24,7 +24,7 @@ public class DeleteActivity extends AppCompatActivity {
         userEmail = findViewById(R.id.emailtext);
         userPassword = findViewById(R.id.passwordtext);
         delBTN = findViewById(R.id.confirmDelete);
-//        signupBtn = findViewById(R.id.signup);
+        homeBtn = findViewById(R.id.returnHome);
 
         delBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -45,6 +45,14 @@ public class DeleteActivity extends AppCompatActivity {
                 startActivity(intent5);
             }
         });
-        
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(DeleteActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
+
     }
 }

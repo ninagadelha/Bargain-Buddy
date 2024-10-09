@@ -10,7 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 public class ConvoTypeActivity extends AppCompatActivity {
 
 
-    TextView chatOne, newChat;
+    TextView chatOne, newChat, homeBtn;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +20,7 @@ public class ConvoTypeActivity extends AppCompatActivity {
 
         chatOne = findViewById(R.id.convo1);
         newChat = findViewById(R.id.newChat);
+        homeBtn = findViewById(R.id.returnHome);
 
         chatOne.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -32,6 +34,14 @@ public class ConvoTypeActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(ConvoTypeActivity.this,ChattingActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(ConvoTypeActivity.this, MainPageActivity.class);
                 startActivity(intent);
             }
         });

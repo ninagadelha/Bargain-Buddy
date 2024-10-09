@@ -24,9 +24,7 @@ import java.util.Map;
 
 public class RequestInfoActivity extends AppCompatActivity {
 
-    TextView requestInfo, deleteAcc, welcomemsg, responceBox;
-    Button btnJsonObjReq;
-    TextView msgResponse;
+    TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn;
 
     private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
 
@@ -40,6 +38,7 @@ public class RequestInfoActivity extends AppCompatActivity {
         deleteAcc = findViewById(R.id.deleteAccount);
         welcomemsg = findViewById(R.id.welcomeMessage);
         responceBox = findViewById(R.id.ObjResponse);
+        homeBtn = findViewById(R.id.returnHome);
 
         requestInfo.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -52,7 +51,15 @@ public class RequestInfoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                   Intent intent4 = new Intent(RequestInfoActivity.this, DeleteActivity.class);
-                  startActivity(intent4);  // go to LoginActivity
+                  startActivity(intent4);
+            }
+        });
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(RequestInfoActivity.this, MainPageActivity.class);
+                startActivity(intent);
             }
         });
     }
@@ -134,8 +141,6 @@ public class RequestInfoActivity extends AppCompatActivity {
                 }
             };
 
-            // Adding request to request queue
             VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
         }
     }
-
