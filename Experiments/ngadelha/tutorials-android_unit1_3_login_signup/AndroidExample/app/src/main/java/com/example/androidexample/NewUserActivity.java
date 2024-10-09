@@ -1,5 +1,7 @@
 package com.example.androidexample;
 
+//test merge
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
