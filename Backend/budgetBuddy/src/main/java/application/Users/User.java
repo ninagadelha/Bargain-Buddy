@@ -2,7 +2,6 @@ package application.Users;
 
 import jakarta.persistence.*;
 
-
 /**
  * 
  * @author Nate Couture and Caleb Hemmestead

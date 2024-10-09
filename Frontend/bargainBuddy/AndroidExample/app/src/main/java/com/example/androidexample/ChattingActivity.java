@@ -9,7 +9,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-public class LoginActivity extends AppCompatActivity {
+public class ChattingActivity extends AppCompatActivity {
 
     private EditText usernameEditText;  // define username edittext variable
     private EditText passwordEditText;  // define password edittext variable
@@ -19,13 +19,13 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_login);            // link to Login activity XML
+        setContentView(R.layout.activity_chatting);            // link to Login activity XML
 
         /* initialize UI elements */
         usernameEditText = findViewById(R.id.login_username_edt);
         passwordEditText = findViewById(R.id.login_password_edt);
-        loginButton = findViewById(R.id.login_login_btn);    // link to login button in the Login activity XML
-        signupButton = findViewById(R.id.login_signup_btn);  // link to signup button in the Login activity XML
+        loginButton = findViewById(R.id.loginBTN);    // link to login button in the Login activity XML
+        signupButton = findViewById(R.id.signinBTN);  // link to signup button in the Login activity XML
 
         /* click listener on login button pressed */
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -37,7 +37,7 @@ public class LoginActivity extends AppCompatActivity {
                 String password = passwordEditText.getText().toString();
 
                 /* when login button is pressed, use intent to switch to Login Activity */
-                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                Intent intent = new Intent(ChattingActivity.this, MainPageActivity.class);
                 intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
                 intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
                 startActivity(intent);  // go to MainActivity with the key-value data
@@ -48,7 +48,7 @@ public class LoginActivity extends AppCompatActivity {
                 else if (username.equals("smitra")){
                     Toast.makeText(getApplicationContext(), "That's not your login...", Toast.LENGTH_LONG).show();
 
-                    Intent intent1 = new Intent(LoginActivity.this, MainActivity.class);
+                    Intent intent1 = new Intent(ChattingActivity.this, MainPageActivity.class);
                     startActivity(intent1);  // go to SignupActivity
                 }
             }
@@ -60,7 +60,7 @@ public class LoginActivity extends AppCompatActivity {
             public void onClick(View v) {
 
                 /* when signup button is pressed, use intent to switch to Signup Activity */
-                Intent intent = new Intent(LoginActivity.this, SignupActivity.class);
+                Intent intent = new Intent(ChattingActivity.this, RequestInfoActivity.class);
                 startActivity(intent);  // go to SignupActivity
             }
         });

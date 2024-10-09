@@ -64,4 +64,20 @@
         />
 
 
+
+<TextView
+    android:id="@+id/textView"
+    android:layout_width="50dp"
+    android:layout_height="50dp"
+    android:text = "hello"
+    />
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="500dp"
+        android:layout_height="50dp"
+        android:text="post"
+        />
+
+
 </androidx.appcompat.widget.LinearLayoutCompat>
