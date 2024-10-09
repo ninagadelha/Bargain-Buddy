@@ -18,10 +18,23 @@
         />
 
     <TextView
-        android:id="@+id/buttonRequestInfo"
+        android:id="@+id/welcomeMessage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/image"
+        android:text="Welcome to Bargain Buddy!"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:textColor="@color/PrimaryDark"
+        android:layout_marginVertical="10dp"
+        />
+
+    <TextView
+        android:id="@+id/buttonRequestInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/welcomeMessage"
         android:text="Request Account Info"
         android:textSize="24sp"
         android:gravity="center"
@@ -30,5 +43,13 @@
         android:textColor="@color/white"
         android:layout_marginVertical="10dp"
         />
-    
+
+    <TextView
+        android:id="@+id/msgResponse"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/buttonRequestInfo"
+        android:layout_marginTop="25dp"
+        android:text="" />
+
 </RelativeLayout>
