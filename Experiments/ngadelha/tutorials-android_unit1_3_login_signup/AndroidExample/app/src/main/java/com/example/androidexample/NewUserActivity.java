@@ -2,18 +2,16 @@ package com.example.androidexample;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class NewUserActivity extends AppCompatActivity {
 
     EditText userEmail, userPassword, username, birthday, usertype;
-    TextView testBTN;
+    TextView registerBTN;
     String email, password;
 
     @Override
@@ -24,14 +22,14 @@ public class NewUserActivity extends AppCompatActivity {
         userEmail = findViewById(R.id.emailtext);
         userPassword = findViewById(R.id.passwordtext);
         username = findViewById(R.id.usernametext);
-        testBTN = findViewById(R.id.buttonTest);
+        registerBTN = findViewById(R.id.buttonRegister);
         birthday = findViewById(R.id.DOBtext);
         usertype = findViewById(R.id.typetext);
 
-        testBTN.setOnClickListener(new View.OnClickListener() {
+        registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(NewUserActivity.this, OptionsActivity.class);
+                Intent intent = new Intent(NewUserActivity.this, RequestInfoActivity.class);
                 startActivity(intent);
             }
         });

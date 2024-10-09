@@ -60,7 +60,7 @@ public class ChattingActivity extends AppCompatActivity {
             public void onClick(View v) {
 
                 /* when signup button is pressed, use intent to switch to Signup Activity */
-                Intent intent = new Intent(ChattingActivity.this, SignupActivity.class);
+                Intent intent = new Intent(ChattingActivity.this, RequestInfoActivity.class);
                 startActivity(intent);  // go to SignupActivity
             }
         });
