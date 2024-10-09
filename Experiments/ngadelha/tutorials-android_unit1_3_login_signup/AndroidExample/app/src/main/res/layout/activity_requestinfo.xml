@@ -48,16 +48,21 @@
         android:id="@+id/ObjResponse"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/buttonRequestInfo"
-        android:layout_marginTop="25dp"
+        android:layout_marginTop="350dp"
         android:text="" />
 
     <TextView
-        android:layout_width="fill_parent"
+        android:id="@+id/deleteAccount"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/ObjResponse"
-        android:textSize="30sp"
-        android:text="Response: " />
-
+        android:text="Delete your Account"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:background="@drawable/button_background"
+        android:textColor="@color/white"
+        android:layout_marginVertical="10dp"
+        />
 
 </RelativeLayout>

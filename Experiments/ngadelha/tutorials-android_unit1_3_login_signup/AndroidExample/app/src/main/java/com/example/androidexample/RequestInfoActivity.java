@@ -24,7 +24,7 @@ import java.util.Map;
 
 public class RequestInfoActivity extends AppCompatActivity {
 
-    TextView requestInfo, welcomemsg, responceBox;
+    TextView requestInfo, deleteAcc, welcomemsg, responceBox;
     Button btnJsonObjReq;
     TextView msgResponse;
 
@@ -37,6 +37,7 @@ public class RequestInfoActivity extends AppCompatActivity {
         setContentView(R.layout.activity_requestinfo);
 
         requestInfo = findViewById(R.id.buttonRequestInfo);
+        deleteAcc = findViewById(R.id.deleteAccount);
         welcomemsg = findViewById(R.id.welcomeMessage);
         responceBox = findViewById(R.id.ObjResponse);
 
@@ -44,6 +45,14 @@ public class RequestInfoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 makeJsonObjReq();
+            }
+        });
+
+        deleteAcc.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                  Intent intent4 = new Intent(RequestInfoActivity.this, DeleteActivity.class);
+                  startActivity(intent4);  // go to LoginActivity
             }
         });
     }
