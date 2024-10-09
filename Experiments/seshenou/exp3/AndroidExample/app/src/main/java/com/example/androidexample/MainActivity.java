@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
         button = findViewById(R.id.button);
         textView = findViewById(R.id.textView);
 
-        String url = "https://www.w3schools.com/xml/note.xml";
+        String url = "coms-3090-027.class.las.iastate.edu:8080/users";
 
         RequestQueue queue = Volley.newRequestQueue( this );
 
@@ -52,7 +52,7 @@ textView.setText(response);
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-textView.setText(error.toString());
+        textView.setText(error.toString());
             }
 
 
@@ -64,7 +64,9 @@ textView.setText(error.toString());
             public void onClick(View view){
                 queue.add(stringRequest);
             }
+
         });
+
         /* extract data passed into this activity from another activity */
         Bundle extras = getIntent().getExtras();
         if(extras == null) {
