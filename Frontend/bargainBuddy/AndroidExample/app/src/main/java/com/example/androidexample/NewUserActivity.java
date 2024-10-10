@@ -32,8 +32,7 @@ public class NewUserActivity extends AppCompatActivity {
     TextView registerBTN, msgResponse;
     String email, usernameReg, password, custType, birthdayReg;
 
-
-    private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
+    //private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
     private static final String URL_POST_CREATE_USER = "http://coms-3090-027.class.las.iastate.edu:8080/users";
 
     @Override
@@ -47,10 +46,6 @@ public class NewUserActivity extends AppCompatActivity {
         birthday = findViewById(R.id.DOBtext);
         usertype = findViewById(R.id.typetext);
         registerBTN = findViewById(R.id.buttonRegister);
-
-//        btnJsonObj.setOnClickListener(this);
-//        btnJsonArray.setOnClickListener(this);
-//        btnSendJsonObj.setOnClickListener(this);
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -99,8 +94,8 @@ public class NewUserActivity extends AppCompatActivity {
         JSONObject jsonObject = new JSONObject();
         try {
             //input your API parameters
-            jsonObject.put("name", "imajsonobj");
-            jsonObject.put("emailId", "this_is_pwd");
+            jsonObject.put("name", "nina");
+            jsonObject.put("emailId", "ngadelha@iastate.edu");
             jsonObject.put("ifActive", true);
         } catch (JSONException e) {
             e.printStackTrace();
