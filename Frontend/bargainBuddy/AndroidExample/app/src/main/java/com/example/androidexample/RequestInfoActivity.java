@@ -48,7 +48,6 @@ public class RequestInfoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 makeJsonArrayReq();
-                ConfirmRequestInfo();
             }
         });
 
@@ -106,6 +105,7 @@ public class RequestInfoActivity extends AppCompatActivity {
 
         // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
+        ConfirmRequestInfo();
     }
 
     private void ConfirmRequestInfo() {

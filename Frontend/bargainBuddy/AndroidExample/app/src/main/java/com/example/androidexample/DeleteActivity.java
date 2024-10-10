@@ -104,14 +104,6 @@ public class DeleteActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         DisplayMessage();
-//                        try {
-//                            // Assuming the server responds with a success message
-//                            String messageConfirm = response.getString("Account Deleted");
-//                            // Show success message to the user
-//                            Toast.makeText(getApplicationContext(), messageConfirm, Toast.LENGTH_LONG).show();
-//                        } catch (JSONException e) {
-//                            e.printStackTrace();
-//                        }
                     }
                 },
                 new Response.ErrorListener() {

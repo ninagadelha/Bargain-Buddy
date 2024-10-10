@@ -18,6 +18,9 @@
             android:name=".RequestInfoActivity"
             android:exported="false" />
         <activity
+            android:name=".WishlistActivity"
+            android:exported="false" />
+        <activity
             android:name=".DeleteActivity"
             android:exported="false" />
         <activity
