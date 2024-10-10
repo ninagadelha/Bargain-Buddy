@@ -45,6 +45,7 @@ public class NewUserActivity extends AppCompatActivity {
         birthday = findViewById(R.id.DOBtext);
         usertype = findViewById(R.id.typetext);
         registerBTN = findViewById(R.id.buttonRegister);
+        msgResponse = findViewById(R.id.reqResponce);
 
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
@@ -119,4 +120,5 @@ public class NewUserActivity extends AppCompatActivity {
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
+
 }
