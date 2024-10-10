@@ -33,13 +33,18 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class DeleteActivity extends AppCompatActivity {
-
-    private static final String URL_DEL_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/wishlist";
-    //https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io
-    //http://coms-3090-027.class.las.iastate.edu:8080/users/deleteUser
 
     EditText userEmail, userPassword;
     TextView delBTN, homeBtn, delRes;
@@ -73,7 +78,8 @@ public class DeleteActivity extends AppCompatActivity {
                 }
                 Intent intent5 = new Intent(DeleteActivity.this, MainPageActivity.class);
                 startActivity(intent5);
-                DelJsonObjReq();
+
+                //deleteData(String uniqueId);
             }
         });
 
@@ -86,36 +92,32 @@ public class DeleteActivity extends AppCompatActivity {
         });
     }
 
-    private void DelJsonObjReq() {
-        JSONObject jsonObjectDel = new JSONObject();
-
-        //input your API parameters
-        jsonObjectDel.remove("John");
-        jsonObjectDel.remove("WACKY");
-        jsonObjectDel.remove("john@media.com");
-
-        JsonObjectRequest jsonObjReq1 = new JsonObjectRequest(Request.Method.DELETE,
-                URL_DEL_USER, jsonObjectDel,
-                new Response.Listener<JSONObject>() {
-
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        Log.d("", response.toString());
-                        delRes.setText(response.toString());
-                    }
-                }, new Response.ErrorListener() {
-
-            @Override
-            public void onErrorResponse(VolleyError error) {
-                VolleyLog.d("", "Error: " + error.getMessage());
-            }
-        });
-
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq1);
-
-        Intent intent = new Intent(DeleteActivity.this, OptionsActivity.class);
-        startActivity(intent);
-
-    }
-
+//    public void deleteData(String uniqueId) {
+//        String url = "http://coms-3090-027.class.las.iastate.edu:8080/users/deleteUser" + uniqueId; // Replace with your API endpoint
+//
+//        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, url, null,
+//                new Response.Listener<JSONObject>() {
+//                    @Override
+//                    public void onResponse(JSONObject response) {
+//                        // Handle the response from the server
+//                        try {
+//                            // Assuming the server responds with a success message
+//                            String message = response.getString("message");
+//                            // Show success message to the user
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        // Handle error
+//                        error.printStackTrace();
+//                    }
+//                });
+//
+//        // Add the request to the RequestQueue.
+//        Volley.newRequestQueue(this).add(jsonObjectRequest);
+//    }
 }

@@ -22,6 +22,14 @@ public class OptionsActivity extends AppCompatActivity {
         wishListBtn = findViewById(R.id.wishList);
 
 
+        shopBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent3 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+                startActivity(intent3);
+            }
+        });
+
         messagesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -30,10 +38,11 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-        shopBtn.setOnClickListener(new View.OnClickListener() {
+        wishListBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent3 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+
+                Intent intent3 = new Intent(OptionsActivity.this, WishlistActivity.class);
                 startActivity(intent3);
             }
         });
