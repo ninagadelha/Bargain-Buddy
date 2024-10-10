@@ -19,6 +19,7 @@
 
 
 
+
   <properties>
 
 <!--     Generic properties-->
@@ -28,21 +29,14 @@
 
   </properties>
 
-<!--  Dependency for AWS S3-->
-<!--  <dependencyManagement>-->
-<!--    <dependencies>-->
-<!--      <dependency>-->
-<!--        <groupId>software.amazon.awssdk</groupId>-->
-<!--        <artifactId>bom</artifactId>-->
-<!--        <version>${aws.java.sdk.version}</version>-->
-<!--        <type>pom</type>-->
-<!--        <scope>import</scope>-->
-<!--      </dependency>-->
-<!--    </dependencies>-->
-<!--  </dependencyManagement>-->
-
   <dependencies>
 
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>s3</artifactId>
+      <version>2.28.18</version>
+      <scope>test</scope>
+    </dependency>
 
     <!-- Spring Boot Web dependencies -->
     <dependency>
@@ -60,11 +54,11 @@
 
 
 
-<!--    <dependency>-->
-<!--      <groupId>software.amazon.awssdk</groupId>-->
-<!--      <artifactId>aws-sdk-java</artifactId>-->
-<!--      <version>2.28.17</version>-->
-<!--    </dependency>-->
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>aws-sdk-java</artifactId>
+      <version>2.28.17</version>
+    </dependency>
 
 
 
