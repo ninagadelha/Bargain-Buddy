@@ -49,6 +49,8 @@ public class DeleteActivity extends AppCompatActivity {
     EditText userEmail, userPassword;
     TextView delBTN, homeBtn, delRes;
     String email, password;
+    //String idKey, nameKey, passwordKey, typeKey, locationKey, emailKey, activeKey, dobKey;
+    String usernameKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,10 +78,11 @@ public class DeleteActivity extends AppCompatActivity {
                     userPassword.requestFocus();
                     return;
                 }
+
                 Intent intent5 = new Intent(DeleteActivity.this, MainPageActivity.class);
                 startActivity(intent5);
 
-                //deleteData(String uniqueId);
+                deleteData(usernameKey);
             }
         });
 
@@ -92,32 +95,33 @@ public class DeleteActivity extends AppCompatActivity {
         });
     }
 
-//    public void deleteData(String uniqueId) {
-//        String url = "http://coms-3090-027.class.las.iastate.edu:8080/users/deleteUser" + uniqueId; // Replace with your API endpoint
-//
-//        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, url, null,
-//                new Response.Listener<JSONObject>() {
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//                        // Handle the response from the server
-//                        try {
-//                            // Assuming the server responds with a success message
-//                            String message = response.getString("message");
-//                            // Show success message to the user
-//                        } catch (JSONException e) {
-//                            e.printStackTrace();
-//                        }
-//                    }
-//                },
-//                new Response.ErrorListener() {
-//                    @Override
-//                    public void onErrorResponse(VolleyError error) {
-//                        // Handle error
-//                        error.printStackTrace();
-//                    }
-//                });
-//
-//        // Add the request to the RequestQueue.
-//        Volley.newRequestQueue(this).add(jsonObjectRequest);
-//    }
+    public void deleteData(String uniqueId) {
+        String url = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete" + usernameKey; // Replace with your API endpoint
+                    //http://coms-3090-027.class.las.iastate.edu:8080/users/deleteUser
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, url, null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the response from the server
+                        try {
+                            // Assuming the server responds with a success message
+                            String message = response.getString("message");
+                            // Show success message to the user
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle error
+                        error.printStackTrace();
+                    }
+                });
+
+        // Add the request to the RequestQueue.
+        Volley.newRequestQueue(this).add(jsonObjectRequest);
+    }
 }

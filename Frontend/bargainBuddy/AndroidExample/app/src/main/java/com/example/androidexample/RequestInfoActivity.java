@@ -26,7 +26,10 @@ import java.util.Map;
 public class RequestInfoActivity extends AppCompatActivity {
 
     TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn;
-    private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/users";
+    private static final String URL_JSON_ARRAY = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/get";
+
+    //http://coms-3090-027.class.las.iastate.edu:8080/users
+    //https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/get
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,7 +54,6 @@ public class RequestInfoActivity extends AppCompatActivity {
             public void onClick(View view) {
                 Intent intent4 = new Intent(RequestInfoActivity.this, DeleteActivity.class);
                 startActivity(intent4);
-                //DelJsonObjReq();
             }
         });
 
