@@ -15,3 +15,4 @@ public interface MessageRepository extends JpaRepository<Message, Long> {
     @Transactional
     void deleteById(int id);
 }
+

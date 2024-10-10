@@ -26,17 +26,17 @@ public class MessageController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
-    @GetMapping(path = "/Messages")
+    @GetMapping(path = "/messages")
     List<Message> getAllMessages(){
         return messageRepository.findAll();
     }
 
-    @GetMapping(path = "/Messages/{id}")
+    @GetMapping(path = "/messages/{id}")
     Message getLaptopById(@PathVariable int id){
         return messageRepository.findById(id);
     }
 
-    @PostMapping(path = "/Messages")
+    @PostMapping(path = "/messages")
     String createMessage(@RequestBody Message message){
         if (message == null)
             return failure;
@@ -44,7 +44,7 @@ public class MessageController {
         return success;
     }
 
-    @PutMapping(path = "/Messages/{id}")
+    @PutMapping(path = "/messages/{id}")
     Message updateMessage(@PathVariable int id, @RequestBody Message request){
         Message message = messageRepository.findById(id);
         if(message == null)
@@ -53,7 +53,7 @@ public class MessageController {
         return messageRepository.findById(id);
     }
 
-    @DeleteMapping(path = "/Messages/{id}")
+    @DeleteMapping(path = "/messages/{id}")
     String deleteMessage(@PathVariable int id){
         messageRepository.deleteById(id);
         return success;

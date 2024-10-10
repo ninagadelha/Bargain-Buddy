@@ -84,8 +84,8 @@ public class ChatRoom {
         this.id = id;
     }
 
-    public ArrayList<Message> getMessages(){
-        return messages;
+    public List<Message> getMessages(){
+        return this.messages;
     }
 
     public void setMessages(ArrayList<Message> messages){
