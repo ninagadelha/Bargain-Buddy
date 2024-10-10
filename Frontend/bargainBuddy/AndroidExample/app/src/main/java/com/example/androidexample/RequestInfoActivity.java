@@ -9,6 +9,8 @@ import android.widget.TextView;
 
 import android.util.Log;
 import android.widget.Button;
+import android.widget.Toast;
+
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -46,6 +48,7 @@ public class RequestInfoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 makeJsonArrayReq();
+                ConfirmRequestInfo();
             }
         });
 
@@ -103,6 +106,10 @@ public class RequestInfoActivity extends AppCompatActivity {
 
         // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
+    }
+
+    private void ConfirmRequestInfo() {
+        Toast.makeText(getApplicationContext(), "Fetching Account Info", Toast.LENGTH_LONG).show();
     }
 
 }

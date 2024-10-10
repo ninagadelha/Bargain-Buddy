@@ -7,6 +7,8 @@ import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -83,6 +85,7 @@ public class NewUserActivity extends AppCompatActivity {
                 }
 
                 sendJsonObjReq();
+                ConfirmSignup();
 
                 Intent intent = new Intent(NewUserActivity.this, RequestInfoActivity.class);
                 startActivity(intent);
@@ -121,6 +124,10 @@ public class NewUserActivity extends AppCompatActivity {
         });
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    }
+
+    private void ConfirmSignup() {
+        Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
     }
 
 }
