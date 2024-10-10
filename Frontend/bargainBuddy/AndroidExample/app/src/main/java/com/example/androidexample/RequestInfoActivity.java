@@ -27,7 +27,8 @@ import java.util.Map;
 public class RequestInfoActivity extends AppCompatActivity {
 
     TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn;
-    private static final String URL_JSON_ARRAY = "https://jsonplaceholder.typicode.com/users";
+    private static final String URL_JSON_ARRAY = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/wishlist";
+    //https://jsonplaceholder.typicode.com/users
     //private static final String URL_JSON_OBJECT = "http://coms-3090-027.class.las.iastate.edu:8080/users";
     //private static final String URL_STRING_REQ = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/fruit";
 
