@@ -1,7 +1,5 @@
 package com.example.androidexample;
 
-//test
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -9,6 +7,8 @@ import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -27,15 +27,14 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-
+// this is a test
 public class NewUserActivity extends AppCompatActivity {
 
     EditText userEmail, userPassword, username, birthday, usertype;
     TextView registerBTN, msgResponse;
     String email, usernameReg, password, custType, birthdayReg;
 
-
-    private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
+    private static final String URL_POST_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,10 +47,8 @@ public class NewUserActivity extends AppCompatActivity {
         birthday = findViewById(R.id.DOBtext);
         usertype = findViewById(R.id.typetext);
         registerBTN = findViewById(R.id.buttonRegister);
+        msgResponse = findViewById(R.id.reqResponce);
 
-//        btnJsonObj.setOnClickListener(this);
-//        btnJsonArray.setOnClickListener(this);
-//        btnSendJsonObj.setOnClickListener(this);
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -87,43 +84,51 @@ public class NewUserActivity extends AppCompatActivity {
                     return;
                 }
 
+                sendJsonObjReq();
+                //ConfirmSignup();
 
                 Intent intent = new Intent(NewUserActivity.this, RequestInfoActivity.class);
                 startActivity(intent);
             }
         });
-
-        //VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(sendJsonObjReq);
-
     }
 
-//    private void sendJsonObjReq() {
-//        JSONObject jsonObject = new JSONObject();
-//        try {
-//            //input your API parameters
-//            jsonObject.put("name", "imajsonobj");
-//            jsonObject.put("emailId", "this_is_pwd");
-//            jsonObject.put("ifActive", true);
-//        } catch (JSONException e) {
-//            e.printStackTrace();
-//        }
-//        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
-//                Const.URL_POST_CREATE_USER, jsonObject,
-//                new Response.Listener<JSONObject>() {
-//
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//                        Log.d("", response.toString());
-//                        msgResponse.setText(response.toString());
-//                    }
-//                }, new Response.ErrorListener() {
-//
-//            @Override
-//            public void onErrorResponse(VolleyError error) {
-//                VolleyLog.d("", "Error: " + error.getMessage());
-//            }
-//        });
-//
-//
-//    }
+    private void sendJsonObjReq() {
+        JSONObject jsonObject = new JSONObject();
+        try {
+
+            //input your API parameters
+            jsonObject.put("name", "nina");
+            jsonObject.put("emailId", "ngadelha@iastate.edu");
+            jsonObject.put("ifActive", true);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
+                URL_POST_CREATE_USER, jsonObject,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("", response.toString());
+                        msgResponse.setText(response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+        ConfirmSignup();
+    }
+
+    private void ConfirmSignup() {
+        Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
+    }
+
 }

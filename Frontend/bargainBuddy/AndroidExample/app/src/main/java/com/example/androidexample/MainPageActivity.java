@@ -42,7 +42,7 @@ public class MainPageActivity extends AppCompatActivity {
                     userPassword.requestFocus();
                     return;
                 }
-                Signin();
+                ConfirmDelete();
             }
         });
 
@@ -64,8 +64,8 @@ public class MainPageActivity extends AppCompatActivity {
 
     }
 
-    private void Signin() {
-        Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
+    private void ConfirmDelete() {
+        Toast.makeText(getApplicationContext(), "Signing in", Toast.LENGTH_LONG).show();
         Intent intent = new Intent(MainPageActivity.this, OptionsActivity.class);
         startActivity(intent);
     }
