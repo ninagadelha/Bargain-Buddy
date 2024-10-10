@@ -85,7 +85,7 @@ public class NewUserActivity extends AppCompatActivity {
                 }
 
                 sendJsonObjReq();
-                ConfirmSignup();
+                //ConfirmSignup();
 
                 Intent intent = new Intent(NewUserActivity.this, RequestInfoActivity.class);
                 startActivity(intent);
@@ -124,6 +124,7 @@ public class NewUserActivity extends AppCompatActivity {
         });
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+        ConfirmSignup();
     }
 
     private void ConfirmSignup() {
