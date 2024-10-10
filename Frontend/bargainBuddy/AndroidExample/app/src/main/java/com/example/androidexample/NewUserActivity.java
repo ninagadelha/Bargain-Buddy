@@ -87,7 +87,6 @@ public class NewUserActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
     }
 
     private void sendJsonObjReq() {
@@ -100,6 +99,7 @@ public class NewUserActivity extends AppCompatActivity {
         } catch (JSONException e) {
             e.printStackTrace();
         }
+
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
                 URL_POST_CREATE_USER, jsonObject,
                 new Response.Listener<JSONObject>() {
