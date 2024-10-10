@@ -25,15 +25,15 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-
+// this is a test
 public class NewUserActivity extends AppCompatActivity {
 
     EditText userEmail, userPassword, username, birthday, usertype;
     TextView registerBTN, msgResponse;
     String email, usernameReg, password, custType, birthdayReg;
 
-
-    private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
+    //private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
+    private static final String URL_POST_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/wishlist";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,9 +47,6 @@ public class NewUserActivity extends AppCompatActivity {
         usertype = findViewById(R.id.typetext);
         registerBTN = findViewById(R.id.buttonRegister);
 
-       /* btnJsonObj.setOnClickListener(this);
-        btnJsonArray.setOnClickListener(this);
-        btnSendJsonObj.setOnClickListener(this);*/
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -85,28 +82,27 @@ public class NewUserActivity extends AppCompatActivity {
                     return;
                 }
 
+                sendJsonObjReq();
 
                 Intent intent = new Intent(NewUserActivity.this, RequestInfoActivity.class);
                 startActivity(intent);
             }
         });
-
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(sendJsonObjReq);
-
     }
 
     private void sendJsonObjReq() {
         JSONObject jsonObject = new JSONObject();
         try {
             //input your API parameters
-            jsonObject.put("name", "imajsonobj");
-            jsonObject.put("emailId", "this_is_pwd");
+            jsonObject.put("name", "nina");
+            jsonObject.put("emailId", "ngadelha@iastate.edu");
             jsonObject.put("ifActive", true);
         } catch (JSONException e) {
             e.printStackTrace();
         }
+
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
-                Const.URL_POST_CREATE_USER, jsonObject,
+                URL_POST_CREATE_USER, jsonObject,
                 new Response.Listener<JSONObject>() {
 
                     @Override
@@ -122,6 +118,6 @@ public class NewUserActivity extends AppCompatActivity {
             }
         });
 
-
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 }
