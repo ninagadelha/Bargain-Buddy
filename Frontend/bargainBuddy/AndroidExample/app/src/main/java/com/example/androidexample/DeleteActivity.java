@@ -50,7 +50,7 @@ public class DeleteActivity extends AppCompatActivity {
     TextView delBTN, homeBtn, delRes;
     String email, password;
     //String idKey, nameKey, passwordKey, typeKey, locationKey, emailKey, activeKey, dobKey;
-    String usernameKey;
+    String idKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,7 +82,7 @@ public class DeleteActivity extends AppCompatActivity {
                 Intent intent5 = new Intent(DeleteActivity.this, MainPageActivity.class);
                 startActivity(intent5);
 
-                deleteData(usernameKey);
+                deleteData(idKey);
             }
         });
 
@@ -96,21 +96,22 @@ public class DeleteActivity extends AppCompatActivity {
     }
 
     public void deleteData(String uniqueId) {
-        String url = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete" + usernameKey; // Replace with your API endpoint
+        String url = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete?id=" + idKey; // Replace with your API endpoint
                     //http://coms-3090-027.class.las.iastate.edu:8080/users/deleteUser
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, url, null,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        // Handle the response from the server
-                        try {
-                            // Assuming the server responds with a success message
-                            String message = response.getString("message");
-                            // Show success message to the user
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
+                        DisplayMessage();
+//                        try {
+//                            // Assuming the server responds with a success message
+//                            String messageConfirm = response.getString("Account Deleted");
+//                            // Show success message to the user
+//                            Toast.makeText(getApplicationContext(), messageConfirm, Toast.LENGTH_LONG).show();
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
                     }
                 },
                 new Response.ErrorListener() {
@@ -123,5 +124,9 @@ public class DeleteActivity extends AppCompatActivity {
 
         // Add the request to the RequestQueue.
         Volley.newRequestQueue(this).add(jsonObjectRequest);
+    }
+
+    private void DisplayMessage() {
+        Toast.makeText(getApplicationContext(), "Account Deleted", Toast.LENGTH_LONG).show();
     }
 }
