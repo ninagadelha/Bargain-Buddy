@@ -56,6 +56,14 @@
         />
 
     <TextView
+        android:id="@+id/DelResp"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/confirmDelete"
+        android:layout_marginTop="350dp"
+        android:text="" />
+
+    <TextView
         android:id="@+id/returnHome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

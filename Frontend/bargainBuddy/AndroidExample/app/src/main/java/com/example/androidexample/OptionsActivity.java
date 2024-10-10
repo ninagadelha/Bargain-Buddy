@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class OptionsActivity extends AppCompatActivity {
 
-    TextView messagesBtn, shopBtn, homeBtn;
+    TextView messagesBtn, shopBtn, homeBtn, wishListBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +19,16 @@ public class OptionsActivity extends AppCompatActivity {
         messagesBtn = findViewById(R.id.messages);
         shopBtn = findViewById(R.id.shop);
         homeBtn = findViewById(R.id.returnHome);
+        wishListBtn = findViewById(R.id.wishList);
+
+
+        shopBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent3 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+                startActivity(intent3);
+            }
+        });
 
         messagesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -28,10 +38,11 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-        shopBtn.setOnClickListener(new View.OnClickListener() {
+        wishListBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent3 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+
+                Intent intent3 = new Intent(OptionsActivity.this, WishlistActivity.class);
                 startActivity(intent3);
             }
         });
