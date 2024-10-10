@@ -29,6 +29,34 @@ public class UserController {
         return userRepository.findById(id);
     }
 
+    @GetMapping(path = "users/login")
+    //Getting username and checking the password with username given
+    User logIn(@RequestParam String username, @RequestParam String password){
+        User user = userRepository.findByName(username);
+        if(user == null){
+            return null; //Returning null if user doesnt exist
+        }
+        if(user.getPassword().equals(password)){
+            user.setIsActive(true); //Setting active to true for being logged in
+            userRepository.save(user); //Saving changes to database
+            return user;
+        } else {
+            return null; //Returning null if password doesnt match
+        }
+    }
+
+    @GetMapping(path = "users/logout")
+    String logOut(@RequestParam int id) {
+        User user = userRepository.findById(id);
+        if (user == null) {
+            return failure; //Returning failure if user doesnt exist
+        } else {
+            user.setIsActive(false); //Setting to false for logging out
+            userRepository.save(user); //Saving changes to database
+            return success;
+        }
+    }
+
     @PostMapping(path = "/createUser")
     //How to make custom request body or do I even need one
     String createUser(@RequestBody User user){
