@@ -14,22 +14,38 @@
         android:layout_width="200dp"
         android:layout_height="200dp"
         android:layout_centerHorizontal="true"
-        android:src="@drawable/bargainbuddy"
-        />
+        android:src="@drawable/bargainbuddy"/>
+
+    <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"/>
 
     <ListView
         android:id="@+id/wishListView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="wrap_content"
+        android:layout_below="@id/header" />
 
     <TextView
-        android:id="@+id/responce"
-        android:layout_width="fill_parent"
+        android:id="@+id/testBTN"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/wishListView"
-        android:layout_marginTop="350dp"
-        android:text="" />
+        android:layout_below="@id/image"
+        android:background="@drawable/button_background"
+        android:gravity="center"
+        android:padding="5dp"
+        android:text="Update Wishlist"
+        android:textColor="@color/white"
+        android:textSize="24sp"/>
 
+<!--    <TextView-->
+<!--        android:id="@+id/responce"-->
+<!--        android:layout_width="fill_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_below="@+id/testBTN"-->
+<!--        android:layout_marginTop="350dp"-->
+<!--        android:text="" />-->
 
     <TextView
         android:id="@+id/returnHomeBTN"
@@ -41,19 +57,6 @@
         android:padding="5dp"
         android:text="Return to Homepage"
         android:textColor="@color/white"
-        android:textSize="24sp" />
-
-    <TextView
-        android:id="@+id/testBTN"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginVertical="800dp"
-        android:layout_below="@+id/image"
-        android:background="@drawable/button_background"
-        android:gravity="center"
-        android:padding="5dp"
-        android:text="Return to Homepage"
-        android:textColor="@color/white"
-        android:textSize="24sp" />
+        android:textSize="24sp"/>
 
 </RelativeLayout>
