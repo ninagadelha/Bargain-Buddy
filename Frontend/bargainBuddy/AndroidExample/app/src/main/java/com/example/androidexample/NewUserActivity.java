@@ -93,10 +93,12 @@ public class NewUserActivity extends AppCompatActivity {
     private void sendJsonObjReq() {
         JSONObject jsonObject = new JSONObject();
         try {
+
             //input your API parameters
             jsonObject.put("name", "nina");
             jsonObject.put("emailId", "ngadelha@iastate.edu");
             jsonObject.put("ifActive", true);
+
         } catch (JSONException e) {
             e.printStackTrace();
         }
