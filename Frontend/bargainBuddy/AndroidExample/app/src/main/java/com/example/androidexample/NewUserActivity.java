@@ -32,8 +32,7 @@ public class NewUserActivity extends AppCompatActivity {
     TextView registerBTN, msgResponse;
     String email, usernameReg, password, custType, birthdayReg;
 
-    //private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
-    private static final String URL_POST_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/wishlist";
+    private static final String URL_POST_CREATE_USER = "http://coms-3090-027.class.las.iastate.edu:8080/users";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
