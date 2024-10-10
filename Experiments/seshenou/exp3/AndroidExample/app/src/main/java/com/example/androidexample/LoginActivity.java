@@ -60,18 +60,18 @@ public class LoginActivity extends AppCompatActivity {
 
 
 
-              /*  *//* when login button is pressed, use intent to switch to Login Activity *//*
+                 /*  when login button is pressed, use intent to switch to Login Activity */
                 Intent intent = new Intent(LoginActivity.this, MainActivity.class);
                 intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
                 intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
-                startActivity(intent);  // go to MainActivity with the key-value data*/
+                startActivity(intent);  // go to MainActivity with the key-value data
 
 
-                if (username.isEmpty() || password.isEmpty()) {
+               /* if (username.isEmpty() || password.isEmpty()) {
                     Toast.makeText(LoginActivity.this, "Please enter username and password", Toast.LENGTH_SHORT).show();
                 } else {
                     login(username, password);
-                }
+                }*/
 
             }
 
@@ -105,7 +105,7 @@ public class LoginActivity extends AppCompatActivity {
 
     }
 
-    private void login(final String username, final String password) {
+   /* private void login(final String username, final String password) {
         // Create a request queue
         RequestQueue queue = Volley.newRequestQueue(this);
 
@@ -147,6 +147,6 @@ public class LoginActivity extends AppCompatActivity {
         };
         // Add the request to the RequestQueue
         queue.add(stringRequest);
-    }
+    }*/
 
 }

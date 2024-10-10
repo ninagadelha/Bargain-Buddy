@@ -40,25 +40,25 @@ public class MainActivity extends AppCompatActivity {
         button = findViewById(R.id.button);
         textView = findViewById(R.id.textView);
 
-        String url = "coms-3090-027.class.las.iastate.edu:8080/users";
+/*        String url = "coms-3090-027.class.las.iastate.edu:8080/users";
 
         RequestQueue queue = Volley.newRequestQueue( this );
 
         StringRequest stringRequest = new StringRequest(Request.Method.GET, url, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
-textView.setText(response);
+                textView.setText(response);
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-        textView.setText(error.toString());
+                textView.setText(error.toString());
             }
 
 
-        });
+        });*/
 
-        button.setOnClickListener(new View.OnClickListener(){
+    /*    button.setOnClickListener(new View.OnClickListener(){
             @Override
 
             public void onClick(View view){
@@ -66,7 +66,7 @@ textView.setText(response);
             }
 
         });
-
+*/
         /* extract data passed into this activity from another activity */
         Bundle extras = getIntent().getExtras();
         if(extras == null) {

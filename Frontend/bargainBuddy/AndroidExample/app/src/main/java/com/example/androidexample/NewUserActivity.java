@@ -47,9 +47,9 @@ public class NewUserActivity extends AppCompatActivity {
         usertype = findViewById(R.id.typetext);
         registerBTN = findViewById(R.id.buttonRegister);
 
-        btnJsonObj.setOnClickListener(this);
+       /* btnJsonObj.setOnClickListener(this);
         btnJsonArray.setOnClickListener(this);
-        btnSendJsonObj.setOnClickListener(this);
+        btnSendJsonObj.setOnClickListener(this);*/
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
