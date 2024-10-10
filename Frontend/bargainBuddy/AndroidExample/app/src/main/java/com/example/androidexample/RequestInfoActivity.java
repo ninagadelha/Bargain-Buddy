@@ -23,7 +23,6 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public class RequestInfoActivity extends AppCompatActivity {
 
     TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn;
@@ -44,8 +43,6 @@ public class RequestInfoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 makeJsonArrayReq();
-                //makeJsonObjReq();
-                //makeStringReq();
             }
         });
 
@@ -54,6 +51,7 @@ public class RequestInfoActivity extends AppCompatActivity {
             public void onClick(View view) {
                 Intent intent4 = new Intent(RequestInfoActivity.this, DeleteActivity.class);
                 startActivity(intent4);
+                //DelJsonObjReq();
             }
         });
 
@@ -103,47 +101,6 @@ public class RequestInfoActivity extends AppCompatActivity {
 
         // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
-
-//    private void makeStringReq() {
-//
-//        StringRequest stringRequest = new StringRequest(
-//                Request.Method.GET,
-//                URL_STRING_REQ,
-//                new Response.Listener<String>() {
-//                    @Override
-//                    public void onResponse(String response) {
-//                        // Handle the successful response here
-//                        Log.d("Volley Response", response);
-//                        responceBox.setText(response.toString());
-//                    }
-//                },
-//                new Response.ErrorListener() {
-//                    @Override
-//                    public void onErrorResponse(VolleyError error) {
-//                        // Handle any errors that occur during the request
-//                        Log.e("Volley Error", error.toString());
-//                    }
-//                }
-//        ) {
-//            @Override
-//            public Map<String, String> getHeaders() {
-//                Map<String, String> headers = new HashMap<>();
-////                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-////                headers.put("Content-Type", "application/json");
-//                return headers;
-//            }
-//
-//            @Override
-//            protected Map<String, String> getParams() {
-//                Map<String, String> params = new HashMap<>();
-////                params.put("param1", "value1");
-////                params.put("param2", "value2");
-//                return params;
-//            }
-//        };
-//
-//        // Adding request to request queue
-//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
-
-        }
     }
+
+}
