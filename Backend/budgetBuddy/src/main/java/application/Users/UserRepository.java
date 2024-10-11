@@ -7,12 +7,15 @@ import org.springframework.transaction.annotation.Transactional;
 public interface UserRepository extends JpaRepository<User, Long> {
     User findById(int id);
 
-    int findIdByName(String username);
+    int findIdByName(String name);
 
-    User findByName(String username);
+    User findByName(String name);
 
     @Transactional
-    void deleteByName(String username);
+    void deleteByName(String name);
+
+    @Transactional
+    void deleteById(int id);
 
     boolean existsByName(String name);
 }

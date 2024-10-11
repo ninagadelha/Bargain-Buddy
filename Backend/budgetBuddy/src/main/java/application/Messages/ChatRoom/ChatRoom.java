@@ -2,12 +2,13 @@ package application.Messages.ChatRoom;
 
 import jakarta.persistence.*;
 import java.util.ArrayList;
+import java.util.List;
 
 import application.Messages.Message.Message;
 import application.Users.User;
 /**
  *
- * @author Vivek Bengre
+ * @author Caleb and Nate
  *
  */
 
@@ -22,11 +23,11 @@ public class ChatRoom {
     private int id;
 
     @ManyToOne
-    @JoinColumn(name = "sender_id")
+    @JoinColumn(name = "sender")
     private User sender;
 
     @ManyToOne
-    @JoinColumn(name = "recipient_id")
+    @JoinColumn(name = "recipient")
     private User recipient;
 
     /*
@@ -36,8 +37,8 @@ public class ChatRoom {
      * @JoinColumn defines the ownership of the foreign key i.e. the user table will have a field called laptop_id
      */
     @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "chatroom_id")
-    private ArrayList<Message> messages;
+    @JoinColumn(name = "chatroom")
+    private List<Message> messages;
 
     public ChatRoom(User sender, User recipient) {
         this.sender = sender;
@@ -46,6 +47,7 @@ public class ChatRoom {
     }
 
     public ChatRoom() {
+        this.messages = new ArrayList<>();
     }
 
     public User getRecipient() {
@@ -66,15 +68,13 @@ public class ChatRoom {
 
     //TODO
     //Uncomment out when added to users
-    /*
-    public boolean getSenderActive() {
-        return this.sender.getIsActive();
-    }
-
-    public boolean getRecipientActive() {
-        return this.recipient.getIsActive();
-    }
-    */
+//    public boolean getSenderActive() {
+//        return this.sender.getIsActive();
+//    }
+//
+//    public boolean getRecipientActive() {
+//        return this.recipient.getIsActive();
+//    }
 
     public int getChatId(){
         return this.id;
@@ -84,8 +84,8 @@ public class ChatRoom {
         this.id = id;
     }
 
-    public ArrayList<Message> getMessages(){
-        return messages;
+    public List<Message> getMessages(){
+        return this.messages;
     }
 
     public void setMessages(ArrayList<Message> messages){

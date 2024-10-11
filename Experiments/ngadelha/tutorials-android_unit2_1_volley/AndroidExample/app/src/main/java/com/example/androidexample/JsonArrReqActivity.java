@@ -24,7 +24,7 @@ public class JsonArrReqActivity extends AppCompatActivity {
     private Button btnJsonArrReq;
     private TextView msgResponse;
 
-    private static final String URL_JSON_ARRAY = "https://jsonplaceholder.typicode.com/users";
+    private static final String URL_JSON_ARRAY = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/fruit";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
