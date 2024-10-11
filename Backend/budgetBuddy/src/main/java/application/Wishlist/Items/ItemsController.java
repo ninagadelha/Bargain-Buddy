@@ -1,4 +1,7 @@
-package application.Wishlist;
+package application.Wishlist.Items;
+
+import application.Wishlist.Wishlists.Wishlist;
+import application.Wishlist.Wishlists.WishlistRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +19,8 @@ public class ItemsController {
 
     @Autowired
     ItemsRepository itemsRepository;
+    @Autowired
+    WishlistRepository wishlistRepository;
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
@@ -37,9 +42,15 @@ public class ItemsController {
 
     @PostMapping(path = "/items")
     String createMessage(@RequestBody Items item){
-        if (item == null)
+        if(item == null)
             return failure;
         itemsRepository.save(item);
+        Wishlist wishlist = wishlistRepository.findByUserId(item.getUserId()).get(0);
+        if(wishlist == null)
+            return failure;
+        int total = wishlist.getTotal() + item.getPrice();
+        wishlist.setTotal(total);
+        wishlistRepository.save(wishlist);
         return success;
     }
 
@@ -54,6 +65,15 @@ public class ItemsController {
 
     @DeleteMapping(path = "/items/{id}")
     String deleteItem(@PathVariable int id){
+        Items item = itemsRepository.findById(id);
+        if(item == null)
+            return failure;
+        Wishlist wishlist = wishlistRepository.findByUserId(item.getUserId()).get(0);
+        if(wishlist == null)
+            return failure;
+        int total = wishlist.getTotal() - item.getPrice();
+        wishlist.setTotal(total);
+        wishlistRepository.save(wishlist);
         itemsRepository.deleteById(id);
         return success;
     }
