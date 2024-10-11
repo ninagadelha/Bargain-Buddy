@@ -2,6 +2,7 @@ package application.Users;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.query.Param;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -54,6 +55,14 @@ public class UserController {
             user.setIsActive(false); //Setting to false for logging out
             userRepository.save(user); //Saving changes to database
             return success;
+        }
+    }
+
+    @PutMapping(path = "/edit")
+    String editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement){
+        User user = userRepository.findById(id);
+        if(user == null){
+            return failure;
         }
     }
 
