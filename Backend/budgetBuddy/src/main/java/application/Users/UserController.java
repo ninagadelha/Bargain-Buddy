@@ -69,7 +69,7 @@ public class UserController {
     @PostMapping(path = "/createUser")
     //How to make custom request body or do I even need one
     String createUser(@RequestBody User user){
-        if (user == null || (user.getName() == null || userRepository.existsByName(user.getName()) || user.getPassword() == null) || user.getType() == 0 || user.getEmail() == null) {
+        if (user == null || user.getName() == null || userRepository.existsByName(user.getName()) || user.getPassword() == null || user.getType() == 0 || user.getEmail() == null) {
             //Will have to change to something like "Error in information"
             return failure;
         }
