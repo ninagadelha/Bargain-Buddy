@@ -34,7 +34,9 @@ public class NewUserActivity extends AppCompatActivity {
     TextView registerBTN, msgResponse;
     String email, usernameReg, password, custType, birthdayReg;
 
+
     private static final String URL_POST_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +50,7 @@ public class NewUserActivity extends AppCompatActivity {
         usertype = findViewById(R.id.typetext);
         registerBTN = findViewById(R.id.buttonRegister);
         msgResponse = findViewById(R.id.reqResponce);
+
 
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
@@ -91,6 +94,7 @@ public class NewUserActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
     }
 
     private void sendJsonObjReq() {
@@ -124,7 +128,9 @@ public class NewUserActivity extends AppCompatActivity {
         });
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+
         ConfirmSignup();
+
     }
 
     private void ConfirmSignup() {
