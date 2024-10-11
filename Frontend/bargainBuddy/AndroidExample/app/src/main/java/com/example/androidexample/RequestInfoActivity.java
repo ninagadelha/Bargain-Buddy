@@ -23,7 +23,7 @@ import java.util.Map;
 
 public class RequestInfoActivity extends AppCompatActivity {
 
-    TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn;
+    TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn, editUser;
 
     private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
 
@@ -38,6 +38,7 @@ public class RequestInfoActivity extends AppCompatActivity {
         welcomemsg = findViewById(R.id.welcomeMessage);
         responceBox = findViewById(R.id.ObjResponse);
         homeBtn = findViewById(R.id.returnHome);
+        editUser = findViewById(R.id.editUser);
 
         requestInfo.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -58,6 +59,15 @@ public class RequestInfoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(RequestInfoActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
+
+
+        editUser.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(RequestInfoActivity.this, EditUserActivity.class);
                 startActivity(intent);
             }
         });

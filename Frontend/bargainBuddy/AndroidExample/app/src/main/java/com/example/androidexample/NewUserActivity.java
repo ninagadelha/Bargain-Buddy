@@ -33,7 +33,7 @@ public class NewUserActivity extends AppCompatActivity {
     String email, usernameReg, password, custType, birthdayReg;
 
 
-    private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
+    private static final String URL_POST_CREATE_USER = "https://jsonplaceholder.typicode.com/users/1";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,9 +47,7 @@ public class NewUserActivity extends AppCompatActivity {
         usertype = findViewById(R.id.typetext);
         registerBTN = findViewById(R.id.buttonRegister);
 
-        btnJsonObj.setOnClickListener(this);
-        btnJsonArray.setOnClickListener(this);
-        btnSendJsonObj.setOnClickListener(this);
+
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -91,7 +89,6 @@ public class NewUserActivity extends AppCompatActivity {
             }
         });
 
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(sendJsonObjReq);
 
     }
 
@@ -106,7 +103,7 @@ public class NewUserActivity extends AppCompatActivity {
             e.printStackTrace();
         }
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
-                Const.URL_POST_CREATE_USER, jsonObject,
+                URL_POST_CREATE_USER, jsonObject,
                 new Response.Listener<JSONObject>() {
 
                     @Override
@@ -122,6 +119,7 @@ public class NewUserActivity extends AppCompatActivity {
             }
         });
 
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
 
     }
 }
