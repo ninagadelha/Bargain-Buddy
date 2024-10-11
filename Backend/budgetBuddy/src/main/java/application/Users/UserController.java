@@ -2,6 +2,7 @@ package application.Users;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.query.Param;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -29,7 +30,43 @@ public class UserController {
         return userRepository.findById(id);
     }
 
-    @PostMapping(path = "/users/createUser")
+    @GetMapping(path = "users/login")
+    //Getting username and checking the password with username given
+    User logIn(@RequestParam String username, @RequestParam String password){
+        User user = userRepository.findByName(username);
+        if(user == null){
+            return null; //Returning null if user doesnt exist
+        }
+        if(user.getPassword().equals(password)){
+            user.setIsActive(true); //Setting active to true for being logged in
+            userRepository.save(user); //Saving changes to database
+            return user;
+        } else {
+            return null; //Returning null if password doesnt match
+        }
+    }
+
+    @GetMapping(path = "users/logout")
+    String logOut(@RequestParam int id) {
+        User user = userRepository.findById(id);
+        if (user == null) {
+            return failure; //Returning failure if user doesnt exist
+        } else {
+            user.setIsActive(false); //Setting to false for logging out
+            userRepository.save(user); //Saving changes to database
+            return success;
+        }
+    }
+
+    @PutMapping(path = "/edit")
+    String editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement){
+        User user = userRepository.findById(id);
+        if(user == null){
+            return failure;
+        }
+    }
+
+    @PostMapping(path = "/createUser")
     //How to make custom request body or do I even need one
     String createUser(@RequestBody User user){
         if (user == null || user.getName() == null || userRepository.existsByName(user.getName()) || user.getPassword() == null || user.getType() == 0 || user.getEmail() == null) {
