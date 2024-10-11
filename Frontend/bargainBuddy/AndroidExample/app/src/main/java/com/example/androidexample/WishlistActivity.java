@@ -77,7 +77,8 @@ public class WishlistActivity extends AppCompatActivity {
         listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
             public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long l) {
-                makeToast("Long Press: " + items.get(i));
+                makeToast("Removed: " + items.get(i));
+                removeItem(i);
                 return false;
             }
         });
@@ -106,6 +107,11 @@ public class WishlistActivity extends AppCompatActivity {
                 }
         });
 
+    }
+
+    public void removeItem(int remover){
+        items.remove(remover);
+        listView.setAdapter(adapter);
     }
 
     public void addItem(String item){
