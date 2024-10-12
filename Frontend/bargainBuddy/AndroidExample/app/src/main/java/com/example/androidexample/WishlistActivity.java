@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class WishlistActivity extends AppCompatActivity {
+    int id;
 
     private TextView homeBTN, msgResponce2, tempBTN, getListBTN;
     //private static final String URL_PUT_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";
@@ -41,8 +42,8 @@ public class WishlistActivity extends AppCompatActivity {
     ArrayAdapter<String> adapter;
     ArrayList<String> UserWishlist = new ArrayList<>();
 
-    EditText input1;
-    ImageView enter;
+    EditText input1, Wlistname;
+    ImageView enter, updateWlist;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +52,10 @@ public class WishlistActivity extends AppCompatActivity {
 
         input1 = findViewById(R.id.input1);
         enter = findViewById(R.id.add1);
+
+        Wlistname = findViewById(R.id.listName);
+        updateWlist = findViewById(R.id.upWlist);
+
         listView = findViewById(R.id.listview1);
 
 //        items = new ArrayList<>();
@@ -100,12 +105,38 @@ public class WishlistActivity extends AppCompatActivity {
                    makeToast("Enter an item");
                 }
                 else{
+                    makePOSTrequest(text);
                     addItem(text);
                     input1.setText("");
                     makeToast("Added: " + text);
                 }
             }
         });
+
+        updateWlist.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String listName1 = Wlistname.getText().toString();
+                if(listName1 == null || listName1.length() == 0){
+                    makeToast("Enter a wishlist name");
+                }
+                else{
+                    makePUTrequest(listName1);
+                    addItem(listName1);
+                    Wlistname.setText("");
+                    EditText editText = findViewById(R.id.listName);
+                    editText.setHint(listName1);
+                    makeToast("Wishlist name updated");
+                }
+            }
+        });
+
+//        Wlistname.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                makePUTrequest(listName1);
+//            }
+//        });
 
         getListBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -275,9 +306,6 @@ public class WishlistActivity extends AppCompatActivity {
 
 
 
-
-
-
 //    public void deleteData() {
 //        final String URL = URL_JSON_ARRAY + "items/" + itemId;
 //
@@ -304,55 +332,123 @@ public class WishlistActivity extends AppCompatActivity {
 //        Toast.makeText(getApplicationContext(), "Account Deleted", Toast.LENGTH_LONG).show();
 //    }
 
+    private void makePOSTrequest(String name) {
+        final String URL = URL_JSON_ARRAY + "items";
+        JSONObject jsonObject = new JSONObject();
+        try {
+
+            //input your API parameters
+            jsonObject.put("userId", 4);
+            jsonObject.put("item", name);
+            jsonObject.put("price", 0);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.POST,
+                URL, jsonObject,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("", response.toString());
+                        //msgResponce2.setText(response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+        //UpdateWishList();
+    }
+
+//    private void UpdateWishList() {
+//        Toast.makeText(getApplicationContext(), "Updating Wishlist", Toast.LENGTH_LONG).show();
+//    }
 
 
 
-
-
-
-
-
-
-
-
-
-
-//    private void sendJsonObjReq() {
-//        JSONObject jsonObject = new JSONObject();
+    private void makePUTrequest(String listname) {
+//        int id = 0;
+//        final String URL = URL_JSON_ARRAY + "wishlist/" + "?userId=" + 4;
+        JSONObject jsonObject = new JSONObject();
 //        try {
 //
 //            //input your API parameters
-//            jsonObject.put("name", "nina");
-//            jsonObject.put("emailId", "ngadelha@iastate.edu");
-//            jsonObject.put("ifActive", true);
+//            jsonObject.put("userId", 4);
+//            jsonObject.put("item", id);
+//            jsonObject.put("price", 0);
 //
 //        } catch (JSONException e) {
 //            e.printStackTrace();
 //        }
-//
-//        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.PUT,
-//                URL_PUT_CREATE_USER, jsonObject,
-//                new Response.Listener<JSONObject>() {
-//
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//                        Log.d("", response.toString());
-//                        msgResponce2.setText(response.toString());
-//                    }
-//                }, new Response.ErrorListener() {
-//
-//            @Override
-//            public void onErrorResponse(VolleyError error) {
-//                VolleyLog.d("", "Error: " + error.getMessage());
-//            }
-//        });
-//
-//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-//        UpdateWishList();
-//    }
-//
-//    private void UpdateWishList() {
-//        Toast.makeText(getApplicationContext(), "Updating Wishlist", Toast.LENGTH_LONG).show();
-//    }
+
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.GET,
+                URL_JSON_ARRAY + "wishlist" + "?userId=" + 4, null,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        try {
+                            id = response.getInt("id");
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                        Log.d("", response.toString());
+                        //msgResponce2.setText(response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+
+        //input your API parameters
+        try{
+            jsonObject.put("userId", 4);
+            jsonObject.put("listName", listname);
+            jsonObject.put("total", 0);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest jsonObjReq1 = new JsonObjectRequest(Request.Method.PUT,
+                URL_JSON_ARRAY + "wishlist/" + id, jsonObject,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+//                        try {
+//                            //id = response.getInt("userId");
+//                        } catch (JSONException e) {
+//                            throw new RuntimeException(e);
+//                        }
+                        Log.d("", response.toString());
+                        //msgResponce2.setText(response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq1);
+        ChangeListName();
+    }
+
+    private void ChangeListName() {
+        Toast.makeText(getApplicationContext(), "Changing List name", Toast.LENGTH_LONG).show();
+    }
 }
 
