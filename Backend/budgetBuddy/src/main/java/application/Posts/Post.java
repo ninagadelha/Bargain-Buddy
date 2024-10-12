@@ -15,7 +15,7 @@ public class Post {
     private int id;
 
     @Lob
-    private Blob image;
+    private String imagePath;
 
     private String caption;
 
@@ -34,6 +34,7 @@ public class Post {
         this.caption = caption;
         this.retailer = retailer;
         this.author = author;
+        this.imagePath = "";
     }
 
     public Post(){}
@@ -44,11 +45,11 @@ public class Post {
     public void setId(int id) {
         this.id = id;
     }
-    public Blob getImage() {
-        return image;
+    public String getImagePath() {
+        return imagePath;
     }
-    public void setImage(Blob image) {
-        this.image = image;
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
     public String getCaption() {
         return caption;
@@ -68,5 +69,7 @@ public class Post {
     public void setAuthor(User author) {
         this.author = author;
     }
+
+
 
 }
