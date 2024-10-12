@@ -42,7 +42,7 @@ public class User {
         this.email = email;
         this.type = type;
         this.location = "";
-        isActive = false;
+        this.isActive = false;
         this.DOB = DOB;
     }
 

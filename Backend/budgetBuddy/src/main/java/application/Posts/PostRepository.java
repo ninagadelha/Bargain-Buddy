@@ -15,11 +15,12 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
     List<Post> findAllByRetailer(User user);
 
+    boolean existsPostById(int id);
+
     //Purpose of transactional?
     @Transactional
     void deleteById(int id);
 
     void deleteAllByAuthor(User user);
 
-    //void deleteAllByAuthorName(String name);
 }
