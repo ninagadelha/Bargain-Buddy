@@ -9,7 +9,7 @@ import java.util.List;
 public interface PostRepository extends JpaRepository<Post, Long> {
     Post findById(int id);
 
-    List<Post> findAllByAuthor(User user);
+    List<Post> findAllByAuthorId(int id);
 
     List<Post> findAllByCaption(String caption);
 
