@@ -33,12 +33,12 @@ class Main {
     @Bean
     CommandLineRunner initUser(UserRepository userRepository) {
         return args -> {
-//            User user1 = new User("John", "WACKY", "john@media.com", 1, 12092003);
-//            User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, 10011999);
-//            User user3 = new User("Sushi", "WOO", "sushiwoo@yahoo.com", 2, 120941987);
-//            userRepository.save(user1);
-//            userRepository.save(user2);
-//            userRepository.save(user3);
+            User user1 = new User("John", "WACKY", "john@media.com", 1, 12092003);
+            User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, 10011999);
+            User user3 = new User("Sushi", "WOO", "sushiwoo@yahoo.com", 2, 120941987);
+            userRepository.save(user1);
+            userRepository.save(user2);
+            userRepository.save(user3);
         };
       }
 

@@ -1,8 +1,8 @@
 package application.Users;
 
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.repository.query.Param;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -32,17 +32,20 @@ public class UserController {
 
     @GetMapping(path = "users/login")
     //Getting username and checking the password with username given
-    User logIn(@RequestParam String username, @RequestParam String password){
+//    ResponseEntity<Map<String, String>>
+        String logIn(@RequestParam("username") String username, @RequestParam("password") String password){
         User user = userRepository.findByName(username);
         if(user == null){
-            return null; //Returning null if user doesnt exist
+            return failure; //Returning null if user doesn't exist
         }
         if(user.getPassword().equals(password)){
             user.setIsActive(true); //Setting active to true for being logged in
             userRepository.save(user); //Saving changes to database
-            return user;
+            return success;
+//            return ResponseEntity.ok(Map.of("message", "success"));
         } else {
-            return null; //Returning null if password doesnt match
+            return failure; //Returning null if password doesn't match
+//            return ResponseEntity.ok(Map.of("message", "failure"));
         }
     }
 
@@ -64,6 +67,7 @@ public class UserController {
         if(user == null){
             return failure;
         }
+        return success;
     }
 
     @PostMapping(path = "/createUser")
