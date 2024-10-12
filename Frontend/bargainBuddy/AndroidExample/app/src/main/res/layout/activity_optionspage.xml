@@ -71,4 +71,41 @@
         android:textColor="@color/white"
         android:textSize="24sp" />
 
+    <TextView
+        android:id="@+id/signOut"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="750dp"
+        android:background="@drawable/button_background"
+        android:gravity="center"
+        android:padding="5dp"
+        android:text="Sign Out"
+        android:textColor="@color/white"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/Posting"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="350dp"
+        android:background="@drawable/button_background"
+        android:gravity="center"
+        android:padding="5dp"
+        android:text="Make a Post"
+        android:textColor="@color/white"
+        android:textSize="24sp" />
+
+    <EditText
+        android:id="@+id/postMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="400dp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:hint="Say something to your community"
+        android:textColor="@color/black"
+        android:textSize="24sp" />
+
+
+
 </RelativeLayout>
