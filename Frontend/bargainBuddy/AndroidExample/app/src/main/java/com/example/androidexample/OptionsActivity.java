@@ -31,11 +31,13 @@ import java.util.Map;
 
 public class OptionsActivity extends AppCompatActivity {
 
+
     private static final String URL_POST = "coms-3090-027.class.las.iastate.edu:8080/users/login";
 
-    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse;
+    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn;
     EditText  postField;
     String postMessage;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,9 +47,22 @@ public class OptionsActivity extends AppCompatActivity {
         messagesBtn = findViewById(R.id.messages);
         shopBtn = findViewById(R.id.shop);
         homeBtn = findViewById(R.id.returnHome);
+
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
         postField = findViewById(R.id.postMessage);
+
+        wishListBtn = findViewById(R.id.wishList);
+
+
+        shopBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent3 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+                startActivity(intent3);
+            }
+        });
+
 
         messagesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -57,10 +72,11 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-        shopBtn.setOnClickListener(new View.OnClickListener() {
+        wishListBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent3 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+
+                Intent intent3 = new Intent(OptionsActivity.this, WishlistActivity.class);
                 startActivity(intent3);
             }
         });

@@ -2,9 +2,14 @@ package application.Posts;
 
 import application.Users.User;
 import application.Users.UserRepository;
+//import com.amazonaws.services.s3.AmazonS3;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.sql.Blob;
 
 import java.io.IOException;
@@ -16,6 +21,7 @@ public class PostController {
     @Autowired
     PostRepository postRepository;
 
+    private String bucket = "309-photos-and-videos";
     private String success = "{\"message\":\"Successfully uploaded post\"}";
     private String failure = "{\"message\":\"Failed to upload post.\"}";
 
@@ -28,11 +34,16 @@ public class PostController {
     }
 
     @PostMapping(path = "/post/create")
-    String addPost(@RequestPart("image") MultipartFile image, @RequestPart("caption") String caption, @RequestPart("authorId") int authorId, @RequestParam("retailerId") int retailerId) {
+    String addPost(@RequestPart("image") MultipartFile file, @RequestPart("caption") String caption, @RequestPart("authorId") int authorId, @RequestParam("retailerId") int retailerId) throws IOException{
         try{
-            byte[] bytes = image.getBytes();
-            Blob imageBlob = new javax.sql.rowset.serial.SerialBlob(bytes);
-            Post post = new Post(imageBlob, caption, userRepository.findById(authorId), userRepository.findById(retailerId));
+//            Files.copy(file.getInputStream(), tempFile, StandardCopyOption.REPLACE_EXISTING);
+//            Path tempFile = Files.createTempFile(null, file.getOriginalFilename());
+//            String key = "" + authorId;
+//            String response = S3.uploadFile(bucket, key, tempFile);
+//            return ResponseEntity.ok("File uploaded successfully. ETag: " + response);
+//            byte[] bytes = file.getBytes();
+//            Blob imageBlob = new javax.sql.rowset.serial.SerialBlob(bytes);
+//            Post post = new Post(imageBlob, caption, userRepository.findById(authorId), userRepository.findById(retailerId));
             if (!userRepository.existsByName(post.getAuthor().getName())){
                 return failure;
             }
