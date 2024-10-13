@@ -7,7 +7,7 @@ import jakarta.persistence.Id;
 
 /**
  *
- * @author Vivek Bengre
+ * @author Caleb and Nate
  */
 
 @Entity

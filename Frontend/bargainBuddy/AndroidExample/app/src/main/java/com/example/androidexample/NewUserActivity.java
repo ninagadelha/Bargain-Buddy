@@ -27,7 +27,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-
+// this is a test
 public class NewUserActivity extends AppCompatActivity {
 
     EditText userEmail, userPassword, username, birthday, usertype;
@@ -37,6 +37,7 @@ public class NewUserActivity extends AppCompatActivity {
 
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
     //private static final String URL_POST_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +51,8 @@ public class NewUserActivity extends AppCompatActivity {
         usertype = findViewById(R.id.typetext);
         registerBTN = findViewById(R.id.buttonRegister);
         msgResponse = findViewById(R.id.reqResponce);
+
+
 
         registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -93,6 +96,7 @@ public class NewUserActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
     }
 
 //    private void sendJsonObjReq() {
@@ -163,7 +167,9 @@ public class NewUserActivity extends AppCompatActivity {
         });
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+
         ConfirmSignup();
+
     }
 
     private void ConfirmSignup() {

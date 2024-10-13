@@ -9,11 +9,13 @@ import java.util.List;
 public interface PostRepository extends JpaRepository<Post, Long> {
     Post findById(int id);
 
-    List<Post> findAllByAuthor(User user);
+    List<Post> findAllByAuthorId(int id);
 
     List<Post> findAllByCaption(String caption);
 
     List<Post> findAllByRetailer(User user);
+
+    boolean existsPostById(int id);
 
     //Purpose of transactional?
     @Transactional
@@ -21,5 +23,4 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
     void deleteAllByAuthor(User user);
 
-    //void deleteAllByAuthorName(String name);
 }

@@ -42,7 +42,7 @@ public class User {
         this.email = email;
         this.type = type;
         this.location = "";
-        isActive = false;
+        this.isActive = false;
         this.DOB = DOB;
     }
 
@@ -104,5 +104,8 @@ public class User {
     public boolean getIsActive(){return isActive;}
 
     public void setIsActive(boolean isActive){this.isActive = isActive;}
-    
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }
