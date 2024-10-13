@@ -33,18 +33,18 @@ public class UserController {
     @GetMapping(path = "users/login")
     //Getting username and checking the password with username given
 //    ResponseEntity<Map<String, String>>
-        String logIn(@RequestParam("username") String username, @RequestParam("password") String password){
+        User logIn(@RequestParam("username") String username, @RequestParam("password") String password){
         User user = userRepository.findByName(username);
         if(user == null){
-            return failure; //Returning null if user doesn't exist
+            return null; //Returning null if user doesn't exist
         }
         if(user.getPassword().equals(password)){
             user.setIsActive(true); //Setting active to true for being logged in
             userRepository.save(user); //Saving changes to database
-            return success;
+            return user;
 //            return ResponseEntity.ok(Map.of("message", "success"));
         } else {
-            return failure; //Returning null if password doesn't match
+            return null; //Returning null if password doesn't match
 //            return ResponseEntity.ok(Map.of("message", "failure"));
         }
     }
@@ -95,7 +95,7 @@ public class UserController {
 
     @PostMapping(path = "/createUser")
     String createUser(@RequestBody User user){
-        if (user == null || user.getName() == null || userRepository.existsByName(user.getName()) || user.getPassword() == null || user.getType() == 0 || user.getEmail() == null || user.getDOB() == 0) {
+        if (user == null || user.getName() == null || userRepository.existsByName(user.getName()) || user.getPassword() == null || user.getType() == 0 || user.getEmail() == null || user.getDOB() == null) {
             return failure;
         }
         userRepository.save(user);
