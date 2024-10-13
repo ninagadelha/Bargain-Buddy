@@ -37,14 +37,14 @@ class Main {
     @Bean
     CommandLineRunner initUser(UserRepository userRepository, ItemsRepository itemsRepository, WishlistRepository wishlistRepository) {
         return args -> {
-            User user1 = new User("John", "WACKY", "john@media.com", 1, 12092003);
-            User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, 10011999);
-            User user3 = new User("Sushi", "WOO", "sushiwoo@yahoo.com", 2, 120941987);
+            User user1 = new User("John", "WACKY", "john@media.com", 1, "12/09/2003");
+            User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, "10011999");
+            User user3 = new User("Sushi", "WOO", "sushiwoo@yahoo.com", 2, "120941987");
             userRepository.save(user1);
             userRepository.save(user2);
             userRepository.save(user3);
 
-            User testUser1 = new User("Nina", "ABCD", "ninaisawesome@gmail.com", 1, 5162003);
+            User testUser1 = new User("Nina", "ABCD", "ninaisawesome@gmail.com", 1, "05/16/2003");
             userRepository.save(testUser1);
             int userId = testUser1.getId();
 //            (String item, int price, int userId)
@@ -62,7 +62,7 @@ class Main {
             wishlistRepository.save(wish1);
 
 
-            User testUser2 = new User("Caleb", "DCBA", "cihem@gmail.com", 1, 12051996);
+            User testUser2 = new User("Caleb", "DCBA", "cihem@gmail.com", 1, "12/05/1996");
             userRepository.save(testUser2);
             userId = testUser2.getId();
 //            (String item, int price, int userId)

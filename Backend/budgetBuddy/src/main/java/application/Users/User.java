@@ -24,7 +24,7 @@ public class User {
     private String location;
     private int type;
     private String email;
-    private int DOB;
+    private String DOB;
     private boolean isActive;
 
     /*
@@ -36,7 +36,7 @@ public class User {
     //@OneToOne(cascade = CascadeType.ALL)
 
 
-    public User(String name, String password, String email, int type, int DOB) {
+    public User(String name, String password, String email, int type, String DOB) {
         this.name = name;
         this.password = password;
         this.email = email;
@@ -97,9 +97,9 @@ public class User {
         this.type = type;
     }
 
-    public int getDOB(){return DOB;}
+    public String getDOB(){return DOB;}
 
-    public void setDOB(int DOB){this.DOB = DOB;}
+    public void setDOB(String DOB){this.DOB = DOB;}
 
     public boolean getIsActive(){return isActive;}
 
