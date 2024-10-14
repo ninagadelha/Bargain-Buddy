@@ -64,7 +64,7 @@ public class MainPageActivity extends AppCompatActivity {
                     return;
                 }
 
-                Signin();
+                //Signin();
                 /*makeJsonObjReq(username, password);
                 if (!isNULL){
                     //Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
@@ -73,7 +73,6 @@ public class MainPageActivity extends AppCompatActivity {
                 else{
                     Toast.makeText(getApplicationContext(), "You are on the naughty list", Toast.LENGTH_LONG).show();
                 }*/
-=======
                 ConfirmDelete();
 
             }
