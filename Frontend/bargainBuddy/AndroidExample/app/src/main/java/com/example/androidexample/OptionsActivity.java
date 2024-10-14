@@ -31,11 +31,11 @@ import java.util.Map;
 
 public class OptionsActivity extends AppCompatActivity {
 
+   //private static final String URL_POST = "http://coms-3090-027.class.las.iastate.edu:8080/post/create";
+    private static final String URL_POST = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
 
-    private static final String URL_POST = "coms-3090-027.class.las.iastate.edu:8080/users/login";
-
-    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn;
-    EditText  postField;
+    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn, editAcct, purchase;
+    EditText postField;
     String postMessage;
 
 
@@ -43,14 +43,14 @@ public class OptionsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_optionspage);
-
+        purchase = findViewById(R.id.purchase);
         messagesBtn = findViewById(R.id.messages);
         shopBtn = findViewById(R.id.shop);
         homeBtn = findViewById(R.id.returnHome);
+        editAcct = findViewById(R.id.editUser);
 
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
-        postField = findViewById(R.id.postMessage);
 
         wishListBtn = findViewById(R.id.wishList);
 
@@ -98,23 +98,30 @@ public class OptionsActivity extends AppCompatActivity {
         });
 
 
+        editAcct.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, EditUserActivity.class);
+                startActivity(intent);
+            }
+        });
 
         postBtn.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, PostActivity.class);
+                startActivity(intent);
 
-                postMessage = postField.getText().toString().trim();
-                if (TextUtils.isEmpty(postMessage)) {
-                    postField.setError("Please write something to your community");
-                    postField.requestFocus();
-                    return;
-                }
-              else {
+            }
+        });
 
-                    Intent intent = new Intent(OptionsActivity.this, OptionsActivity.class);
-                    startActivity(intent);
-                }
+        purchase.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, PurchaseHistoryActivity.class);
+                startActivity(intent);
 
             }
         });
@@ -122,55 +129,68 @@ public class OptionsActivity extends AppCompatActivity {
 
     }
 
-    private void postRequest() {
 
-        // Convert input to JSONObject
-        JSONObject postBody = null;
-        try{
-            // etRequest should contain a JSON object string as your POST body
-            // similar to what you would have in POSTMAN-body field
-            // and the fields should match with the object structure of @RequestBody on sb
-            postBody = new JSONObject(postField.getText().toString());
-        } catch (Exception e){
-            e.printStackTrace();
-        }
+    /*private void makeStringReqWithBody(JSONObject jsonBody) {
+        final String mRequestBody = jsonBody.toString();
 
-        JsonObjectRequest request = new JsonObjectRequest(
+        StringRequest stringRequest = new StringRequest(
                 Request.Method.POST,
-                URL_POST,
-                postBody,
-                new Response.Listener<JSONObject>() {
+                URL_STRING_REQ,
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        tvResponse.setText(response.toString());
+                    public void onResponse(String response) {
+                        // Handle the successful response here
+                        Log.d("Volley Response", response);
+                        msgResponse.setText(response.toString());
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        tvResponse.setText(error.getMessage());
+                        // Handle any errors that occur during the request
+                        Log.e("Volley Error", error.toString());
+                        msgResponse.setText(error.toString());
                     }
                 }
-        ){
+        ) {
+
             @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
-                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                //                headers.put("Content-Type", "application/json");
+            public String getBodyContentType() {
+                return "application/json; charset=utf-8";
+            }
+
+            @Override
+            public byte[] getBody() throws AuthFailureError {
+                try {
+                    return mRequestBody == null ? null : mRequestBody.getBytes("utf-8");
+                } catch (UnsupportedEncodingException uee) {
+                    VolleyLog.d("Unsupported Encoding while trying to get the bytes of %s using %s", mRequestBody, "utf-8");
+                    return null;
+                }
+            }
+
+            @Override
+            public Map<String, String> getHeaders() {
+                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
                 return headers;
             }
 
             @Override
             protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-                //                params.put("param1", "value1");
-                //                params.put("param2", "value2");
+                Map<String, String> params = new HashMap<>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
                 return params;
             }
         };
 
         // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
-    }
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
+    }*/
+
+
 
 }
+

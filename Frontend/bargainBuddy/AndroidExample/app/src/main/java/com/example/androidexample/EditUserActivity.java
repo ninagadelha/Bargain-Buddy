@@ -22,88 +22,106 @@ import org.json.JSONObject;
 
 public class EditUserActivity extends AppCompatActivity {
 
-    EditText userEmail, userPassword, username, birthday, usertype;
+    EditText updatedUserEmail, UserPassword, updatedUsername, updatedBirthday, usertype, updatedPassword;
     TextView save, msgResponse;
     String email, usernameReg, password, custType, birthdayReg;
+    int userID;
 
 
-    private static final String URL_POST_CREATE_USER = "https://jsonplaceholder.typicode.com/users/1";
+    //private static final String URL_EDIT = "http://coms-3090-027.class.las.iastate.edu:8080/edit";
+    private static final String URL_EDIT = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/edit";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        Bundle extras = getIntent().getExtras();
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edituser);
 
-        userEmail = findViewById(R.id.emailtext);
-        userPassword = findViewById(R.id.passwordtext);
-        username = findViewById(R.id.usernametext);
-        birthday = findViewById(R.id.DOBtext);
+        updatedUserEmail = findViewById(R.id.emailtext);
+        UserPassword = findViewById(R.id.passwordtext);
+       // updatedPassword = findViewById(R.id.passwordtext);
+        updatedUsername = findViewById(R.id.usernametext);
+        updatedBirthday = findViewById(R.id.DOBtext);
         usertype = findViewById(R.id.typetext);
         save = findViewById(R.id.buttonSave);
+        userID = 3;
 
 
 
         save.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                email = userEmail.getText().toString().trim();
-                password = userPassword.getText().toString().trim();
-                usernameReg = username.getText().toString().trim();
-                birthdayReg = birthday.getText().toString().trim();
+              /*  for (int i = 0; i< 5; i++){
+                    if
+
+                }*/
+                email = updatedUserEmail.getText().toString().trim();
+                password = UserPassword.getText().toString().trim();
+                usernameReg = updatedUsername.getText().toString().trim();
+                birthdayReg = updatedBirthday.getText().toString().trim();
                 custType = usertype.getText().toString().trim();
                 if (TextUtils.isEmpty(email)) {
-                    userEmail.setError("Please enter your email");
-                    userEmail.requestFocus();
+                    updatedUserEmail.setError("Please enter your email");
+                    updatedUserEmail.requestFocus();
+
+                    return;
+                }
+
+                if (TextUtils.isEmpty(password)) {
+                    UserPassword.setError("Please enter your password");
+                    UserPassword.requestFocus();
                     return;
                 }
                 if (TextUtils.isEmpty(usernameReg)) {
-                    username.setError("Please enter your username");
-                    username.requestFocus();
+                    updatedUsername.setError("Please enter your username");
+                    updatedUsername.requestFocus();
                     return;
                 }
-                if (TextUtils.isEmpty(password)) {
-                    userPassword.setError("Please enter your password");
-                    userPassword.requestFocus();
-                    return;
-                }
+
                 if (TextUtils.isEmpty(custType)) {
-                    usertype.setError("Please enter your username");
+                    usertype.setError("Please enter your function");
                     usertype.requestFocus();
                     return;
                 }
                 if (TextUtils.isEmpty(birthdayReg)) {
-                    birthday.setError("Please enter your username");
-                    birthday.requestFocus();
+                    updatedBirthday.setError("Please enter your birthday");
+                    updatedBirthday.requestFocus();
                     return;
                 }
 
 
-                Intent intent = new Intent(EditUserActivity.this, RequestInfoActivity.class);
-                startActivity(intent);
+
             }
         });
 
 
     }
 
-    private void sendJsonObjReq() {
+    private void sendJsonObjReq( int id,  String field, String replacement, String pass) {
+        final String URL = URL_EDIT + "?id=" + userID + "&field=" + email +"&replacement=" + updatedUserEmail + "&password=" + password;
         JSONObject jsonObject = new JSONObject();
         try {
             //input your API parameters
-            jsonObject.put("name", "imajsonobj");
-            jsonObject.put("emailId", "this_is_pwd");
-            jsonObject.put("ifActive", true);
+            jsonObject.put("email", email);
+
+           /* jsonObject.put("user", "this_is_pwd");
+            jsonObject.put("ifActive", true);*/
         } catch (JSONException e) {
             e.printStackTrace();
         }
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
-                URL_POST_CREATE_USER, jsonObject,
+                URL_EDIT, jsonObject,
                 new Response.Listener<JSONObject>() {
 
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("", response.toString());
                         msgResponse.setText(response.toString());
+                        if (msgResponse.equals("success")){
+                            Intent intent = new Intent(EditUserActivity.this, SavedUserActivity.class);
+                            startActivity(intent);
+
+                        }
                     }
                 }, new Response.ErrorListener() {
 

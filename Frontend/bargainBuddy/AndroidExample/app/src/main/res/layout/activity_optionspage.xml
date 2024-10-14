@@ -84,10 +84,24 @@
         android:textSize="24sp" />
 
     <TextView
+        android:id="@+id/editUser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="400dp"
+        android:background="@drawable/button_background"
+        android:gravity="center"
+        android:padding="5dp"
+        android:text="Change Account Info"
+        android:textColor="@color/white"
+        android:textSize="24sp" />
+
+    <TextView
         android:id="@+id/Posting"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/postMessage"
+
+        android:layout_marginVertical="450dp"
+
         android:background="@drawable/button_background"
         android:gravity="center"
         android:padding="5dp"
@@ -95,16 +109,20 @@
         android:textColor="@color/white"
         android:textSize="24sp" />
 
-    <EditText
-        android:id="@+id/postMessage"
+    <TextView
+        android:id="@+id/purchase"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginVertical="500dp"
+        android:background="@drawable/button_background"
         android:layout_below="@id/wishList"
         android:gravity="center"
         android:padding="5dp"
-        android:hint="Say something to your community"
-        android:textColor="@color/black"
+        android:text="Go to Purchase History"
+        android:textColor="@color/white"
         android:textSize="24sp" />
+
+
 
 
 

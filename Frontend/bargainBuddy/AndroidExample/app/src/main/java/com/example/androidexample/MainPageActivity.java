@@ -23,7 +23,7 @@ import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
-
+//testgit 
 //coms-3090-027.class.las.iastate.edu our server
 
 public class MainPageActivity extends AppCompatActivity {
@@ -33,7 +33,9 @@ public class MainPageActivity extends AppCompatActivity {
     String username, password;
     boolean isNULL;
 
-    private static final String URL_GET_LOGIN = "coms-3090-027.class.las.iastate.edu:8080/users/login";
+    //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login";
+    private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,7 +56,7 @@ public class MainPageActivity extends AppCompatActivity {
                 username = userName.getText().toString().trim();
                 password = userPassword.getText().toString().trim();
                 if (TextUtils.isEmpty(username)) {
-                    userName.setError("Please enter your email");
+                    userName.setError("Please enter your username");
                     userName.requestFocus();
                     return;
                 }
@@ -63,6 +65,12 @@ public class MainPageActivity extends AppCompatActivity {
                     userPassword.requestFocus();
                     return;
                 }
+
+
+              //  Signin();
+                makeJsonObjReq(username, password);
+
+
 
                 //Signin();
                 /*makeJsonObjReq(username, password);
@@ -73,7 +81,8 @@ public class MainPageActivity extends AppCompatActivity {
                 else{
                     Toast.makeText(getApplicationContext(), "You are on the naughty list", Toast.LENGTH_LONG).show();
                 }*/
-                ConfirmDelete();
+               // ConfirmDelete();
+
 
             }
         });
@@ -96,7 +105,7 @@ public class MainPageActivity extends AppCompatActivity {
 
     }
 
-    private void ConfirmDelete() {
+    private void SignIn() {
         Toast.makeText(getApplicationContext(), "Signing in", Toast.LENGTH_LONG).show();
         Intent intent = new Intent(MainPageActivity.this, OptionsActivity.class);
         startActivity(intent);
@@ -104,7 +113,7 @@ public class MainPageActivity extends AppCompatActivity {
 
 
 
-    private void makeJsonObjReq() {
+   /* private void makeJsonObjReq() {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 URL_GET_LOGIN,
@@ -122,9 +131,9 @@ public class MainPageActivity extends AppCompatActivity {
 
 
                             // Populate text views with the parsed data
-                            /*tvName.setText(name);
+                            *//*tvName.setText(name);
                             tvEmail.setText(email);
-                            tvPhone.setText(phone);*/
+                            tvPhone.setText(phone);*//*
 
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -158,25 +167,36 @@ public class MainPageActivity extends AppCompatActivity {
         // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
-
+*/
     private void makeJsonObjReq(String name, String pass) {
         final String URL = URL_GET_LOGIN + "?username=" + name + "&password=" + pass;
         Toast.makeText(getApplicationContext(), URL, Toast.LENGTH_LONG).show();
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-
                 Request.Method.GET,
                 URL,
                 null, // Pass null as the request body since it's a GET request
                 new Response.Listener<JSONObject>() {
+
                     @Override
+
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
+                        //Toast.makeText(getApplicationContext(), "blah", Toast.LENGTH_LONG).show();
+
                         try {
                             // Parse JSON object data
                             String name = response.getString("status");
+
+                           // String name = response.getString("message");
+
                             int debug = 1;
-                            if (response.toString().compareTo("") == 0) {
-                                isNULL = false;
+
+                            if (name.equals("failure")) {
+                                Toast.makeText(getApplicationContext(), "invalid username and password", Toast.LENGTH_LONG).show();
+                            }
+                            else {
+                                Toast.makeText(getApplicationContext(), "Correct", Toast.LENGTH_LONG).show();
+                                SignIn();
                             }
                             /* String passphrase = response.getString("password");
                             msgResponse.setText(username );*/
@@ -216,6 +236,7 @@ public class MainPageActivity extends AppCompatActivity {
 
         // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+      // Toast.makeText(getApplicationContext(), "blah ", Toast.LENGTH_LONG).show();
     }
 
 
