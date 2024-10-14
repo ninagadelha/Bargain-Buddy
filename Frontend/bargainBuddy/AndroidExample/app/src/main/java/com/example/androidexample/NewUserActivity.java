@@ -34,8 +34,9 @@ public class NewUserActivity extends AppCompatActivity {
     TextView registerBTN, msgResponse;
     String email, usernameReg, password, custType, birthdayReg;
 
-
-    private static final String URL_POST_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";
+                                                            //http://coms-3090-027.class.las.iastate.edu:8080/
+    private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
+    //private static final String URL_POST_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";
 
 
     @Override
@@ -56,11 +57,30 @@ public class NewUserActivity extends AppCompatActivity {
         registerBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                custType = usertype.getText().toString().trim(); // Get text and trim
+                int typeCust = 0; // Initialize an integer variable
+                try {
+                    typeCust = Integer.parseInt(custType);
+                } catch (NumberFormatException e) {
+                    Toast.makeText(getApplicationContext(), "Error", Toast.LENGTH_LONG).show();
+                }
+                //birthdayReg = birthday.getText().toString().trim();
+//                int type2 = 0; // Initialize an integer variable
+//                try {
+//                    type2 = Integer.parseInt(birthdayReg);
+//                } catch (NumberFormatException e) {
+//                    // Handle the case where the input is not a valid integer
+//                    // For example, you could show a Toast or set an error on the EditText
+//                    Toast.makeText(getApplicationContext(), "Error2", Toast.LENGTH_LONG).show();
+//                }
+
                 email = userEmail.getText().toString().trim();
                 password = userPassword.getText().toString().trim();
                 usernameReg = username.getText().toString().trim();
                 birthdayReg = birthday.getText().toString().trim();
-                custType = usertype.getText().toString().trim();
+                //birthdayReg = birthday.getText()..trim();
+                //custType = usertype.getText().toString().trim();
                 if (TextUtils.isEmpty(email)) {
                     userEmail.setError("Please enter your email");
                     userEmail.requestFocus();
@@ -77,17 +97,20 @@ public class NewUserActivity extends AppCompatActivity {
                     return;
                 }
                 if (TextUtils.isEmpty(custType)) {
-                    usertype.setError("Please enter your username");
+                    usertype.setError("Please enter your type");
                     usertype.requestFocus();
                     return;
                 }
                 if (TextUtils.isEmpty(birthdayReg)) {
-                    birthday.setError("Please enter your username");
+                    birthday.setError("Please enter your birthday");
                     birthday.requestFocus();
                     return;
                 }
 
-                sendJsonObjReq();
+                //String location = "testing";
+
+                makePOSTrequest(usernameReg, password, typeCust, email, birthdayReg);
+                //sendJsonObjReq();
                 //ConfirmSignup();
 
                 Intent intent = new Intent(NewUserActivity.this, RequestInfoActivity.class);
@@ -97,27 +120,66 @@ public class NewUserActivity extends AppCompatActivity {
 
     }
 
-    private void sendJsonObjReq() {
+//    private void sendJsonObjReq() {
+//        JSONObject jsonObject = new JSONObject();
+//        try {
+//
+//            //input your API parameters
+//            jsonObject.put("name", "nina");
+//            jsonObject.put("emailId", "ngadelha@iastate.edu");
+//            jsonObject.put("ifActive", true);
+//
+//        } catch (JSONException e) {
+//            e.printStackTrace();
+//        }
+//
+//        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
+//                URL_POST_CREATE_USER, jsonObject,
+//                new Response.Listener<JSONObject>() {
+//
+//                    @Override
+//                    public void onResponse(JSONObject response) {
+//                        Log.d("", response.toString());
+//                        msgResponse.setText(response.toString());
+//                    }
+//                }, new Response.ErrorListener() {
+//
+//            @Override
+//            public void onErrorResponse(VolleyError error) {
+//                VolleyLog.d("", "Error: " + error.getMessage());
+//            }
+//        });
+//
+//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+//        ConfirmSignup();
+//    }
+
+    private void makePOSTrequest(String name, String password, int type, String email, String DOB) {
+        final String URL = URL_JSON_ARRAY + "createUser";
         JSONObject jsonObject = new JSONObject();
         try {
-
-            //input your API parameters
-            jsonObject.put("name", "nina");
-            jsonObject.put("emailId", "ngadelha@iastate.edu");
-            jsonObject.put("ifActive", true);
+            // Input your API parameters
+            jsonObject.put("name", name);
+            jsonObject.put("password", password);
+            //jsonObject.put("location", location);
+            jsonObject.put("type", type);
+            jsonObject.put("email", email);
+            jsonObject.put("dob", DOB);
 
         } catch (JSONException e) {
             e.printStackTrace();
         }
 
-        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
-                URL_POST_CREATE_USER, jsonObject,
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.POST,
+                URL,
+                //URL_JSON_ARRAY,
+                jsonObject,
                 new Response.Listener<JSONObject>() {
 
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("", response.toString());
-                        msgResponse.setText(response.toString());
+                        //msgResponce2.setText(response.toString());
                     }
                 }, new Response.ErrorListener() {
 
@@ -134,7 +196,7 @@ public class NewUserActivity extends AppCompatActivity {
     }
 
     private void ConfirmSignup() {
-        Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
+        Toast.makeText(getApplicationContext(), "Creating new Account", Toast.LENGTH_LONG).show();
     }
 
 }

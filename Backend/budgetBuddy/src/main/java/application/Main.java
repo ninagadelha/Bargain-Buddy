@@ -37,21 +37,21 @@ class Main {
     @Bean
     CommandLineRunner initUser(UserRepository userRepository, ItemsRepository itemsRepository, WishlistRepository wishlistRepository) {
         return args -> {
-            User user1 = new User("John", "WACKY", "john@media.com", 1, 12092003);
-            User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, 10011999);
-            User user3 = new User("Sushi", "WOO", "sushiwoo@yahoo.com", 2, 120941987);
+            User user1 = new User("John", "WACKY", "john@media.com", 1, "12/09/2003");
+            User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, "10011999");
+            User user3 = new User("Sushi", "WOO", "sushiwoo@yahoo.com", 2, "120941987");
             userRepository.save(user1);
             userRepository.save(user2);
             userRepository.save(user3);
 
-            User testUser1 = new User("Nina", "ABCD", "ninaisawesome@gmail.com", 1, 5162003);
+            User testUser1 = new User("Nina", "ABCD", "ninaisawesome@gmail.com", 1, "05/16/2003");
             userRepository.save(testUser1);
             int userId = testUser1.getId();
 //            (String item, int price, int userId)
-            Items item1 = new Items("banana", 100, userId);
-            Items item2 = new Items("apple", 50, userId);
+            Items item1 = new Items("cookies", 100, userId);
+            Items item2 = new Items("shoes", 50, userId);
             Items item3 = new Items("bang energy", 2000, userId);
-            Items item4 = new Items("cotten candy", 500, userId);
+            Items item4 = new Items("cotton candy", 500, userId);
             itemsRepository.save(item1);
             itemsRepository.save(item2);
             itemsRepository.save(item3);
@@ -62,14 +62,14 @@ class Main {
             wishlistRepository.save(wish1);
 
 
-            User testUser2 = new User("Caleb", "DCBA", "cihem@gmail.com", 1, 12051996);
+            User testUser2 = new User("Caleb", "DCBA", "cihem@gmail.com", 1, "12/05/1996");
             userRepository.save(testUser2);
             userId = testUser2.getId();
 //            (String item, int price, int userId)
-            Items item5 = new Items("sucker", 10, userId);
+            Items item5 = new Items("banana", 10, userId);
             Items item6 = new Items("phone", 50, userId);
             Items item7 = new Items("star", 2000, userId);
-            Items item8 = new Items("the world", 5000000, userId);
+            Items item8 = new Items("lamborghini", 5000000, userId);
             itemsRepository.save(item5);
             itemsRepository.save(item6);
             itemsRepository.save(item7);
