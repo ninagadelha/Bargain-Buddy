@@ -62,7 +62,6 @@ public class NewUserActivity extends AppCompatActivity {
                 } catch (NumberFormatException e) {
                     Toast.makeText(getApplicationContext(), "Error", Toast.LENGTH_LONG).show();
                 }
-
                 //birthdayReg = birthday.getText().toString().trim();
 //                int type2 = 0; // Initialize an integer variable
 //                try {

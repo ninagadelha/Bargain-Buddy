@@ -46,9 +46,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class DeleteActivity extends AppCompatActivity {
 
-    EditText userEmail, userPassword;
+    EditText usersname, userPassword;
     TextView delBTN, homeBtn, delRes;
-    String email, password;
+    String username, password;
     //String idKey, nameKey, passwordKey, typeKey, locationKey, emailKey, activeKey, dobKey;
     String idKey;
 
@@ -57,7 +57,7 @@ public class DeleteActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_delete);
 
-        userEmail = findViewById(R.id.emailtext);
+        usersname = findViewById(R.id.username);
         userPassword = findViewById(R.id.passwordtext);
         delBTN = findViewById(R.id.confirmDelete);
         homeBtn = findViewById(R.id.returnHome);
@@ -66,11 +66,11 @@ public class DeleteActivity extends AppCompatActivity {
         delBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                email = userEmail.getText().toString().trim();
+                username = usersname.getText().toString().trim();
                 password = userPassword.getText().toString().trim();
-                if (TextUtils.isEmpty(email)) {
-                    userEmail.setError("Please enter your email");
-                    userEmail.requestFocus();
+                if (TextUtils.isEmpty(username)) {
+                    usersname.setError("Please enter your username");
+                    usersname.requestFocus();
                     return;
                 }
                 if (TextUtils.isEmpty(password)) {
@@ -82,7 +82,8 @@ public class DeleteActivity extends AppCompatActivity {
                 Intent intent5 = new Intent(DeleteActivity.this, MainPageActivity.class);
                 startActivity(intent5);
 
-                deleteData(idKey);
+                //deleteData(idKey);
+                deleteData(username, password);
             }
         });
 
@@ -95,9 +96,8 @@ public class DeleteActivity extends AppCompatActivity {
         });
     }
 
-    public void deleteData(String uniqueId) {
-        String url = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete?id=" + idKey; // Replace with your API endpoint
-                    //http://coms-3090-027.class.las.iastate.edu:8080/users/deleteUser
+    public void deleteData(String usernameUser, String passwordUser) {
+        String url = "http://coms-3090-027.class.las.iastate.edu:8080/users/deleteUser" + "?name=" + usernameUser + "&password=" + passwordUser;
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, url, null,
                 new Response.Listener<JSONObject>() {
@@ -109,16 +109,42 @@ public class DeleteActivity extends AppCompatActivity {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        // Handle error
                         error.printStackTrace();
                     }
                 });
 
-        // Add the request to the RequestQueue.
         Volley.newRequestQueue(this).add(jsonObjectRequest);
+        DisplayMessage();
     }
 
     private void DisplayMessage() {
         Toast.makeText(getApplicationContext(), "Account Deleted", Toast.LENGTH_LONG).show();
     }
+
+//    public void deleteData(String uniqueId) {
+//        String url = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete?id=" + idKey; // Replace with your API endpoint
+//                    //http://coms-3090-027.class.las.iastate.edu:8080/users/deleteUser
+//
+//        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, url, null,
+//                new Response.Listener<JSONObject>() {
+//                    @Override
+//                    public void onResponse(JSONObject response) {
+//                        DisplayMessage();
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        // Handle error
+//                        error.printStackTrace();
+//                    }
+//                });
+//
+//        // Add the request to the RequestQueue.
+//        Volley.newRequestQueue(this).add(jsonObjectRequest);
+//    }
+//
+//    private void DisplayMessage() {
+//        Toast.makeText(getApplicationContext(), "Account Deleted", Toast.LENGTH_LONG).show();
+//    }
 }
