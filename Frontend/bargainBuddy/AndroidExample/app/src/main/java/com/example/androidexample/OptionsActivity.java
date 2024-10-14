@@ -31,10 +31,10 @@ import java.util.Map;
 
 public class OptionsActivity extends AppCompatActivity {
 
-    private static final String URL_POST = "http://coms-3090-027.class.las.iastate.edu:8080/post/create";
-   // private static final String URL_POST = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
+   //private static final String URL_POST = "http://coms-3090-027.class.las.iastate.edu:8080/post/create";
+    private static final String URL_POST = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
 
-    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn;
+    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn, editAcct, purchase;
     EditText postField;
     String postMessage;
 
@@ -43,17 +43,17 @@ public class OptionsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_optionspage);
-
+        purchase = findViewById(R.id.purchase);
         messagesBtn = findViewById(R.id.messages);
         shopBtn = findViewById(R.id.shop);
         homeBtn = findViewById(R.id.returnHome);
+        editAcct = findViewById(R.id.editUser);
 
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
-        postField = findViewById(R.id.postMessage);
 
         wishListBtn = findViewById(R.id.wishList);
-        tvResponse = findViewById(R.id.tvResponse);
+
 
         shopBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -98,20 +98,30 @@ public class OptionsActivity extends AppCompatActivity {
         });
 
 
+        editAcct.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, EditUserActivity.class);
+                startActivity(intent);
+            }
+        });
+
         postBtn.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, PostActivity.class);
+                startActivity(intent);
 
-                postMessage = postField.getText().toString().trim();
-                if (TextUtils.isEmpty(postMessage)) {
-                    postField.setError("Please write something to your community");
-                    postField.requestFocus();
-                    return;
-                } else {
+            }
+        });
 
-                    postRequest(postMessage, 3, 1);
-                }
+        purchase.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, PurchaseHistoryActivity.class);
+                startActivity(intent);
 
             }
         });
@@ -181,43 +191,6 @@ public class OptionsActivity extends AppCompatActivity {
     }*/
 
 
-    private void postRequest(String caption, int authorID, int retailerID) {
-        final String URL = URL_POST + "?caption=" + caption + "&authorId=" + authorID + "&retailerId=" + retailerID;
-        Toast.makeText(getApplicationContext(), URL, Toast.LENGTH_LONG).show();
-        // Convert input to JSONObject
-        {
-            JSONObject jsonObject = new JSONObject();
-            try {
 
-                //input your API parameters
-                jsonObject.put("caption", caption);
-               /* jsonObject.put("emailId", "ngadelha@iastate.edu");
-                jsonObject.put("ifActive", true);
-*/
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
-
-            JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.POST,
-                    URL_POST, jsonObject,
-                    new Response.Listener<JSONObject>() {
-
-                        @Override
-                        public void onResponse(JSONObject response) {
-                            Log.d("", response.toString());
-                            tvResponse.setText(caption);
-                        }
-                    }, new Response.ErrorListener() {
-
-                @Override
-                public void onErrorResponse(VolleyError error) {
-                    VolleyLog.d("", "Error: " + error.getMessage());
-                }
-            });
-
-            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-
-        }
-    }
 }
 

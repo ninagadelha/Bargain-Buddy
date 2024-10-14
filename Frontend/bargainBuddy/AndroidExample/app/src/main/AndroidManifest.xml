@@ -41,6 +41,15 @@
             android:name=".ChattingActivity"
             android:exported="false" />
         <activity
+            android:name=".SavedUserActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PostActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PurchaseHistoryActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainPageActivity"
             android:exported="true">
 

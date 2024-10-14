@@ -33,7 +33,7 @@ public class MainPageActivity extends AppCompatActivity {
     String username, password;
     boolean isNULL;
 
-   // private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login";
+    //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login";
     private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
 
 
@@ -56,7 +56,7 @@ public class MainPageActivity extends AppCompatActivity {
                 username = userName.getText().toString().trim();
                 password = userPassword.getText().toString().trim();
                 if (TextUtils.isEmpty(username)) {
-                    userName.setError("Please enter your email");
+                    userName.setError("Please enter your username");
                     userName.requestFocus();
                     return;
                 }
@@ -173,13 +173,16 @@ public class MainPageActivity extends AppCompatActivity {
                         try {
                             // Parse JSON object data
                             String name = response.getString("status");
-                            //String name = response.getString("message");
+
+                           // String name = response.getString("message");
+
                             int debug = 1;
 
                             if (name.equals("failure")) {
                                 Toast.makeText(getApplicationContext(), "invalid username and password", Toast.LENGTH_LONG).show();
                             }
                             else {
+                                Toast.makeText(getApplicationContext(), "Correct", Toast.LENGTH_LONG).show();
                                 SignIn();
                             }
                             /* String passphrase = response.getString("password");
