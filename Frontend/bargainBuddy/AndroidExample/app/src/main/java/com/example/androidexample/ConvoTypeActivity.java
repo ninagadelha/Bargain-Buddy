@@ -12,7 +12,6 @@ public class ConvoTypeActivity extends AppCompatActivity {
 
     TextView chatOne, newChat, homeBtn;
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -59,6 +59,7 @@ public class ItemsController {
         Items item = itemsRepository.findById(id);
         if(item == null)
             return null;
+        request.setId(id);
         itemsRepository.save(request);
         return itemsRepository.findById(id);
     }

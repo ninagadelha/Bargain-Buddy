@@ -46,6 +46,7 @@ public class WishlistController {
         Wishlist wishlist = wishlistRepository.findById(id);
         if (wishlist == null)
             return null;
+        request.setId(id);
         wishlistRepository.save(request);
         return wishlistRepository.findById(id);
     }
