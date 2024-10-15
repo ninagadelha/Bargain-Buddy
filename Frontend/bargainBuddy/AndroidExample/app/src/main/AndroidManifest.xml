@@ -34,7 +34,7 @@
             android:name=".ConvoTypeActivity"
             android:exported="false" />
         <activity
-            android:name=".ChattingActivity"
+            android:name=".ItemShopActivity"
             android:exported="false" />
         <activity
             android:name=".MainPageActivity"

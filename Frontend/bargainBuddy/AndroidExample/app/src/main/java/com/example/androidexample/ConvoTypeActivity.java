@@ -21,21 +21,21 @@ public class ConvoTypeActivity extends AppCompatActivity {
         newChat = findViewById(R.id.newChat);
         homeBtn = findViewById(R.id.returnHome);
 
-        chatOne.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(ConvoTypeActivity.this, ChattingActivity.class);
-                startActivity(intent);
-            }
-        });
+//        chatOne.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                Intent intent = new Intent(ConvoTypeActivity.this, ChattingActivity.class);
+//                startActivity(intent);
+//            }
+//        });
 
-        newChat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(ConvoTypeActivity.this,ChattingActivity.class);
-                startActivity(intent);
-            }
-        });
+//        newChat.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                Intent intent = new Intent(ConvoTypeActivity.this,ChattingActivity.class);
+//                startActivity(intent);
+//            }
+//        });
 
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
