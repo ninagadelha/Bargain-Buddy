@@ -49,6 +49,35 @@ public class UserController {
         }
     }
 
+    @GetMapping(path = "users/login/json")
+        //Getting username and checking the password with username given
+//    ResponseEntity<Map<String, String>>
+    String logInJson(@RequestParam("username") String username, @RequestParam("password") String password){
+        User user = userRepository.findByName(username);
+        if(user == null) {
+            return failure; //Returning null if user doesn't exist
+        }
+        if(user.getPassword().equals(password)){
+            user.setIsActive(true); //Setting active to true for being logged in
+            String json = "{" +
+                    "username: " + user.getName() + ","
+                    + "password: " + user.getPassword() + ","
+                    + "isActive: " + user.getIsActive() + ","
+                    + "id: " + user.getId() + ","
+                    + "email: " + user.getEmail() + ","
+                    + "location: " + user.getLocation() + ","
+                    + "dob: " + user.getDOB() + ","
+                    + "type: " + user.getType() +
+                    "}";
+            userRepository.save(user); //Saving changes to database
+            return json;
+//            return ResponseEntity.ok(Map.of("message", "success"));
+        } else {
+            return failure; //Returning null if password doesn't match
+//            return ResponseEntity.ok(Map.of("message", "failure"));
+        }
+    }
+
     @GetMapping(path = "users/logout")
     String logOut(@RequestParam int id) {
         User user = userRepository.findById(id);
@@ -64,10 +93,10 @@ public class UserController {
     @PutMapping(path = "/edit")
     //id for the user and then the field that they want to change and what they want to change it to
     //and then the password to authorize the change
-    String editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement, @RequestParam String pass){
+    User editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement, @RequestParam String pass){
         User user = userRepository.findById(id);
         if(user == null){
-            return failure;
+            return null;
         }
         if(user.getPassword().equals(pass)) {
             switch (field) {
@@ -84,12 +113,12 @@ public class UserController {
                     user.setPassword(replacement);
                     break;
                 default:
-                    return failure;
+                    return null;
             }
             userRepository.save(user);
-            return success;
+            return user;
         } else {
-            return failure;
+            return null;
         }
     }
 

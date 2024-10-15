@@ -48,10 +48,10 @@ class Main {
             userRepository.save(testUser1);
             int userId = testUser1.getId();
 //            (String item, int price, int userId)
-            Items item1 = new Items("cookies", 100, userId);
-            Items item2 = new Items("shoes", 50, userId);
-            Items item3 = new Items("bang energy", 2000, userId);
-            Items item4 = new Items("cotton candy", 500, userId);
+            Items item1 = new Items("cookies", 100, userId, "food");
+            Items item2 = new Items("shoes", 50, userId, "clothes");
+            Items item3 = new Items("bang energy", 2000, userId, "food");
+            Items item4 = new Items("cotton candy", 500, userId, "food");
             itemsRepository.save(item1);
             itemsRepository.save(item2);
             itemsRepository.save(item3);
@@ -66,10 +66,10 @@ class Main {
             userRepository.save(testUser2);
             userId = testUser2.getId();
 //            (String item, int price, int userId)
-            Items item5 = new Items("banana", 10, userId);
-            Items item6 = new Items("phone", 50, userId);
-            Items item7 = new Items("star", 2000, userId);
-            Items item8 = new Items("lamborghini", 5000000, userId);
+            Items item5 = new Items("banana", 10, userId, "food");
+            Items item6 = new Items("phone", 50, userId, "toy");
+            Items item7 = new Items("star", 2000, userId, "toy");
+            Items item8 = new Items("lamborghini", 5000000, userId, "vehicle");
             itemsRepository.save(item5);
             itemsRepository.save(item6);
             itemsRepository.save(item7);
