@@ -28,8 +28,8 @@ public class EditUserActivity extends AppCompatActivity {
     int userID;
 
 
-    //private static final String URL_EDIT = "http://coms-3090-027.class.las.iastate.edu:8080/edit";
-    private static final String URL_EDIT = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/edit";
+    private static final String URL_EDIT = "http://coms-3090-027.class.las.iastate.edu:8080/edit";
+    //private static final String URL_EDIT = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/edit";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,6 +88,9 @@ public class EditUserActivity extends AppCompatActivity {
                     updatedBirthday.requestFocus();
                     return;
                 }
+                else{
+                    makePUTReq(userID, "email", email, password);
+                }
 
 
 
@@ -97,28 +100,41 @@ public class EditUserActivity extends AppCompatActivity {
 
     }
 
-    private void sendJsonObjReq( int id,  String field, String replacement, String pass) {
-        final String URL = URL_EDIT + "?id=" + userID + "&field=" + email +"&replacement=" + updatedUserEmail + "&password=" + password;
+    private void makePUTReq( int id,  String field, String replacement, String pass) {
+        final String URL = URL_EDIT + "?id=" + id + "&field=" + field +"&replacement=" + replacement + "&pass=" + pass;
         JSONObject jsonObject = new JSONObject();
         try {
             //input your API parameters
             jsonObject.put("email", email);
-
+            /*jsonObject.put("username", updatedUsername);
+            jsonObject.put("password", password);*/
            /* jsonObject.put("user", "this_is_pwd");
             jsonObject.put("ifActive", true);*/
         } catch (JSONException e) {
             e.printStackTrace();
         }
-        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
-                URL_EDIT, jsonObject,
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.PUT,
+                URL, jsonObject,
                 new Response.Listener<JSONObject>() {
 
                     @Override
                     public void onResponse(JSONObject response) {
-                        Log.d("", response.toString());
-                        msgResponse.setText(response.toString());
-                        if (msgResponse.equals("success")){
+                        Log.d("message", response.toString());
+                       String tag =  response.toString();
+                       String message = "";
+                       try {
+                           message = response.getString("message");
+                       } catch (Exception e) {
+                           e.printStackTrace();
+                       }
+                        if (message.equals("success")){
                             Intent intent = new Intent(EditUserActivity.this, SavedUserActivity.class);
+
+                            intent.putExtra("email is", email);
+                            intent.putExtra("username is", usernameReg);
+                            intent.putExtra("password is ", password);
+                            intent.putExtra("customer status is", custType);
+                            intent.putExtra("DOB",birthdayReg );
                             startActivity(intent);
 
                         }

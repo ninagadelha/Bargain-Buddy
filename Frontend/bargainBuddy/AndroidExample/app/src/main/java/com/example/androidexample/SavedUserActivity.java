@@ -23,17 +23,40 @@ import org.json.JSONObject;
 public class SavedUserActivity extends AppCompatActivity {
 
     EditText updatedUserEmail, UserPassword, updatedUsername, updatedBirthday, usertype, updatedPassword;
-    TextView homeBtn, msgResponse;
+    TextView homeBtn, msgResponse, savedEmail, savedUsername, savedPassword, savedCustStatus, savedDOB;
     String email, usernameReg, password, custType, birthdayReg;
     int userID;
 
     //private static final String URL_EDIT = "http://coms-3090-027.class.las.iastate.edu:8080/edit";
     private static final String URL_EDIT = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/edit";
 
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.saved_info);
+
+        savedEmail = findViewById(R.id.emailtext);
+        savedUsername = findViewById(R.id.usernametext);
+        savedPassword = findViewById(R.id.passwordtext);
+        savedCustStatus = findViewById(R.id.custText);
+        savedDOB = findViewById(R.id.DOBtext);
+
+        String sEmail = getIntent().getStringExtra("email is");
+        savedEmail.setText(sEmail);
+
+        String sUsername = getIntent().getStringExtra("username is");
+        savedUsername.setText(sUsername);
+
+        String sPass = getIntent().getStringExtra("password is");
+        savedPassword.setText(sPass);
+
+        String sCust = getIntent().getStringExtra("customer status is");
+        savedCustStatus.setText(sCust);
+
+        String DOB = getIntent().getStringExtra("DOB");
+        savedDOB.setText(DOB);
 
      /*   updatedUserEmail = findViewById(R.id.emailtext);
         UserPassword = findViewById(R.id.passwordtext);
@@ -43,6 +66,8 @@ public class SavedUserActivity extends AppCompatActivity {
         usertype = findViewById(R.id.typetext);*/
         homeBtn = findViewById(R.id.returnHome);
         userID = 3;
+
+
 
 
 
