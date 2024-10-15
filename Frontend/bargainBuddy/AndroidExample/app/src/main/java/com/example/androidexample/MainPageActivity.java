@@ -33,8 +33,8 @@ public class MainPageActivity extends AppCompatActivity {
     String username, password;
     boolean isNULL;
 
-    //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login";
-    private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
+    private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
+    //private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
 
 
     @Override
@@ -185,9 +185,9 @@ public class MainPageActivity extends AppCompatActivity {
 
                         try {
                             // Parse JSON object data
-                           String name = response.getString("status");
+                           //String name = response.getString("status");
 
-                            //String name = response.getString("message");
+                            String name = response.getString("message");
 
                             int debug = 1;
 
