@@ -6,7 +6,10 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,6 +24,8 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+
 
 public class PostActivity extends AppCompatActivity {
 
@@ -30,6 +35,11 @@ public class PostActivity extends AppCompatActivity {
     TextView  homeBtn, signOut, postBtn, tvResponse, publish;
     EditText postField;
     String postMessage;
+    ListView listview;
+    TextView PostID;
+    /*ArrayAdapter<String> adapter;
+    ArrayList<String> allPosts = new ArrayList<>();
+    ArrayList<JSONObject> items = new ArrayList<>();*/
 
 
     @Override
@@ -39,16 +49,18 @@ public class PostActivity extends AppCompatActivity {
 
 
         homeBtn = findViewById(R.id.returnHome);
-
+        PostID = findViewById(R.id.PostID);
         publish = findViewById(R.id.enter);
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
         postField = findViewById(R.id.postMessage);
+        //listview = findViewById(R.id.listview1);
         postField.setVisibility(View.INVISIBLE);
 
         tvResponse = findViewById(R.id.tvResponse);
 
-
+       /* adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, allPosts);
+        listview.setAdapter(adapter);*/
 
 
 
@@ -83,13 +95,25 @@ public class PostActivity extends AppCompatActivity {
                     postField.requestFocus();
                     return;
                 } else {
-
+                    postRequest(postMessage, 3, 1);
                     return;
                 }
 
             }
         });
 
+      /*  listview.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                String name = allPosts.get(i);
+                try {
+                    allPosts.removeItem(i);
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+                makeToast(name);
+            }
+        });*/
 
         publish.setOnClickListener(new View.OnClickListener() {
 
@@ -191,8 +215,16 @@ public class PostActivity extends AppCompatActivity {
 
                         @Override
                         public void onResponse(JSONObject response) {
-                            Log.d("", response.toString());
+                            int result = 0; // Replace with actual field name
+                            try {
+                                result = response.getInt("postID");
+                                Log.d("PostID", String.valueOf(result));
+                            } catch (JSONException e) {
+                                throw new RuntimeException(e);
+                            }
+
                             tvResponse.setText(caption);
+                            PostID.setText((String.valueOf(result)));
                         }
                     }, new Response.ErrorListener() {
 

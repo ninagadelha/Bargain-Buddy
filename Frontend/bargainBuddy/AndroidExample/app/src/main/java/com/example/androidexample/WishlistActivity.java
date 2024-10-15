@@ -73,7 +73,7 @@ public class WishlistActivity extends AppCompatActivity {
 //        listView.setAdapter(adapter);h
 
 //        tempBTN = findViewById(R.id.testBTN);
-        homeBTN = findViewById(R.id.returnHomeBTN);
+        homeBTN = findViewById(R.id.returntoOptions);
         getListBTN = findViewById(R.id.getWishlist1);
         //msgResponce2 = findViewById(R.id.responce);
 
@@ -169,7 +169,7 @@ public class WishlistActivity extends AppCompatActivity {
         homeBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                    Intent intent1 = new Intent(WishlistActivity.this, MainPageActivity.class);
+                    Intent intent1 = new Intent(WishlistActivity.this, OptionsActivity.class);
                     startActivity(intent1);
                 }
         });

@@ -33,14 +33,14 @@ public class SavedUserActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_edituser);
+        setContentView(R.layout.saved_info);
 
-        updatedUserEmail = findViewById(R.id.emailtext);
+     /*   updatedUserEmail = findViewById(R.id.emailtext);
         UserPassword = findViewById(R.id.passwordtext);
        // updatedPassword = findViewById(R.id.passwordtext);
         updatedUsername = findViewById(R.id.usernametext);
         updatedBirthday = findViewById(R.id.DOBtext);
-        usertype = findViewById(R.id.typetext);
+        usertype = findViewById(R.id.typetext);*/
         homeBtn = findViewById(R.id.returnHome);
         userID = 3;
 
