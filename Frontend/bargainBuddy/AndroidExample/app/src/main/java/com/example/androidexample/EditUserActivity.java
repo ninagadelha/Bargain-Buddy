@@ -1,0 +1,137 @@
+package com.example.androidexample;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request.Method;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonObjectRequest;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+
+public class EditUserActivity extends AppCompatActivity {
+
+    EditText updatedUserEmail, UserPassword, updatedUsername, updatedBirthday, usertype, updatedPassword;
+    TextView save, msgResponse;
+    String email, usernameReg, password, custType, birthdayReg;
+    int userID;
+
+
+    //private static final String URL_EDIT = "http://coms-3090-027.class.las.iastate.edu:8080/edit";
+    private static final String URL_EDIT = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/edit";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        Bundle extras = getIntent().getExtras();
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_edituser);
+
+        updatedUserEmail = findViewById(R.id.emailtext);
+        UserPassword = findViewById(R.id.passwordtext);
+       // updatedPassword = findViewById(R.id.passwordtext);
+        updatedUsername = findViewById(R.id.usernametext);
+        updatedBirthday = findViewById(R.id.DOBtext);
+        usertype = findViewById(R.id.typetext);
+        save = findViewById(R.id.buttonSave);
+        userID = 3;
+
+
+
+        save.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+              /*  for (int i = 0; i< 5; i++){
+                    if
+
+                }*/
+                email = updatedUserEmail.getText().toString().trim();
+                password = UserPassword.getText().toString().trim();
+                usernameReg = updatedUsername.getText().toString().trim();
+                birthdayReg = updatedBirthday.getText().toString().trim();
+                custType = usertype.getText().toString().trim();
+                if (TextUtils.isEmpty(email)) {
+                    updatedUserEmail.setError("Please enter your email");
+                    updatedUserEmail.requestFocus();
+
+                    return;
+                }
+
+                if (TextUtils.isEmpty(password)) {
+                    UserPassword.setError("Please enter your password");
+                    UserPassword.requestFocus();
+                    return;
+                }
+                if (TextUtils.isEmpty(usernameReg)) {
+                    updatedUsername.setError("Please enter your username");
+                    updatedUsername.requestFocus();
+                    return;
+                }
+
+                if (TextUtils.isEmpty(custType)) {
+                    usertype.setError("Please enter your function");
+                    usertype.requestFocus();
+                    return;
+                }
+                if (TextUtils.isEmpty(birthdayReg)) {
+                    updatedBirthday.setError("Please enter your birthday");
+                    updatedBirthday.requestFocus();
+                    return;
+                }
+
+
+
+            }
+        });
+
+
+    }
+
+    private void sendJsonObjReq( int id,  String field, String replacement, String pass) {
+        final String URL = URL_EDIT + "?id=" + userID + "&field=" + email +"&replacement=" + updatedUserEmail + "&password=" + password;
+        JSONObject jsonObject = new JSONObject();
+        try {
+            //input your API parameters
+            jsonObject.put("email", email);
+
+           /* jsonObject.put("user", "this_is_pwd");
+            jsonObject.put("ifActive", true);*/
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Method.POST,
+                URL_EDIT, jsonObject,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("", response.toString());
+                        msgResponse.setText(response.toString());
+                        if (msgResponse.equals("success")){
+                            Intent intent = new Intent(EditUserActivity.this, SavedUserActivity.class);
+                            startActivity(intent);
+
+                        }
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+
+    }
+}

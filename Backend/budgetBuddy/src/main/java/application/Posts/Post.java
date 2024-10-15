@@ -4,6 +4,7 @@ import java.sql.Blob;
 import jakarta.persistence.*;
 import application.Users.*;
 
+
 import java.awt.*;
 
 @Entity
@@ -13,10 +14,8 @@ public class Post {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-
-    //Do we want to store them in the database
     @Lob
-    private Blob image;
+    private String imagePath;
 
     private String caption;
 
@@ -31,11 +30,11 @@ public class Post {
     private User author;
 
     //Doesn't have knowledge of captions so no field needed (like a list)
-    public Post(Blob image, String caption, User author, User retailer) {
-        this.image = image;
+    public Post(String caption, User author, User retailer) {
         this.caption = caption;
         this.retailer = retailer;
         this.author = author;
+        this.imagePath = "";
     }
 
     public Post(){}
@@ -46,11 +45,11 @@ public class Post {
     public void setId(int id) {
         this.id = id;
     }
-    public Blob getImage() {
-        return image;
+    public String getImagePath() {
+        return imagePath;
     }
-    public void setImage(Blob image) {
-        this.image = image;
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
     public String getCaption() {
         return caption;
@@ -70,5 +69,7 @@ public class Post {
     public void setAuthor(User author) {
         this.author = author;
     }
+
+
 
 }
