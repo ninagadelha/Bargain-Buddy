@@ -80,7 +80,7 @@ public class WishlistActivity extends AppCompatActivity {
             public void onClick(View view) {
                 String text = input1.getText().toString();
                 if(text == null || text.length() == 0){
-                   makeToast("Enter an item");
+                    makeToast("Enter an item");
                 }
                 else{
                     makePOSTrequest(text);
@@ -118,9 +118,9 @@ public class WishlistActivity extends AppCompatActivity {
         homeBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                    Intent intent1 = new Intent(WishlistActivity.this, OptionsActivity.class);
-                    startActivity(intent1);
-                }
+                Intent intent1 = new Intent(WishlistActivity.this, MainPageActivity.class);
+                startActivity(intent1);
+            }
         });
 
     }

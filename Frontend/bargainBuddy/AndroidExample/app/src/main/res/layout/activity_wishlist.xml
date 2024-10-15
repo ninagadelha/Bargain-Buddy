@@ -21,7 +21,7 @@
             android:ems="10"
             android:hint="Enter item here"
             android:layout_centerInParent="true"
-        />
+            />
         <ImageView
             android:id="@+id/add1"
             android:layout_width="40sp"
@@ -40,33 +40,33 @@
         android:layout_height="500dp"
         android:layout_below="@id/header1" />
 
-<!--    <ImageView-->
-<!--        android:id="@+id/image"-->
-<!--        android:layout_width="200dp"-->
-<!--        android:layout_height="200dp"-->
-<!--        android:layout_centerHorizontal="true"-->
-<!--        android:src="@drawable/bargainbuddy"/>-->
+    <!--    <ImageView-->
+    <!--        android:id="@+id/image"-->
+    <!--        android:layout_width="200dp"-->
+    <!--        android:layout_height="200dp"-->
+    <!--        android:layout_centerHorizontal="true"-->
+    <!--        android:src="@drawable/bargainbuddy"/>-->
 
 
-<!--    <TextView-->
-<!--        android:id="@+id/responce"-->
-<!--        android:layout_width="fill_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_below="@+id/testBTN"-->
-<!--        android:layout_marginTop="350dp"-->
-<!--        android:text="" />-->
+    <!--    <TextView-->
+    <!--        android:id="@+id/responce"-->
+    <!--        android:layout_width="fill_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_below="@+id/testBTN"-->
+    <!--        android:layout_marginTop="350dp"-->
+    <!--        android:text="" />-->
 
-<!--    <TextView-->
-<!--        android:id="@+id/listName"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginVertical="700dp"-->
-<!--        android:background="@drawable/button_background"-->
-<!--        android:gravity="center"-->
-<!--        android:padding="5dp"-->
-<!--        android:text="My Wishlist"-->
-<!--        android:textColor="@color/white"-->
-<!--        android:textSize="24sp"/>-->
+    <!--    <TextView-->
+    <!--        android:id="@+id/listName"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_marginVertical="700dp"-->
+    <!--        android:background="@drawable/button_background"-->
+    <!--        android:gravity="center"-->
+    <!--        android:padding="5dp"-->
+    <!--        android:text="My Wishlist"-->
+    <!--        android:textColor="@color/white"-->
+    <!--        android:textSize="24sp"/>-->
 
     <EditText
         android:id="@+id/listName"
@@ -100,7 +100,7 @@
         android:textSize="24sp"/>
 
     <TextView
-        android:id="@+id/returntoOptions"
+        android:id="@+id/returnHomeBTN"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginVertical="800dp"
@@ -110,8 +110,5 @@
         android:text="Return to Homepage"
         android:textColor="@color/white"
         android:textSize="24sp"/>
-
-
-
 
 </RelativeLayout>
