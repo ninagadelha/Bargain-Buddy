@@ -28,8 +28,12 @@ import java.util.Map;
 
 public class RequestInfoActivity extends AppCompatActivity {
 
-    TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn;
+
+    TextView requestInfo, deleteAcc, welcomemsg, responceBox, homeBtn, editUser;
+
+    
     private static final String URL_JSON_ARRAY = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/get";
+
 
     //http://coms-3090-027.class.las.iastate.edu:8080/users
     //https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/get
@@ -44,6 +48,7 @@ public class RequestInfoActivity extends AppCompatActivity {
         welcomemsg = findViewById(R.id.welcomeMessage);
         responceBox = findViewById(R.id.ObjResponse);
         homeBtn = findViewById(R.id.returnHome);
+        editUser = findViewById(R.id.editUser);
 
         requestInfo.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -64,6 +69,15 @@ public class RequestInfoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(RequestInfoActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
+
+
+        editUser.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(RequestInfoActivity.this, EditUserActivity.class);
                 startActivity(intent);
             }
         });
