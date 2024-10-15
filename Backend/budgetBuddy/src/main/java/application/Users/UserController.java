@@ -49,9 +49,22 @@ public class UserController {
         }
     }
 
+    @GetMapping(path = "users/login/string")
+    String logInString(@RequestParam("username") String username, @RequestParam("password") String password){
+        User user = userRepository.findByName(username);
+        if(user == null){
+            return failure; //Returning null if user doesn't exist
+        }
+        if(user.getPassword().equals(password)){
+            user.setIsActive(true); //Setting active to true for being logged in
+            userRepository.save(user); //Saving changes to database
+            return success;
+        } else {
+            return failure; //Returning null if password doesn't match
+        }
+    }
+
     @GetMapping(path = "users/login/json")
-        //Getting username and checking the password with username given
-//    ResponseEntity<Map<String, String>>
     String logInJson(@RequestParam("username") String username, @RequestParam("password") String password){
         User user = userRepository.findByName(username);
         if(user == null) {
@@ -120,6 +133,16 @@ public class UserController {
         } else {
             return null;
         }
+    }
+
+    @PutMapping(path = "/editAllFields")
+    User editAllFields(@RequestParam int id, @RequestBody User user){
+        if (user == null) {
+            return null;
+        }
+        user.setId(id);
+        userRepository.save(user);
+        return user;
     }
 
     @PostMapping(path = "/createUser")
