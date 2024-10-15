@@ -185,9 +185,9 @@ public class MainPageActivity extends AppCompatActivity {
 
                         try {
                             // Parse JSON object data
-                            String name = response.getString("status");
+                           String name = response.getString("status");
 
-                           // String name = response.getString("message");
+                            //String name = response.getString("message");
 
                             int debug = 1;
 

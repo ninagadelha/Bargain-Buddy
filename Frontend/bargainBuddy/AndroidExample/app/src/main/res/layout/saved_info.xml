@@ -22,7 +22,6 @@
         android:id="@+id/Savedinfo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/DOBtext"
         android:hint="Here is your saved info"
         android:textSize="24sp"
         android:gravity="center"
@@ -36,7 +35,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Return to Options"
-        android:layout_marginVertical="800dp"
+        android:layout_marginVertical="750dp"
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
@@ -44,6 +43,8 @@
         android:textColor="@color/white"
 
         />
+
+
 
 
 
