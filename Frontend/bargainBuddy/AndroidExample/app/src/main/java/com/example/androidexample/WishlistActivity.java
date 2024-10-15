@@ -29,7 +29,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public class WishlistActivity extends AppCompatActivity {
     int id;
 
@@ -61,18 +60,6 @@ public class WishlistActivity extends AppCompatActivity {
         listView = findViewById(R.id.listview1);
         adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, UserWishlist);
         listView.setAdapter(adapter);
-
-//        items = new ArrayList<>();
-//        items.add("Rice");
-//        items.add("Bread");
-//        items.add("Milk");
-//        items.add("Eggs");
-//        items.add("Ham");
-
-//        adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, items);
-//        listView.setAdapter(adapter);h
-
-//        tempBTN = findViewById(R.id.testBTN);
         homeBTN = findViewById(R.id.returnHomeBTN);
         getListBTN = findViewById(R.id.getWishlist1);
         //msgResponce2 = findViewById(R.id.responce);
@@ -143,7 +130,6 @@ public class WishlistActivity extends AppCompatActivity {
                 }
                 else{
                     makePUTrequest(listName1);
-                    addItem(listName1);
                     Wlistname.setText("");
                     EditText editText = findViewById(R.id.listName);
                     editText.setHint(listName1);
@@ -151,13 +137,6 @@ public class WishlistActivity extends AppCompatActivity {
                 }
             }
         });
-
-//        Wlistname.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                makePUTrequest(listName1);
-//            }
-//        });
 
         getListBTN.setOnClickListener(new View.OnClickListener() {
             @Override
