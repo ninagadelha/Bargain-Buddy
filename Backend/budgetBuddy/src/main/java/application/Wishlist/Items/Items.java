@@ -23,11 +23,13 @@ public class Items {
     private int userId;
     private String item;
     private int price;
+    private String category;
 
-    public Items(String item, int price, int userId) {
+    public Items(String item, int price, int userId, String category) {
         this.userId = userId;
         this.item = item;
         this.price = price;
+        this.category = category;
     }
 
     public Items() {
@@ -56,4 +58,8 @@ public class Items {
     public int getUserId() { return userId; }
 
     public void setUserId(int userId) { this.userId = userId; }
+
+    public String getCategory() { return category; }
+
+    public void setCategory(String category) { this.category = category; }
 }
