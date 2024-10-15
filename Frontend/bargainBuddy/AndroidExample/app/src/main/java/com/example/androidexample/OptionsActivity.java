@@ -4,6 +4,7 @@ package com.example.androidexample;
 
 
 import androidx.appcompat.app.AppCompatActivity;
+//saftey
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -58,7 +59,7 @@ public class OptionsActivity extends AppCompatActivity {
         shopBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent3 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+                Intent intent3 = new Intent(OptionsActivity.this, ItemShopActivity.class);
                 startActivity(intent3);
             }
         });

@@ -43,6 +43,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import androidx.appcompat.app.AppCompatActivity;
+//saftey
 
 public class DeleteActivity extends AppCompatActivity {
 
@@ -148,3 +149,5 @@ public class DeleteActivity extends AppCompatActivity {
 //        Toast.makeText(getApplicationContext(), "Account Deleted", Toast.LENGTH_LONG).show();
 //    }
 }
+
+

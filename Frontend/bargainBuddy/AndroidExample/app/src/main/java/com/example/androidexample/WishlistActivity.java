@@ -29,13 +29,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//saftey
 public class WishlistActivity extends AppCompatActivity {
     int id;
 
     private TextView homeBTN, msgResponce2, tempBTN, getListBTN;
-    //private static final String URL_PUT_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";
-    private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";    //allItems
-    //http://coms-3090-027.class.las.iastate.edu:8080/items
+    private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
 
     ListView listView;
     //ArrayList<String> items;
@@ -62,14 +61,6 @@ public class WishlistActivity extends AppCompatActivity {
         listView.setAdapter(adapter);
         homeBTN = findViewById(R.id.returnHomeBTN);
         getListBTN = findViewById(R.id.getWishlist1);
-        //msgResponce2 = findViewById(R.id.responce);
-
-//        tempBTN.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                sendJsonObjReq();
-//            }
-//        });
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -84,15 +75,6 @@ public class WishlistActivity extends AppCompatActivity {
             }
         });
 
-//        listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
-//            @Override
-//            public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long l) {
-//                makeToast("Removed: " + UserWishlist.get(i));
-//                //removeItem(i);
-//                return false;
-//            }
-//        });
-
         enter.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -101,18 +83,6 @@ public class WishlistActivity extends AppCompatActivity {
                    makeToast("Enter an item");
                 }
                 else{
-//                    for(String item: UserWishlist) {
-//                        if(item.equals(text)) {
-//                            removeItem();
-//                        }
-//                    }
-//                    if(UserWishlist){
-//                        try {
-//                            removeItem(UserWishlist.indexOf(text));socks
-//                        } catch (JSONException e) {
-//                            throw new RuntimeException(e);
-//                        }
-//                    }
                     makePOSTrequest(text);
                     addItem(text);
                     input1.setText("");
@@ -245,8 +215,6 @@ public class WishlistActivity extends AppCompatActivity {
 
         ArrayList<Integer> UserUD =  new ArrayList<>();
         ArrayList<String> UserWishlist = new ArrayList<>();
-        //ArrayList<Integer> itemPrices = new ArrayList<>();
-//        int user = 4;
         final String URL = URL_JSON_ARRAY + "items?userId=" + userId;
 
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
@@ -264,13 +232,9 @@ public class WishlistActivity extends AppCompatActivity {
                                 JSONObject item = response.getJSONObject(i);
                                 int Userid = item.getInt("userId");
                                 String itemName = item.getString("item"); // Adjust the key as per your JSON structure
-                                //int itemPrice = item.getInt("price"); // Adjust the key as per your JSON structure
 
                                 UserWishlist.add(itemName);
                                 items.add(item);
-
-
-                                //itemPrices.add(itemPrice);
                             }
                             listView.setAdapter(adapter);
                         } catch (JSONException e) {
@@ -457,4 +421,3 @@ public class WishlistActivity extends AppCompatActivity {
         Toast.makeText(getApplicationContext(), "Changing List name", Toast.LENGTH_LONG).show();
     }
 }
-
