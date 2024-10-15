@@ -106,7 +106,7 @@ public class UserController {
     @PutMapping(path = "/edit")
     //id for the user and then the field that they want to change and what they want to change it to
     //and then the password to authorize the change
-    User editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement, @RequestParam String pass){
+    String editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement, @RequestParam String pass){
         User user = userRepository.findById(id);
         if(user == null){
             return null;
@@ -126,12 +126,12 @@ public class UserController {
                     user.setPassword(replacement);
                     break;
                 default:
-                    return null;
+                    return failure;
             }
             userRepository.save(user);
-            return user;
+            return success;
         } else {
-            return null;
+            return failure;
         }
     }
 
