@@ -43,6 +43,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import androidx.appcompat.app.AppCompatActivity;
+//saftey
 
 public class DeleteActivity extends AppCompatActivity {
 

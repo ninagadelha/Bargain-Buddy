@@ -28,6 +28,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+//saftey
 
 public class ItemShopActivity extends AppCompatActivity {
 

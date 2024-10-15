@@ -26,7 +26,7 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
+//saftey
 
 public class NewUserActivity extends AppCompatActivity {
 

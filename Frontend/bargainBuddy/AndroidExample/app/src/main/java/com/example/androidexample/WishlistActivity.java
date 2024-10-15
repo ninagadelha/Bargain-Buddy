@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//saftey
 public class WishlistActivity extends AppCompatActivity {
     int id;
 

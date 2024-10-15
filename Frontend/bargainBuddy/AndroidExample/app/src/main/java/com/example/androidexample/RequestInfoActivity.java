@@ -24,6 +24,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
+//saftey
 
 public class RequestInfoActivity extends AppCompatActivity {
 
