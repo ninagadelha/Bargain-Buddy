@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -17,11 +18,14 @@ import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 //testgit
@@ -37,6 +41,7 @@ public class MainPageActivity extends AppCompatActivity {
     private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
     //private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
 
+    private static final String URL_CONFIRM_RETAILER = "http://coms-3090-027.class.las.iastate.edu:8080/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,8 +72,8 @@ public class MainPageActivity extends AppCompatActivity {
                     return;
                 }
 
-
-                SignIn();
+                    SignInRetailer();
+                //SignIn();
                   //makeJsonObjReq(username, password);
 
 
@@ -110,6 +115,12 @@ public class MainPageActivity extends AppCompatActivity {
         Toast.makeText(getApplicationContext(), "Signing in", Toast.LENGTH_LONG).show();
         Intent intent = new Intent(MainPageActivity.this, OptionsActivity.class);
         startActivity(intent);
+    }
+
+    private void SignInRetailer(){
+        Toast.makeText(getApplicationContext(), "Retailer sign in", Toast.LENGTH_LONG).show();
+        Intent intent1 = new Intent(MainPageActivity.this, RetailerOptionsActivity.class);
+        startActivity(intent1);
     }
 
 
@@ -188,6 +199,14 @@ public class MainPageActivity extends AppCompatActivity {
                             // Parse JSON object data
                            //String name = response.getString("status");
 
+                            for (int i = 0; i < response.length(); i++) {
+                                JSONObject item = response.getJSONObject(String.valueOf(i));
+                                int type = item.getInt("type");
+                                if(type == 2){
+                                    SignInRetailer();
+                                }
+                            }
+
                             String name = response.getString("message");
 
                             int debug = 1;
@@ -239,15 +258,6 @@ public class MainPageActivity extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
       // Toast.makeText(getApplicationContext(), "blah ", Toast.LENGTH_LONG).show();
     }
-
-
-
-
-
-
-
-
-
 }
 
 

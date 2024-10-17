@@ -51,12 +51,11 @@
             android:name=".PurchaseHistoryActivity"
             android:exported="false" />
         <activity
+            android:name=".RetailerOptionsActivity"
+            android:exported="false"/>
+        <activity
             android:name=".MainPageActivity"
             android:exported="true">
-
-
-
-
 
             <intent-filter>
 
