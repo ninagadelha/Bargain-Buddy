@@ -60,6 +60,32 @@
         />
 
     <TextView
+        android:id="@+id/editUser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/wishList"
+        android:layout_marginVertical="10dp"
+        android:background="@drawable/button_background"
+        android:gravity="center"
+        android:padding="5dp"
+        android:text="Change Account Info"
+        android:textColor="@color/white"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/Posting"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/editUser"
+        android:layout_marginVertical="10dp"
+        android:background="@drawable/button_background"
+        android:gravity="center"
+        android:padding="5dp"
+        android:text="Make a Post"
+        android:textColor="@color/white"
+        android:textSize="24sp" />
+
+    <TextView
         android:id="@+id/returnHome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -84,32 +110,6 @@
         android:textSize="24sp" />
 
     <TextView
-        android:id="@+id/editUser"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginVertical="400dp"
-        android:background="@drawable/button_background"
-        android:gravity="center"
-        android:padding="5dp"
-        android:text="Change Account Info"
-        android:textColor="@color/white"
-        android:textSize="24sp" />
-
-    <TextView
-        android:id="@+id/Posting"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        android:layout_marginVertical="450dp"
-
-        android:background="@drawable/button_background"
-        android:gravity="center"
-        android:padding="5dp"
-        android:text="Make a Post"
-        android:textColor="@color/white"
-        android:textSize="24sp" />
-
-    <TextView
         android:id="@+id/purchase"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -121,9 +121,5 @@
         android:text="Go to Purchase History"
         android:textColor="@color/white"
         android:textSize="24sp" />
-
-
-
-
 
 </RelativeLayout>
