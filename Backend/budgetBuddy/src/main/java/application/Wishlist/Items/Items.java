@@ -20,16 +20,26 @@ public class Items {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private int userId;
+    private int userId = 0;
     private String item;
     private int price;
-    private String category;
+    private String category = "default";
+    private String purchaseDate = "";
+    private int purchasedBy = 0;
 
     public Items(String item, int price, int userId, String category) {
         this.userId = userId;
         this.item = item;
         this.price = price;
         this.category = category;
+    }
+
+    public Items(String item, int price, int userId, String category, String purchaseDate) {
+        this.item = item;
+        this.price = price;
+        this.category = category;
+        this.purchaseDate = purchaseDate;
+        this.purchasedBy = userId;
     }
 
     public Items() {
@@ -62,4 +72,12 @@ public class Items {
     public String getCategory() { return category; }
 
     public void setCategory(String category) { this.category = category; }
+
+    public String getPurchaseDate() { return purchaseDate; }
+
+    public void setPurchaseDate(String purchaseDate) { this.purchaseDate = purchaseDate; }
+
+    public int getPurchasedBy() { return purchasedBy; }
+
+    public void setPurchasedBy(int purchasedBy) { this.purchasedBy = purchasedBy; }
 }

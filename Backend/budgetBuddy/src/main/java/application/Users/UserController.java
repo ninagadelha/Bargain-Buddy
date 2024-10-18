@@ -49,9 +49,22 @@ public class UserController {
         }
     }
 
+    @GetMapping(path = "users/login/string")
+    String logInString(@RequestParam("username") String username, @RequestParam("password") String password){
+        User user = userRepository.findByName(username);
+        if(user == null){
+            return failure; //Returning null if user doesn't exist
+        }
+        if(user.getPassword().equals(password)){
+            user.setIsActive(true); //Setting active to true for being logged in
+            userRepository.save(user); //Saving changes to database
+            return success;
+        } else {
+            return failure; //Returning null if password doesn't match
+        }
+    }
+
     @GetMapping(path = "users/login/json")
-        //Getting username and checking the password with username given
-//    ResponseEntity<Map<String, String>>
     String logInJson(@RequestParam("username") String username, @RequestParam("password") String password){
         User user = userRepository.findByName(username);
         if(user == null) {
@@ -93,7 +106,7 @@ public class UserController {
     @PutMapping(path = "/edit")
     //id for the user and then the field that they want to change and what they want to change it to
     //and then the password to authorize the change
-    User editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement, @RequestParam String pass){
+    String editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement, @RequestParam String pass){
         User user = userRepository.findById(id);
         if(user == null){
             return null;
@@ -113,13 +126,23 @@ public class UserController {
                     user.setPassword(replacement);
                     break;
                 default:
-                    return null;
+                    return failure;
             }
             userRepository.save(user);
-            return user;
+            return success;
         } else {
+            return failure;
+        }
+    }
+
+    @PutMapping(path = "/editAllFields")
+    User editAllFields(@RequestParam int id, @RequestBody User user){
+        if (user == null) {
             return null;
         }
+        user.setId(id);
+        userRepository.save(user);
+        return user;
     }
 
     @PostMapping(path = "/createUser")

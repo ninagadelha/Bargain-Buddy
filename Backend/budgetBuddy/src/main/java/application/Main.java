@@ -49,7 +49,7 @@ class Main {
             int userId = testUser1.getId();
 //            (String item, int price, int userId)
             Items item1 = new Items("cookies", 100, userId, "food");
-            Items item2 = new Items("shoes", 50, userId, "clothes");
+            Items item2 = new Items("shoes", 50, userId, "clothes", "today");
             Items item3 = new Items("bang energy", 2000, userId, "food");
             Items item4 = new Items("cotton candy", 500, userId, "food");
             itemsRepository.save(item1);
@@ -66,9 +66,9 @@ class Main {
             userRepository.save(testUser2);
             userId = testUser2.getId();
 //            (String item, int price, int userId)
-            Items item5 = new Items("banana", 10, userId, "food");
-            Items item6 = new Items("phone", 50, userId, "toy");
-            Items item7 = new Items("star", 2000, userId, "toy");
+            Items item5 = new Items("banana", 10, userId, "food", "today");
+            Items item6 = new Items("phone", 50, userId, "toy", "today");
+            Items item7 = new Items("star", 2000, userId, "toy", "today");
             Items item8 = new Items("lamborghini", 5000000, userId, "vehicle");
             itemsRepository.save(item5);
             itemsRepository.save(item6);
