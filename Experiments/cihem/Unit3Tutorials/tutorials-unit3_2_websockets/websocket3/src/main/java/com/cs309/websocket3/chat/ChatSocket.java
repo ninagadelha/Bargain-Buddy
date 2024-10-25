@@ -79,7 +79,7 @@ public class ChatSocket {
 			sendMessageToPArticularUser(username, "[DM] " + username + ": " + message);
 
 		} 
-    else { // broadcast
+   		 else { // broadcast
 			broadcast(username + ": " + message);
 		}
 
