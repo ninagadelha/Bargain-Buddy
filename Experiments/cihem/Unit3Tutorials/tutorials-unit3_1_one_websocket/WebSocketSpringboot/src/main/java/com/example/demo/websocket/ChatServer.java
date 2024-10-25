@@ -16,6 +16,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+//Changes
+
 /**
  * Represents a WebSocket chat server for handling real-time communication
  * between users. Each user connects to the server using their unique
