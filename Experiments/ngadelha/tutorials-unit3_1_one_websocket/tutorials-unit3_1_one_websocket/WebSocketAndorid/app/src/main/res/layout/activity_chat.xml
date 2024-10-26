@@ -15,7 +15,7 @@ android:orientation="vertical"
 
     <EditText
         android:layout_height="50dp"
-        android:layout_width="320dp"
+        android:layout_width="300dp"
         android:hint="message"
         android:textSize="15dp"
         android:id="@+id/msgEdt" />
