@@ -10,7 +10,7 @@ import android.widget.EditText;
 import org.java_websocket.handshake.ServerHandshake;
 
 public class MainActivity extends AppCompatActivity implements WebSocketListener{
-
+    //Change test
     private Button connectBtn;
     private EditText serverEtx, usernameEtx;
 
