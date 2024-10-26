@@ -16,6 +16,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+//Changes
+
 /**
  * Represents a WebSocket chat server for handling real-time communication
  * between users. Each user connects to the server using their unique
@@ -67,10 +69,10 @@ public class ChatServer {
             usernameSessionMap.put(username, session);
 
             // send to the user joining in
-            sendMessageToPArticularUser(username, "Welcome to the chat server, "+username);
+            sendMessageToPArticularUser(username, "Welcome, "+username);
 
             // send to everyone in the chat
-            broadcast("User: " + username + " has Joined the Chat");
+            broadcast(username + " joined chat!");
         }
     }
 
@@ -129,7 +131,7 @@ public class ChatServer {
         usernameSessionMap.remove(username);
 
         // send the message to chat
-        broadcast(username + " disconnected");
+        broadcast(username + " left chat!");
     }
 
     /**
