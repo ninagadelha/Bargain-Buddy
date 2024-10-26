@@ -5,12 +5,8 @@ xmlns:android="http://schemas.android.com/apk/res/android"
 tools:context=".ChatActivity"
 android:layout_height="match_parent"
 android:layout_width="match_parent"
-<<<<<<< HEAD
 android:orientation="vertical"
     android:background="@color/tan">
-=======
-android:orientation="vertical">
->>>>>>> d5b91510da02eb376adec66aa1755444f0a2e61d
 
 <LinearLayout
     android:layout_width="match_parent"
@@ -19,7 +15,6 @@ android:orientation="vertical">
 
     <EditText
         android:layout_height="50dp"
-<<<<<<< HEAD
         android:layout_width="300dp"
         android:hint="message"
         android:textSize="15dp"
@@ -48,37 +43,14 @@ android:orientation="vertical">
     <ScrollView
     android:layout_width="match_parent"
     android:layout_height="650dp">
-=======
-        android:layout_width="320dp"
-        android:hint="message"
-        android:textSize="20dp"
-        android:id="@+id/msgEdt" />
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Send"
-        android:id="@+id/sendBtn" />
-</LinearLayout>
-
-
-
-<ScrollView
-    android:layout_width="match_parent"
-    android:layout_height="650dp">
-
->>>>>>> d5b91510da02eb376adec66aa1755444f0a2e61d
     <TextView
         android:id="@+id/tx1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:hint="The Conversation will appear here:\n"
-<<<<<<< HEAD
         android:textSize="20dp"
         android:textColor="@color/blue"/>
-=======
-        android:textSize="20dp" />
->>>>>>> d5b91510da02eb376adec66aa1755444f0a2e61d
 </ScrollView>
 
 
