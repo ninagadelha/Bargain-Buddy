@@ -35,16 +35,16 @@ public class ItemShopActivity extends AppCompatActivity {
 
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
     private TextView homeBTN, getListBTN;//allItems
-    ListView listView;
 
     EditText itemToAdd;
     ImageView addItemToShop;
 
 
-    ArrayAdapter<String> adapter;
+    static ListAdapterView adapter;
     ArrayList<String> categoryList = new ArrayList<>();
     ArrayList<JSONObject> items = new ArrayList<>();
-    ArrayList<String> stock;
+    static ArrayList<String> itemShopList;
+    static ListView listView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,13 +57,13 @@ public class ItemShopActivity extends AppCompatActivity {
         addItemToShop = findViewById(R.id.BTNaddItem);
 
         listView = findViewById(R.id.listview1);
-        stock = new ArrayList<>();
-        stock.add("apple");
-        stock.add("banana");
-        stock.add("strawberry");
-        stock.add("pear");
-        stock.add("blueberry");
-        adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, stock);
+        itemShopList = new ArrayList<>();
+        itemShopList.add("apple: 2");
+        itemShopList.add("banana: 3");
+        itemShopList.add("strawberry: 1");
+        itemShopList.add("pear: 5");
+        itemShopList.add("blueberry: 2");
+        adapter = new ListAdapterView(getApplicationContext(), itemShopList);
         listView.setAdapter(adapter);
         //makeGETrequest();
 
@@ -86,7 +86,7 @@ public class ItemShopActivity extends AppCompatActivity {
         getListBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //makeGETrequest(input1.getText().toString());
+                //makeGETrequest(addNewItem.getText().toString());
             }
         });
 
@@ -106,6 +106,18 @@ public class ItemShopActivity extends AppCompatActivity {
         t = Toast.makeText(getApplicationContext(), s, Toast.LENGTH_SHORT);
         t.show();
     }
+
+    public static void addItem(String item){
+        itemShopList.add(item);
+        listView.setAdapter(adapter);
+    }
+
+    public static void removeItem(String item){
+        itemShopList.remove(item);
+        listView.setAdapter(adapter);
+    }
+
+
 
     private void makePOSTrequest(String name) {
         final String URL = URL_JSON_ARRAY + "items";            //CHANGE TO RETAILER INV. URL
