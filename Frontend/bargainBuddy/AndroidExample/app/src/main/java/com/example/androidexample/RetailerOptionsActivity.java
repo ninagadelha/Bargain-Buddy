@@ -26,7 +26,7 @@ public class RetailerOptionsActivity extends AppCompatActivity {
         availBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(RetailerOptionsActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(RetailerOptionsActivity.this, ItemShopActivity.class);
                 startActivity(intent);
             }
         });

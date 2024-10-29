@@ -15,23 +15,21 @@
         android:layout_height="100dp"
         >
         <EditText
-            android:id="@+id/input1"
+            android:id="@+id/addNewItem"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ems="10"
-            android:hint="Enter category of items"
+            android:hint="Enter an item to add"
             android:layout_centerInParent="true"
             />
-
-<!--        <ImageView-->
-<!--            android:id="@+id/add1"-->
-<!--            android:layout_width="40sp"-->
-<!--            android:layout_height="40sp"-->
-<!--            android:layout_toRightOf="@id/input1"-->
-<!--            android:layout_marginLeft="7sp"-->
-<!--            android:layout_centerVertical="true"-->
-<!--            android:src="@drawable/add_item"-->
-<!--            />-->
+        <ImageView
+            android:id="@+id/BTNaddItem"
+            android:layout_width="40sp"
+            android:layout_height="40sp"
+            android:layout_toRightOf="@+id/addNewItem"
+            android:layout_marginLeft="7sp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/add_item"/>
 
     </RelativeLayout>
 
@@ -41,14 +39,6 @@
         android:layout_height="500dp"
         android:layout_below="@id/header1" />
 
-<!--    <EditText-->
-<!--        android:id="@+id/listName"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginTop="700dp"-->
-<!--        android:layout_centerHorizontal="true"-->
-<!--        android:ems="10"-->
-<!--        android:hint="Enter WishList Name" />-->
 
 <!--    <ImageView-->
 <!--        android:id="@+id/upWlist"-->
@@ -61,14 +51,14 @@
 <!--        />-->
 
     <TextView
-        android:id="@+id/getWishlist1"
+        android:id="@+id/getItemStock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginVertical="750dp"
         android:background="@drawable/button_background"
         android:gravity="center"
         android:padding="5dp"
-        android:text="Get items of category"
+        android:text="View Updated Wishlist"
         android:textColor="@color/white"
         android:textSize="24sp"/>
 

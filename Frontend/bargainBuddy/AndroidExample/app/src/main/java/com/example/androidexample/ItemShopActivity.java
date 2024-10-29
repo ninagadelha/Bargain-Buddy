@@ -34,31 +34,59 @@ import java.util.Map;
 public class ItemShopActivity extends AppCompatActivity {
 
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
-    private TextView homeBTN, msgResponce2, tempBTN, getListBTN;//allItems
+    private TextView homeBTN, getListBTN;//allItems
     ListView listView;
-    EditText input1;
+
+    EditText itemToAdd;
+    ImageView addItemToShop;
+
 
     ArrayAdapter<String> adapter;
     ArrayList<String> categoryList = new ArrayList<>();
     ArrayList<JSONObject> items = new ArrayList<>();
+    ArrayList<String> stock;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_itemshop);
 
-        input1 = findViewById(R.id.input1);
-        listView = findViewById(R.id.listview1);
-        adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, categoryList);
-        listView.setAdapter(adapter);
         homeBTN = findViewById(R.id.returnHomeBTN);
-        getListBTN = findViewById(R.id.getWishlist1);
-        makeGETrequest();
+        getListBTN = findViewById(R.id.getItemStock);
+        itemToAdd = findViewById(R.id.addNewItem);
+        addItemToShop = findViewById(R.id.BTNaddItem);
+
+        listView = findViewById(R.id.listview1);
+        stock = new ArrayList<>();
+        stock.add("apple");
+        stock.add("banana");
+        stock.add("strawberry");
+        stock.add("pear");
+        stock.add("blueberry");
+        adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, stock);
+        listView.setAdapter(adapter);
+        //makeGETrequest();
+
+        addItemToShop.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String text = itemToAdd.getText().toString();
+                if(text == null || text.length() == 0){
+                    makeToast("Enter an item");
+                }
+                else{
+                    makePOSTrequest(text);
+                    //addItem(text);
+                    itemToAdd.setText("");
+                    makeToast("Added: " + text);
+                }
+            }
+        });
 
         getListBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                makeGETrequest(input1.getText().toString());
+                //makeGETrequest(input1.getText().toString());
             }
         });
 
@@ -79,123 +107,158 @@ public class ItemShopActivity extends AppCompatActivity {
         t.show();
     }
 
-    private void makeGETrequest() {
+    private void makePOSTrequest(String name) {
+        final String URL = URL_JSON_ARRAY + "items";            //CHANGE TO RETAILER INV. URL
+        JSONObject jsonObject = new JSONObject();
+        try {
 
-        ArrayList<Integer> UserUD =  new ArrayList<>();
-        final String URL = URL_JSON_ARRAY + "allItems";
+            //input your API parameters
+            jsonObject.put("userId", 4);
+            jsonObject.put("item", name);
+            jsonObject.put("price", 0);
 
-        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
-                Request.Method.GET,
-                URL,
-                null, // Pass null as the request body since it's a GET request
-                new Response.Listener<JSONArray>() {
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.POST,
+                URL, jsonObject,
+                new Response.Listener<JSONObject>() {
+
                     @Override
-                    public void onResponse(JSONArray response) {
-                        Log.d("GET Response", response.toString());
-                        try {
-                            for (int i = 0; i < response.length(); i++) {
-                                JSONObject item = response.getJSONObject(i);
-                                int Userid = item.getInt("userId");
-                                String itemName = item.getString("item"); // Adjust the key as per your JSON structure
-
-                                categoryList.add(itemName);
-                                adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, categoryList);
-                                listView.setAdapter(adapter);
-
-                            }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                        //responceBox.setText(response.toString());
+                    public void onResponse(JSONObject response) {
+                        Log.d("", response.toString());
+                        //msgResponce2.setText(response.toString());
                     }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("GET Error", error.toString());
-                    }
-                }) {
-            @Override
-            public Map<String, String> getHeaders() {
-                Map<String, String> headers = new HashMap<>();
-                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                headers.put("Content-Type", "application/json");
-                return headers;
-            }
+                }, new Response.ErrorListener() {
 
             @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
             }
-        };
+        });
 
-        // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
-        ConfirmList();
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+        //ConfirmList();
     }
 
-    private void makeGETrequest(String category) {
-
-        ArrayList<String> UserWishlist = new ArrayList<>();
-        final String URL = URL_JSON_ARRAY + "items/category" + "?category=" + category;
-
-        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
-                Request.Method.GET,
-                URL,
-                null, // Pass null as the request body since it's a GET request
-                new Response.Listener<JSONArray>() {
-                    @Override
-                    public void onResponse(JSONArray response) {
-                        Log.d("GET Response", response.toString());
-                        try {
-                            adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, UserWishlist);
-
-                            for (int i = 0; i < response.length(); i++) {
-                                JSONObject item = response.getJSONObject(i);
-                                String itemName = item.getString("item"); // Adjust the key as per your JSON structure
-
-                                UserWishlist.add(itemName);
-                                items.add(item);
-
-                            }
-                            listView.setAdapter(adapter);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("GET Error", error.toString());
-                    }
-                }) {
-            @Override
-            public Map<String, String> getHeaders() {
-                Map<String, String> headers = new HashMap<>();
-                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                headers.put("Content-Type", "application/json");
-                return headers;
-            }
-
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
-            }
-        };
-
-        // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
-        ConfirmList();
-    }
-
-    private void ConfirmList() {
-        Toast.makeText(getApplicationContext(), "Displaying items per category", Toast.LENGTH_LONG).show();
-    }
+//    private void makeGETrequest() {
+//
+//        ArrayList<Integer> UserUD =  new ArrayList<>();
+//        final String URL = URL_JSON_ARRAY + "allItems";
+//
+//        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
+//                Request.Method.GET,
+//                URL,
+//                null, // Pass null as the request body since it's a GET request
+//                new Response.Listener<JSONArray>() {
+//                    @Override
+//                    public void onResponse(JSONArray response) {
+//                        Log.d("GET Response", response.toString());
+//                        try {
+//                            for (int i = 0; i < response.length(); i++) {
+//                                JSONObject item = response.getJSONObject(i);
+//                                int Userid = item.getInt("userId");
+//                                String itemName = item.getString("item"); // Adjust the key as per your JSON structure
+//
+//                                categoryList.add(itemName);
+//                                adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, categoryList);
+//                                listView.setAdapter(adapter);
+//
+//                            }
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//                        //responceBox.setText(response.toString());
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        Log.e("GET Error", error.toString());
+//                    }
+//                }) {
+//            @Override
+//            public Map<String, String> getHeaders() {
+//                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+//                return headers;
+//            }
+//
+//            @Override
+//            protected Map<String, String> getParams() {
+//                Map<String, String> params = new HashMap<>();
+////                params.put("param1", "value1");
+////                params.put("param2", "value2");
+//                return params;
+//            }
+//        };
+//
+//        // Adding request to request queue
+//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
+//        ConfirmList();
+//    }
+//
+//    private void makeGETrequest(String category) {
+//
+//        ArrayList<String> UserWishlist = new ArrayList<>();
+//        final String URL = URL_JSON_ARRAY + "items/category" + "?category=" + category;
+//
+//        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
+//                Request.Method.GET,
+//                URL,
+//                null, // Pass null as the request body since it's a GET request
+//                new Response.Listener<JSONArray>() {
+//                    @Override
+//                    public void onResponse(JSONArray response) {
+//                        Log.d("GET Response", response.toString());
+//                        try {
+//                            adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, UserWishlist);
+//
+//                            for (int i = 0; i < response.length(); i++) {
+//                                JSONObject item = response.getJSONObject(i);
+//                                String itemName = item.getString("item"); // Adjust the key as per your JSON structure
+//
+//                                UserWishlist.add(itemName);
+//                                items.add(item);
+//
+//                            }
+//                            listView.setAdapter(adapter);
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        Log.e("GET Error", error.toString());
+//                    }
+//                }) {
+//            @Override
+//            public Map<String, String> getHeaders() {
+//                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+//                return headers;
+//            }
+//
+//            @Override
+//            protected Map<String, String> getParams() {
+//                Map<String, String> params = new HashMap<>();
+////                params.put("param1", "value1");
+////                params.put("param2", "value2");
+//                return params;
+//            }
+//        };
+//
+//        // Adding request to request queue
+//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
+//        ConfirmList();
+//    }
+//
+//    private void ConfirmList() {
+//        Toast.makeText(getApplicationContext(), "Updating store items and stock", Toast.LENGTH_LONG).show();
+//    }
 }
