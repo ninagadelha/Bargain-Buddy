@@ -35,20 +35,20 @@
 
     <ListView
         android:id="@+id/listview1"
-        android:layout_width="match_parent"
+        android:layout_width="350dp"
         android:layout_height="500dp"
-        android:layout_below="@id/header1" />
+        android:layout_below="@id/header1"
+        android:layout_marginTop="-10dp">
 
+    </ListView>
 
 <!--    <ImageView-->
-<!--        android:id="@+id/upWlist"-->
-<!--        android:layout_width="40dp"-->
-<!--        android:layout_height="40dp"-->
-<!--        android:layout_toRightOf="@id/listName"-->
+<!--        android:id="@+id/INCRstock"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
 <!--        android:layout_marginLeft="7sp"-->
-<!--        android:layout_centerVertical="true"-->
-<!--        android:src="@drawable/updatelist"-->
-<!--        />-->
+<!--        android:src="@drawable/incrstock" />-->
+
 
     <TextView
         android:id="@+id/getItemStock"
