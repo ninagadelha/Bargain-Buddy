@@ -54,6 +54,9 @@
             android:name=".RetailerOptionsActivity"
             android:exported="false"/>
         <activity
+            android:name=".FindGroupActivity"
+            android:exported="false"/>
+        <activity
             android:name=".MainPageActivity"
             android:exported="true">
 
