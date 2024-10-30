@@ -6,6 +6,7 @@ package com.example.androidexample;
 import androidx.appcompat.app.AppCompatActivity;
 //saftey
 
+import android.app.Notification;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -35,7 +36,7 @@ public class OptionsActivity extends AppCompatActivity {
    //private static final String URL_POST = "http://coms-3090-027.class.las.iastate.edu:8080/post/create";
     private static final String URL_POST = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
 
-    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn, editAcct, purchase;
+    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn, editAcct, purchase, notifi;
     EditText postField;
     String postMessage;
 
@@ -49,6 +50,7 @@ public class OptionsActivity extends AppCompatActivity {
         shopBtn = findViewById(R.id.shop);
         homeBtn = findViewById(R.id.returnHome);
         editAcct = findViewById(R.id.editUser);
+        notifi = findViewById(R.id.Notifications);
 
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
@@ -122,6 +124,16 @@ public class OptionsActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(OptionsActivity.this, PurchaseHistoryActivity.class);
+                startActivity(intent);
+
+            }
+        });
+
+        notifi.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
                 startActivity(intent);
 
             }

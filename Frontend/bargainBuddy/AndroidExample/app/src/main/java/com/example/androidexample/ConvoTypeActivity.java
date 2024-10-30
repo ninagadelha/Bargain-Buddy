@@ -30,13 +30,13 @@ public class ConvoTypeActivity extends AppCompatActivity {
             }
         });
 
-//        newChat.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View view) {
-//                Intent intent = new Intent(ConvoTypeActivity.this,ChattingActivity.class);
-//                startActivity(intent);
-//            }
-//        });
+        newChat.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(ConvoTypeActivity.this,MessagingActivity.class);
+                startActivity(intent);
+            }
+        });
 
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
