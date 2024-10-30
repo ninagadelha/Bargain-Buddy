@@ -1,0 +1,140 @@
+package com.example.androidexample;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+//saftey
+public class FindGroupActivity extends AppCompatActivity {
+
+    private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
+
+    ListView listView;
+    TextView homeBtn;
+
+    ArrayAdapter<String> adapter;
+    ArrayList<String> groupList = new ArrayList<>();
+    ArrayList<JSONObject> items = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_findgroup);
+
+        homeBtn = findViewById(R.id.returnHome);
+        listView = findViewById(R.id.groupOptions);
+
+        groupList.add("food");
+        groupList.add("clothes");
+        groupList.add("drinks");
+        groupList.add("furniture");
+        groupList.add("toys and games");
+        adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, groupList);
+        listView.setAdapter(adapter);
+
+        makeGETrequest();
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                String name = groupList.get(i);
+                makeToast("Requested to join the: " + name + " groupchat");
+            }
+        });
+
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(FindGroupActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
+
+    }
+
+    Toast t;
+    private void makeToast(String s){
+        if(t != null) t.cancel();
+        t = Toast.makeText(getApplicationContext(), s, Toast.LENGTH_SHORT);
+        t.show();
+    }
+
+    private void makeGETrequest (){
+
+        ArrayList<Integer> UserUD = new ArrayList<>();
+        ArrayList<String> UserWishlist = new ArrayList<>();
+        final String URL = URL_JSON_ARRAY + "items?userId=";        //CHANGE
+
+        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
+                Request.Method.GET,
+                URL,
+                null, // Pass null as the request body since it's a GET request
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        Log.d("GET Response", response.toString());
+                        try {
+                            adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, UserWishlist);
+
+                            for (int i = 0; i < response.length(); i++) {
+                                JSONObject item = response.getJSONObject(i);
+                                //int Userid = item.getInt("userId");
+                                String itemName = item.getString("item"); // Adjust the key as per your JSON structure
+
+                                groupList.add(itemName);
+                                items.add(item);
+                            }
+                            listView.setAdapter(adapter);
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                        //responceBox.setText(response.toString());
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("GET Error", error.toString());
+                    }
+                }) {
+            @Override
+            public Map<String, String> getHeaders() {
+                Map<String, String> headers = new HashMap<>();
+                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+    }
+}
