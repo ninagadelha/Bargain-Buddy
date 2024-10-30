@@ -15,7 +15,6 @@ android:orientation="vertical"
 
     <EditText
         android:layout_height="50dp"
-<<<<<<< HEAD
         android:layout_width="300dp"
         android:hint="message"
         android:textSize="15dp"
@@ -32,37 +31,18 @@ android:orientation="vertical"
 </LinearLayout>
 
     <Button
-        android:layout_width="80dp"
+        android:layout_width="wrap_content"
         android:background="@drawable/button_background"
-        android:layout_height="40dp"
-        android:layout_marginVertical="10dp"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="40dp"
         android:textColor="@color/black"
-        android:text="Go"
+        android:text="Chat"
         android:id="@+id/sendBtn" />
-
 
     <ScrollView
-    android:layout_width="match_parent"
-    android:layout_height="650dp">
-=======
-        android:layout_width="320dp"
-        android:hint="message"
-        android:textSize="20dp"
-        android:id="@+id/msgEdt" />
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Send"
-        android:id="@+id/sendBtn" />
-</LinearLayout>
+        android:layout_height="650dp"
+        android:layout_width="match_parent">
 
-
-
-<ScrollView
-    android:layout_width="match_parent"
-    android:layout_height="650dp">
-
->>>>>>> d5b91510da02eb376adec66aa1755444f0a2e61d
     <TextView
         android:id="@+id/tx1"
         android:layout_width="match_parent"
@@ -73,6 +53,5 @@ android:orientation="vertical"
         android:textColor="@color/blue"/>
 
 </ScrollView>
-
 
 </androidx.appcompat.widget.LinearLayoutCompat>
