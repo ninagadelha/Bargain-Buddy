@@ -2,12 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-<<<<<<< HEAD
 
     <color name="blue">#0E2CDB</color>
     <color name="red">#E92011</color>
     <color name="tan">#E9D4BD</color>
 
-=======
->>>>>>> d5b91510da02eb376adec66aa1755444f0a2e61d
 </resources>

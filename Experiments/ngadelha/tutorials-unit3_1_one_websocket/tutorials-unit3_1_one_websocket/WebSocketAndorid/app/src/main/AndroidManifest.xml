@@ -6,10 +6,7 @@
 
     <application
         android:allowBackup="true"
-<<<<<<< HEAD
         android:usesCleartextTraffic="true"
-=======
->>>>>>> d5b91510da02eb376adec66aa1755444f0a2e61d
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
