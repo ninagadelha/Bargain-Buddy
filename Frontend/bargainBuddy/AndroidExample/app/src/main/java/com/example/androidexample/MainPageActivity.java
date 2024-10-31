@@ -38,7 +38,7 @@ public class MainPageActivity extends AppCompatActivity {
     String username, password;
     boolean isNULL;
 
-    private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
+    private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/json";
     //private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
 
     private static final String URL_CONFIRM_RETAILER = "http://coms-3090-027.class.las.iastate.edu:8080/";
@@ -72,21 +72,14 @@ public class MainPageActivity extends AppCompatActivity {
                     return;
                 }
 
-                    //SignInRetailer();
-                SignIn();
-                  //makeJsonObjReq(username, password);
-
-
-
-                //Signin();
-                /*makeJsonObjReq(username, password);
-                if (!isNULL){
-                    //Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
-                    Signin();
-                }
-                else{
-                    Toast.makeText(getApplicationContext(), "You are on the naughty list", Toast.LENGTH_LONG).show();
-                }*/
+                makeJsonObjReq(username, password);
+//                if (!isNULL){
+//                    Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
+//                    SignIn();
+//                }
+//                else{
+//                    Toast.makeText(getApplicationContext(), "You are on the naughty list", Toast.LENGTH_LONG).show();
+//                }
                // ConfirmDelete();
 
 
@@ -112,7 +105,7 @@ public class MainPageActivity extends AppCompatActivity {
     }
 
     private void SignIn() {
-        Toast.makeText(getApplicationContext(), "Signing in", Toast.LENGTH_LONG).show();
+        Toast.makeText(getApplicationContext(), "Customer sign in", Toast.LENGTH_LONG).show();
         Intent intent = new Intent(MainPageActivity.this, OptionsActivity.class);
         startActivity(intent);
     }
@@ -190,34 +183,19 @@ public class MainPageActivity extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
 
                     @Override
-
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
                         //Toast.makeText(getApplicationContext(), "blah", Toast.LENGTH_LONG).show();
 
+
+                        String name = "";
+                        int type = -1;
                         try {
                             // Parse JSON object data
                            //String name = response.getString("status");
 
-                            for (int i = 0; i < response.length(); i++) {
-                                JSONObject item = response.getJSONObject(String.valueOf(i));
-                                int type = item.getInt("type");
-                                if(type == 2){
-                                    SignInRetailer();
-                                }
-                            }
+                            name = response.getString("message");
 
-                            String name = response.getString("message");
-
-                            int debug = 1;
-
-                            if (name.equals("failure")) {
-                                Toast.makeText(getApplicationContext(), "invalid username and password", Toast.LENGTH_LONG).show();
-                            }
-                            else {
-                                Toast.makeText(getApplicationContext(), "Correct", Toast.LENGTH_LONG).show();
-                                SignIn();
-                            }
                             /* String passphrase = response.getString("password");
                             msgResponse.setText(username );*/
                             // Populate text views with the parsed data
@@ -228,6 +206,36 @@ public class MainPageActivity extends AppCompatActivity {
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
+
+                        if (name.equals("failure")) {
+                            Toast.makeText(getApplicationContext(), "invalid username and password", Toast.LENGTH_LONG).show();
+                        }
+                        else {
+                            Toast.makeText(getApplicationContext(), "Correct", Toast.LENGTH_LONG).show();
+                            try {
+                                type = response.getInt("type");
+                            } catch (JSONException e) {
+                                throw new RuntimeException(e);
+                            }
+                            if (type == 2) {
+                                SignInRetailer();
+                            }
+                            if (type == 1) {
+                                SignIn();
+                            }
+                        }
+//                            JSONObject item = null;
+//                                item = response.getJSONObject(String.valueOf(i));
+//                            int type = 0;
+//                                type = item.getInt("type");
+//                            if (type == 2) {
+//                                SignInRetailer();
+//                            }
+//                            if (type == 1) {
+//                                SignIn();
+//                            }
+
+                        int debug = 1;
                     }
                 },
                 new Response.ErrorListener() {
