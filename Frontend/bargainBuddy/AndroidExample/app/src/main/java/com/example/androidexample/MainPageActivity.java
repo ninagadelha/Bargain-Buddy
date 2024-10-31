@@ -117,7 +117,7 @@ public class MainPageActivity extends AppCompatActivity {
                         }
 
                         if (responceMSG.equals("failure")) {
-                            Toast.makeText(getApplicationContext(), "invalid username and password", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getApplicationContext(), "Invalid username and/or password", Toast.LENGTH_LONG).show();
                         }
                         else {
                             try {
