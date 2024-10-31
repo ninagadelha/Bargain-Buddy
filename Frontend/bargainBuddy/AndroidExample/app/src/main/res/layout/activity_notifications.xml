@@ -11,39 +11,20 @@
 
     <ImageView
         android:id="@+id/image"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
         android:layout_centerHorizontal="true"
         android:src="@drawable/bargainbuddy"
         />
 
-    <TextView
-        android:id="@+id/convo1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+    <ListView
+        android:id="@+id/notifList"
+        android:layout_width="350dp"
+        android:layout_height="500dp"
         android:layout_below="@id/image"
-        android:text="Join a Group"
-        android:textSize="24sp"
-        android:gravity="center"
-        android:padding="5dp"
-        android:background="@drawable/button_background"
-        android:textColor="@color/white"
-        android:layout_marginVertical="10dp"
-        />
+        android:layout_marginTop="10dp">
 
-    <TextView
-        android:id="@+id/newChat"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/convo1"
-        android:text="Message Friends"
-        android:textSize="24sp"
-        android:gravity="center"
-        android:padding="5dp"
-        android:background="@drawable/button_background"
-        android:textColor="@color/white"
-        android:layout_marginVertical="10dp"
-        />
+    </ListView>
 
     <TextView
         android:id="@+id/returnHome"

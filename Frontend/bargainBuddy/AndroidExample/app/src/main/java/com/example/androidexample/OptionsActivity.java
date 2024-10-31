@@ -1,8 +1,5 @@
 package com.example.androidexample;
 
-
-
-
 import androidx.appcompat.app.AppCompatActivity;
 //saftey
 
@@ -139,9 +136,7 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-
     }
-
 
     /*private void makeStringReqWithBody(JSONObject jsonBody) {
         final String mRequestBody = jsonBody.toString();
