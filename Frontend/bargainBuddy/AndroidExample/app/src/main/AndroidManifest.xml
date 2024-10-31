@@ -60,6 +60,9 @@
             android:name=".MessagingActivity"
             android:exported="false"/>
         <activity
+            android:name=".NotificationsActivity"
+            android:exported="false"/>
+        <activity
             android:name=".MainPageActivity"
             android:exported="true">
 
