@@ -38,6 +38,7 @@ public class NotificationsActivity extends AppCompatActivity {
     ArrayList<JSONObject> items = new ArrayList<>();
     SparseBooleanArray clickedPositions = new SparseBooleanArray();
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
