@@ -117,8 +117,6 @@ public class ItemShopActivity extends AppCompatActivity {
         listView.setAdapter(adapter);
     }
 
-
-
     private void makePOSTrequest(String name) {
         final String URL = URL_JSON_ARRAY + "items";            //CHANGE TO RETAILER INV. URL
         JSONObject jsonObject = new JSONObject();
