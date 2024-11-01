@@ -44,6 +44,7 @@ public class RetailerOptionsActivity extends AppCompatActivity {
             public void onClick(View view) {
                 Intent intent2 = new Intent(RetailerOptionsActivity.this, MainPageActivity.class);
                 startActivity(intent2);
+
             }
         });
 

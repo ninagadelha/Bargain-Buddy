@@ -74,7 +74,6 @@ public class NotificationsActivity extends AppCompatActivity {
         });
 
         makeGETrequest(4);
-
     }
 
     private void makeGETrequest(int userId) {
@@ -132,7 +131,6 @@ public class NotificationsActivity extends AppCompatActivity {
             }
         };
 
-        // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
     }
 }
