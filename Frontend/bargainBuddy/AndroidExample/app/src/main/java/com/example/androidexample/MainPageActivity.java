@@ -25,7 +25,7 @@ import java.util.Map;
 
 public class MainPageActivity extends AppCompatActivity {
 
-    private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/json";
+    private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
     EditText userName, userPassword;
     TextView signinBtn, signupBtn, homeBtn;
     String username, password;
@@ -95,7 +95,7 @@ public class MainPageActivity extends AppCompatActivity {
     }
 
     private void makeJsonObjReq(String name, String pass) {
-        final String URL = URL_GET_LOGIN + "?username=" + name + "&password=" + pass;
+        final String URL = URL_GET_LOGIN +  "users/login/json" + "?username=" + name + "&password=" + pass;
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 URL,

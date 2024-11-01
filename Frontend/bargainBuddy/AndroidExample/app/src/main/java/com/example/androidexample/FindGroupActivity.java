@@ -12,10 +12,12 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -29,6 +31,8 @@ import java.util.Map;
 public class FindGroupActivity extends AppCompatActivity {
 
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
+
+    boolean isJoined = false;
 
     ListView listView;
     TextView homeBtn;
@@ -53,16 +57,39 @@ public class FindGroupActivity extends AppCompatActivity {
         adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, groupList);
         listView.setAdapter(adapter);
 
-        makeGETrequest();
+        makeGETrequest();       //to display list of groupchats auto
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 String name = groupList.get(i);
+                makeJsonObjReq();       //to join group
                 makeToast("Requested to join the: " + name + " groupchat");
             }
         });
 
+        listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long l) {
+                String name = groupList.get(i);
+                if(isJoined == true){
+                    makeToast("Joining the: " + name + " groupchat");
+//                    if(name.equals("food")){
+//                        Intent intent = new Intent(FindGroupActivity.this, FoodChatActivity.class);
+//                        startActivity(intent);
+//                    }
+//                    if(name.equals("clothes")){
+//                        Intent intent = new Intent(FindGroupActivity.this, ClothesChatActivity.class);
+//                        startActivity(intent);
+//                    }
+                    //^^^^^^^^^^^^^^continue w all groups
+                }
+                else{
+                    makeToast("You must request to join this chat");
+                }
+                return false;
+            }
+        });
 
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -136,5 +163,63 @@ public class FindGroupActivity extends AppCompatActivity {
             }
         };
 
+    }
+
+    private void makeJsonObjReq() {
+        final String URL = URL_JSON_ARRAY;
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.GET,
+                URL,
+                null,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+
+                        String responceMSG = "";
+
+                        try {
+                            responceMSG = response.getString("message");
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+
+                        if (responceMSG.equals("failure")) {
+                            Toast.makeText(getApplicationContext(), "Unable to join group", Toast.LENGTH_LONG).show();
+                        }
+                        else {
+                            Toast.makeText(getApplicationContext(), "Joined group", Toast.LENGTH_LONG).show();
+                            boolean b = isJoined == true;
+
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 }
