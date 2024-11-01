@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ChatRoomController {
     @Autowired
-    ChatRoomRepository chatRoomRepository;
+    FriendsRepository chatRoomRepository;
 
 //    @Autowired
 //    MessageRepository messageRepository;
@@ -30,17 +30,17 @@ public class ChatRoomController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
-    @GetMapping(path = "/chats")
+    @GetMapping(path = "/friends")
     List<ChatRoom> getAllChatRooms(){
         return chatRoomRepository.findAll();
     }
 
-    @GetMapping(path = "/chats/{id}")
+    @GetMapping(path = "/friends/{id}")
     ChatRoom getChatRoomById( @PathVariable int id){
         return chatRoomRepository.findById(id);
     }
 
-    @PostMapping(path = "/chats")
+    @PostMapping(path = "/friends")
     String createChatRoom(@RequestBody ChatRoom chatRoom){
         if (chatRoom == null)
             return failure;
@@ -71,7 +71,7 @@ public class ChatRoomController {
 //        return success;
 //    }
 
-    @DeleteMapping(path = "/chats/{id}")
+    @DeleteMapping(path = "/friends/{id}")
     String deleteChatRoom(@PathVariable int id){
         chatRoomRepository.deleteById(id);
         return success;
