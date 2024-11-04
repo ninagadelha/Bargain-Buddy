@@ -22,5 +22,4 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     void deleteById(int id);
 
     void deleteAllByAuthor(User user);
-
 }
