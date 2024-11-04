@@ -1,13 +1,11 @@
 package application.Posts;
-
-import java.io.File;
+6
 import java.io.IOException;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
-import application.S3.*;
 
-import application.Feed.FeedRepository;
+import application.Posts.Feed.FeedRepository;
 import application.S3.Service;
 import application.Users.UserRepository;
 import jakarta.websocket.OnClose;
@@ -22,20 +20,31 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+
+
+//TODO: implement onLike and onComment
+
+
 
 @Controller      // this is needed for this to be an endpoint to springboot
 @ServerEndpoint(value = "/post/")  // this is Websocket url
 public class PostSocket {
 
-	private final Service S3Service;
-
 	//static variables
+	private static PostService postService;
+
 	private static PostRepository postRepo;
 
 	private static FeedRepository feedRepo;
 
 	private static UserRepository userRepo;
+	private final Service service;
+
+	public PostSocket(Service service) {
+		this.service = service;
+	}
 
 	private static
 	/*
@@ -46,9 +55,9 @@ public class PostSocket {
    * easiest.
 	 */
 	@Autowired
-	public void setPostRepository(Service s3Service, PostRepository postRepository, FeedRepository feedRepository, UserRepository userRepository) {
+	public void initializeSocket(PostService service, PostRepository postRepository, FeedRepository feedRepository, UserRepository userRepository) {
 		//setting static variables
-		S3Service = s3Service;
+		postService = service;
 		postRepo = postRepository;
 		feedRepo = feedRepository;
 		userRepo = userRepository;
@@ -73,42 +82,33 @@ public class PostSocket {
 		usernameSessionMap.put(username, session);
 
 		//Send chat history to the newly connected user
-		sendPostQueueToParticularUser(username, getPostQueue(username));
+
+		String feed = getPostFeed();
+		Session.
 
 		//don't need to alert other users in distinct way
 	}
 
 
 	@OnMessage
-	public void onPost(Session session, String message) throws IOException {
+	public void onPost(Session session, MultipartFile file, String caption, int authorId, int retailerId) throws IOException {
 
 		// Handle new messages
-		logger.info("Entered into Message: Got Message:" + message);
+		logger.info("Entered into post: Got Post");
 		String username = sessionUsernameMap.get(session);
 
-    // Direct message to a user using the format "@username <message>"
-		if (message.startsWith("@")) {
-			String destUsername = message.split(" ")[0].substring(1); 
+    	//TODO: check if user post valid here
 
-      // send the message to the sender and receiver
-			sendMessageToPArticularUser(destUsername, "[DM] " + username + ": " + message);
-			sendMessageToPArticularUser(username, "[DM] " + username + ": " + message);
-
+		int post = -1;
+		try{
+			postService.createPost(file, caption, authorId, retailerId);
 		}
-		//CHANGE HERE
-		else if (message.startsWith("search:")){
-			String searchContent = message.split("search:")[1];
-
-			// send the message to the sender and receiver
-			String result = getAllMessagesWithString(searchContent);
-			broadcast(result);
+		catch(Exception e){
+			logger.info(e.toString());
 		}
-    else { // broadcast
-			broadcast(username + ": " + message);
-		}
+		broadcast("postId: "+ post);
 
-		// Saving chat history to repository
-		msgRepo.save(new Message(username, message));
+		//Post is saved to db by service class
 	}
 
 
@@ -121,7 +121,7 @@ public class PostSocket {
 		sessionUsernameMap.remove(session);
 		usernameSessionMap.remove(username);
 
-    // broadcase that the user disconnected
+    // broadcast that the user disconnected
 		String message = username + " disconnected";
 		broadcast(message);
 	}
@@ -138,7 +138,7 @@ public class PostSocket {
 	private void sendMessageToPArticularUser(String username, String message) {
 		try {
 			usernameSessionMap.get(username).getBasicRemote().sendText(message);
-		} 
+		}
     catch (IOException e) {
 			logger.info("Exception: " + e.getMessage().toString());
 			e.printStackTrace();
@@ -150,7 +150,7 @@ public class PostSocket {
 		sessionUsernameMap.forEach((session, username) -> {
 			try {
 				session.getBasicRemote().sendText(message);
-			} 
+			}
       catch (IOException e) {
 				logger.info("Exception: " + e.getMessage().toString());
 				e.printStackTrace();
@@ -160,36 +160,29 @@ public class PostSocket {
 
 	}
 
-	//CHANGE HERE
-	//Returns a message that contains the given string
-	private String getAllMessagesWithString(String string){
-		List<Message> messages = msgRepo.findAll();
-		StringBuilder sb = new StringBuilder();
-		if(messages != null && messages.size() != 0) {
-			for (Message message : messages) {
-				if (message.getContent().contains(string)) {
-					sb.append(message.getContent() + "\n");
-				}
-			}
-		}
-		return sb.toString();
-	}
+//	//CHANGE HERE
+//	//Returns a message that contains the given string
+//	private String getAllMessagesWithString(String string){
+//		List<Message> messages = msgRepo.findAll();
+//		StringBuilder sb = new StringBuilder();
+//		if(messages != null && messages.size() != 0) {
+//			for (Message message : messages) {
+//				if (message.getContent().contains(string)) {
+//					sb.append(message.getContent() + "\n");
+//				}
+//			}
+//		}
+//		return sb.toString();
+//	}
 
 
-  	// Gets the Chat history from the repositories
-	private String getPostFeed(String username) {
-		List<Post> feed = feedRepo.findPostByUserId(userRepo.findIdByName(username));
-    
-    // convert the list to a string
-		StringBuilder sb = new StringBuilder();
-		if(feed != null && feed.size() != 0) {
-			for (Post post : feed) {
-				PostDTO postData = getPostById(post.getId());
-
-				sb.append(post. + ": " + post. + "\n");
-			}
-		}
-		return sb.toString();
-	}
+	//TODO: implement onLike and onComment
+//	private onLike(){
+//
+//	}
+//
+//	private onComment(){
+//
+//	}
 
 }
