@@ -1,0 +1,318 @@
+package com.example.androidexample;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+//testgit
+//coms-3090-027.class.las.iastate.edu our server
+
+public class FriendsActivity extends AppCompatActivity {
+
+    EditText userName, userPassword;
+    TextView signinBtn, signupBtn, homeBtn, following;
+    String username, password;
+    boolean isNULL;
+
+    //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
+    private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.friend_request);
+
+        isNULL = true;
+
+       /* userName = findViewById(R.id.usernametext);
+        userPassword = findViewById(R.id.passwordtext);
+        signinBtn = findViewById(R.id.login);
+        signupBtn = findViewById(R.id.signup);*/
+        following = findViewById(R.id.viewFriendList);
+
+        following.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                username = userName.getText().toString().trim();
+                password = userPassword.getText().toString().trim();
+                if (TextUtils.isEmpty(username)) {
+                    userName.setError("Please enter your username");
+                    userName.requestFocus();
+                    return;
+                }
+
+                if (TextUtils.isEmpty(password)) {
+                    userPassword.setError("Please enter your password");
+                    userPassword.requestFocus();
+                    return;
+                }
+
+
+              //  Signin();
+                makeJsonObjReq(username, password);
+
+
+
+                //Signin();
+                /*makeJsonObjReq(username, password);
+                if (!isNULL){
+                    //Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
+                    Signin();
+                }
+                else{
+                    Toast.makeText(getApplicationContext(), "You are on the naughty list", Toast.LENGTH_LONG).show();
+                }*/
+               // ConfirmDelete();
+
+
+            }
+        });
+
+        signupBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(FriendsActivity.this, NewUserActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(FriendsActivity.this, FriendsActivity.class);
+                startActivity(intent);
+            }
+        });
+
+    }
+
+    private void SignIn() {
+        Toast.makeText(getApplicationContext(), "Signing in", Toast.LENGTH_LONG).show();
+        Intent intent = new Intent(FriendsActivity.this, OptionsActivity.class);
+        startActivity(intent);
+    }
+
+
+
+   /* private void makeJsonObjReq() {
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.GET,
+                URL_GET_LOGIN,
+                null, // Pass null as the request body since it's a GET request
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+                        try {
+                            // Parse JSON object data
+                            String name = response.getString("status");
+                            int debug = 1;
+
+                           // msgResponse.setText(name.toString());
+
+
+                            // Populate text views with the parsed data
+                            *//*tvName.setText(name);
+                            tvEmail.setText(email);
+                            tvPhone.setText(phone);*//*
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    }
+*/
+    private void makeJsonObjReq(String name, String pass) {
+        final String URL = URL_GET_LOGIN + "?username=" + name + "&password=" + pass;
+        Toast.makeText(getApplicationContext(), URL, Toast.LENGTH_LONG).show();
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.GET,
+                URL,
+                null, // Pass null as the request body since it's a GET request
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+                        //Toast.makeText(getApplicationContext(), "blah", Toast.LENGTH_LONG).show();
+
+                        try {
+                            // Parse JSON object data
+                           //String name = response.getString("status");
+
+                            String name = response.getString("message");
+
+                            int debug = 1;
+
+                            if (name.equals("failure")) {
+                                Toast.makeText(getApplicationContext(), "invalid username and password", Toast.LENGTH_LONG).show();
+                            }
+                            else {
+                                Toast.makeText(getApplicationContext(), "Correct", Toast.LENGTH_LONG).show();
+                                SignIn();
+                            }
+                            /* String passphrase = response.getString("password");
+                            msgResponse.setText(username );*/
+                            // Populate text views with the parsed data
+                            /*tvName.setText(name);
+                            tvEmail.setText(email);
+                            tvPhone.setText(phone);*/
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+      // Toast.makeText(getApplicationContext(), "blah ", Toast.LENGTH_LONG).show();
+    }
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+/*
+
+    private void makeJsonObjReq() {
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.GET,
+                URL_GET_LOGIN,
+                null, // Pass null as the request body since it's a GET request
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+                        try {
+                            // Parse JSON object data
+                            String name = response.getString("status");
+                            //String email = response.getString("email");
+                            //String phone = response.getString("phone");
+
+                            // Populate text views with the parsed data
+                            // tvName.setText(na
+                            //tvEmail.setText(email);
+                            //tvPhone.setText(phone);
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                    }
+                }
+        ),
+        {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+    };
+
+    };
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+
+
+
+    }
+*/
+
+
+
