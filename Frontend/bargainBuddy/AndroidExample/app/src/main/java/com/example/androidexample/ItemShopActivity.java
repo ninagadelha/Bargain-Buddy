@@ -33,6 +33,8 @@ import java.util.Map;
 
 public class ItemShopActivity extends AppCompatActivity {
 
+    int id;
+
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
     private TextView homeBTN, getListBTN;//allItems
 
@@ -117,6 +119,16 @@ public class ItemShopActivity extends AppCompatActivity {
         listView.setAdapter(adapter);
     }
 
+//    public static void removeItem(int remover) throws JSONException {
+//        JSONObject item = items.get(remover);
+//        if(item == null)
+//            return;
+//        makeDELETErequest(item.getInt("id"));       //maybe change??
+//        itemShopList.remove(remover);
+//        items.remove(remover);
+//        listView.setAdapter(adapter);
+//    }
+
     private void makePOSTrequest(String name) {
         final String URL = URL_JSON_ARRAY + "items";            //CHANGE TO RETAILER INV. URL
         JSONObject jsonObject = new JSONObject();
@@ -149,8 +161,104 @@ public class ItemShopActivity extends AppCompatActivity {
         });
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-        //ConfirmList();
     }
+
+    public void makeDELETErequest(int itemId) {
+        final String URL = URL_JSON_ARRAY + "items/" + itemId;      //change
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, URL, null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("", response.toString());
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle error
+                        error.printStackTrace();
+                    }
+                });
+
+        // Add the request to the RequestQueue.
+        Volley.newRequestQueue(this).add(jsonObjectRequest);
+    }
+
+    private void makePUTrequest(String listname) {
+//        int id = 0;
+//        final String URL = URL_JSON_ARRAY + "wishlist/" + "?userId=" + 4;
+        JSONObject jsonObject = new JSONObject();
+//        try {
+//
+//            //input your API parameters
+//            jsonObject.put("userId", 4);
+//            jsonObject.put("item", id);
+//            jsonObject.put("price", 0);
+//
+//        } catch (JSONException e) {
+//            e.printStackTrace();
+//        }
+
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.GET,
+                URL_JSON_ARRAY + "wishlist" + "?userId=" + 4, null,
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        try {
+                            id = response.getInt("id");
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                        Log.d("", response.toString());
+                        //msgResponce2.setText(response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+
+        //input your API parameters
+        try{
+            jsonObject.put("userId", 4);
+            jsonObject.put("listName", listname);
+            jsonObject.put("total", 0);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest jsonObjReq1 = new JsonObjectRequest(Request.Method.PUT,
+                URL_JSON_ARRAY + "wishlist/" + id, jsonObject,       //change
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+//                        try {
+//                            //id = response.getInt("userId");
+//                        } catch (JSONException e) {
+//                            throw new RuntimeException(e);
+//                        }
+                        Log.d("", response.toString());
+                        //msgResponce2.setText(response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq1);
+    }
+
+
+
 
 //    private void makeGETrequest() {
 //

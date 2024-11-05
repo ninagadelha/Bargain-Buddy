@@ -66,15 +66,13 @@ public class ChatRoom {
         this.sender = sender;
     }
 
-    //TODO
-    //Uncomment out when added to users
-//    public boolean getSenderActive() {
-//        return this.sender.getIsActive();
-//    }
-//
-//    public boolean getRecipientActive() {
-//        return this.recipient.getIsActive();
-//    }
+    public boolean getSenderActive() {
+        return this.sender.getIsActive();
+    }
+
+    public boolean getRecipientActive() {
+        return this.recipient.getIsActive();
+    }
 
     public int getChatId(){
         return this.id;
