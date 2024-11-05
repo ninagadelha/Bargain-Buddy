@@ -10,19 +10,15 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -73,14 +69,14 @@ public class NotificationsActivity extends AppCompatActivity {
             }
         });
 
-        makeGETrequest(4);
+        GET_notificationsList();
     }
 
-    private void makeGETrequest(int userId) {
+    private void GET_notificationsList() {
 
-        ArrayList<Integer> UserUD =  new ArrayList<>();
+        //ArrayList<Integer> UserUD =  new ArrayList<>();
         ArrayList<String> notiList = new ArrayList<>();
-        final String URL = URL_JSON_ARRAY + "items?userId=" + userId;        //change
+        final String URL = URL_JSON_ARRAY + "items?userId=";        //change
 
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
                 Request.Method.GET,
@@ -95,10 +91,10 @@ public class NotificationsActivity extends AppCompatActivity {
 
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject item = response.getJSONObject(i);
-                                int Userid = item.getInt("userId");
-                                String itemName = item.getString("item");           //change
+                                //int Userid = item.getInt("userId");
+                                String notification = item.getString("item");           //change
 
-                                notiList.add(itemName);
+                                notiList.add(notification);
                                 items.add(item);
                             }
                             listView.setAdapter(adapter1);
