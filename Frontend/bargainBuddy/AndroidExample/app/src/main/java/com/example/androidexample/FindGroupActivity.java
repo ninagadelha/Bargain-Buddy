@@ -55,7 +55,7 @@ public class FindGroupActivity extends AppCompatActivity {
         adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, groupList);
         listView.setAdapter(adapter);
 
-        GET_listofchats();       //to display list of groupchats auto
+        GET_listofchats();       //to display list of group chats auto
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -70,11 +70,12 @@ public class FindGroupActivity extends AppCompatActivity {
             @Override
             public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long l) {
                 String name = groupList.get(i);
-                if(isJoined == true){
+                if(isJoined){
                     makeToast("Joining the: " + name + " group chat");
-                    makePOSTrequest();      //make request to post a noti to table?????
+                    makePOSTrequest();      //make request to post a noti to noti-table?????
+                    //use toast/websocket to display noti?????
                     if(name.equals("food")){
-                        Intent intent = new Intent(FindGroupActivity.this, MainPageActivity.class);
+                        Intent intent = new Intent(FindGroupActivity.this, NotificationsActivity.class);
                         startActivity(intent);
                     }
 //                    if(name.equals("clothes")){
@@ -97,20 +98,11 @@ public class FindGroupActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
-    }
-
-    Toast t;
-    private void makeToast(String s){
-        if(t != null) t.cancel();
-        t = Toast.makeText(getApplicationContext(), s, Toast.LENGTH_SHORT);
-        t.show();
     }
 
     private void GET_listofchats (){
-
-        ArrayList<Integer> UserUD = new ArrayList<>();
-        ArrayList<String> UserWishlist = new ArrayList<>();
+//        ArrayList<Integer> UserUD = new ArrayList<>();
+//        ArrayList<String> UserWishlist = new ArrayList<>();
         final String URL = URL_JSON_ARRAY + "items?userId=";        //CHANGE
 
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
@@ -127,7 +119,7 @@ public class FindGroupActivity extends AppCompatActivity {
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject item = response.getJSONObject(i);
                                 //int Userid = item.getInt("userId");
-                                groupName = item.getString("item"); // Adjust the key as per your JSON structure
+                                groupName = item.getString("item");       //Change
 
                                 groupList.add(groupName);
                                 items.add(item);
@@ -164,7 +156,6 @@ public class FindGroupActivity extends AppCompatActivity {
 
     }
 
-
     private void GET_chatpermission() {
         final String URL = URL_JSON_ARRAY  + "items?userId=";//CHANGE
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
@@ -191,7 +182,7 @@ public class FindGroupActivity extends AppCompatActivity {
                         }
                         else {
                             Toast.makeText(getApplicationContext(), "Joined group", Toast.LENGTH_LONG).show();
-                            boolean b = isJoined == true;
+                            boolean b = isJoined;
 
                         }
                     }
@@ -250,5 +241,12 @@ public class FindGroupActivity extends AppCompatActivity {
         });
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    }
+
+    Toast t;
+    private void makeToast(String s){
+        if(t != null) t.cancel();
+        t = Toast.makeText(getApplicationContext(), s, Toast.LENGTH_SHORT);
+        t.show();
     }
 }
