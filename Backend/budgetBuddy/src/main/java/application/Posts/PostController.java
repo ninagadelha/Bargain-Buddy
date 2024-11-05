@@ -33,15 +33,7 @@ public class PostController {
         int post = postService.createPost(file, caption, authorId, retailerId);
         //List<Friend> friendList = friendsRepo.findAllById(authorId);
         //Traverse through the friends list and add post to their feed
-        if (post != -1){
-            for (Friend friend : friendList) {
-                FeedPost post = new FeedPost(post, friend.getId());
-                feedRepository.save(post);
-            }
-        }
-        else{
-            return post;
-        }
+        return post;
     }
 
     //Kept seperate for design choices in next iteration and for ease of demo

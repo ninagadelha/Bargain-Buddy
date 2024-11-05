@@ -22,7 +22,7 @@ public class FeedController {
     //Really the only thing that user needs is their feed refreshed, all other actions occur through Post.
     @GetMapping(path = "/getFeed")
     List<PostDTO> getFeed(@RequestParam("userId") int userId){
-        List<Post> feed = feedRepository.findPostsByUserId(userId);
+        List<Post> feed = feedRepository.findAllPostsByUserId(userId);
         //May need to change this to string implementation
         List<PostDTO> postList = new ArrayList<>();
         // convert the feed to a string
