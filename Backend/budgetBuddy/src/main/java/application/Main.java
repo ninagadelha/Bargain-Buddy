@@ -1,5 +1,7 @@
 package application;
 
+import application.Friends.Friends;
+import application.Friends.FriendsRepository;
 import application.Wishlist.Items.Items;
 import application.Wishlist.Items.ItemsRepository;
 import application.Wishlist.Wishlists.Wishlist;
@@ -35,7 +37,7 @@ class Main {
      * As mentioned in User.java just associating the Laptop object with the User will save it into the database because of the CascadeType
      */
     @Bean
-    CommandLineRunner initUser(UserRepository userRepository, ItemsRepository itemsRepository, WishlistRepository wishlistRepository) {
+    CommandLineRunner initUser(UserRepository userRepository, ItemsRepository itemsRepository, WishlistRepository wishlistRepository, FriendsRepository friendsRepository) {
         return args -> {
             User user1 = new User("John", "WACKY", "john@media.com", 1, "12/09/2003");
             User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, "10011999");
@@ -78,6 +80,10 @@ class Main {
             total = item5.getPrice() + item6.getPrice() + item7.getPrice() + item8.getPrice();
             wish2.setTotal(total);
             wishlistRepository.save(wish2);
+
+            friendsRepository.save(testUser2.addFriend(testUser1));
+            friendsRepository.save(testUser2.addFriend(user2));
+            friendsRepository.save(testUser2.addFriend(user3));
         };
       }
 
