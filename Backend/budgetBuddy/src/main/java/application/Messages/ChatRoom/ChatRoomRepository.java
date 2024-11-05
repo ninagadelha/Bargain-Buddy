@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  */
 
-public interface FriendsRepository extends JpaRepository<ChatRoom, Long> {
+public interface ChatRoomRepository extends JpaRepository<ChatRoom, Long> {
     ChatRoom findById(int id);
 
     @Transactional

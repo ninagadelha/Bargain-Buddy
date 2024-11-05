@@ -48,15 +48,21 @@ public class FriendsController {
 
     @PostMapping(path = "/friends")
     String createFriend(@RequestBody Friends friend){
-        List<Friends> friends friendsRepository.findByUserId(friend.getUserId());
-        Friends 
-        if (friend == null)
+        List<Friends> friends = friendsRepository.findByUserId(friend.getUserId());
+        if (friends == null) {
             return failure;
-        if (friends.contains())
+        }
+        for(Friends person : friends) {
+            if(person.getFriendId() == friend.getFriendId()) {
+                return "{\"message\":\"Already friends\"}";
+            }
+        }
         friendsRepository.save(friend);
         return success;
     }
 
+    //You get an objectarray when getting the list of friends for the user so you should
+    //be able to get the id for this
     @DeleteMapping(path = "/friends/{id}")
     String deleteChatRoom(@PathVariable int id){
         friendsRepository.deleteById(id);
