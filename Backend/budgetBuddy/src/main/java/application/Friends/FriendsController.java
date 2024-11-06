@@ -4,12 +4,7 @@ import java.util.List;
 
 import application.Friends.FriendsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 //import application.Messages.Message.Message;
 //import application.Messages.Message.MessageRepository;
@@ -58,14 +53,32 @@ public class FriendsController {
             }
         }
         friendsRepository.save(friend);
+        friendsRepository.save(new Friends(friend.getFriendId(), friend.getUserId()));
         return success;
     }
 
     //You get an objectarray when getting the list of friends for the user so you should
     //be able to get the id for this
-    @DeleteMapping(path = "/friends/{id}")
-    String deleteChatRoom(@PathVariable int id){
-        friendsRepository.deleteById(id);
+    @DeleteMapping(path = "/friends")
+    String deleteFriend(@RequestParam("userId") int userId, @RequestParam("friendId") int friendId){
+        List<Friends> userFriends = friendsRepository.findByUserId(userId);
+        List<Friends> friendsFriends = friendsRepository.findByUserId(friendId);
+        if(userFriends == null || friendsFriends == null) {
+            return failure;
+        }
+        int deleteThisId = 0;
+        for(Friends person : userFriends) {
+            if(person.getFriendId() == friendId) {
+                deleteThisId = person.getId();
+            }
+        }
+        friendsRepository.deleteById(deleteThisId);
+        for(Friends person : friendsFriends) {
+            if(person.getFriendId() == userId) {
+                deleteThisId = person.getId();
+            }
+        }
+        friendsRepository.deleteById(deleteThisId);
         return success;
     }
 }
