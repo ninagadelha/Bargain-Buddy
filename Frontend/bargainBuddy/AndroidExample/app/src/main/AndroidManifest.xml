@@ -64,9 +64,6 @@
             android:name=".NotificationsActivity"
             android:exported="false"/>
         <activity
-            android:name=".ws1Activity"
-            android:exported="false"/>
-        <activity
             android:name=".ws2Activity"
             android:exported="false"/>
         <activity
