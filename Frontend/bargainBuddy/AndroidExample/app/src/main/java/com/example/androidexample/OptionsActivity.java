@@ -34,9 +34,9 @@ public class OptionsActivity extends AppCompatActivity {
     private static final String URL_POST = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
 
     TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn,
-            tvResponse, wishListBtn, editAcct, purchase, viewMyFriends;
+            tvResponse, wishListBtn, editAcct, purchase, viewMyFriends, notifi;
 
-    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn, editAcct, purchase, notifi;
+
 
     EditText postField;
     String postMessage;

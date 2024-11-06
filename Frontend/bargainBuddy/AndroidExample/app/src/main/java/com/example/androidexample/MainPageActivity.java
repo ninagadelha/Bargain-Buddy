@@ -25,13 +25,13 @@ import java.util.Map;
 
 public class MainPageActivity extends AppCompatActivity {
 
-    private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
+    //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
     EditText userName, userPassword;
     TextView signinBtn, signupBtn, homeBtn;
     String username, password;
     boolean isNULL;
 
-<<<<<<< Frontend/bargainBuddy/AndroidExample/app/src/main/java/com/example/androidexample/MainPageActivity.java
+
     //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
     private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
 
@@ -67,8 +67,8 @@ public class MainPageActivity extends AppCompatActivity {
                     return;
                 }
 
-                makeJsonObjReq(username, password);
-                //SignIn();
+                //makeJsonObjReq(username, password);
+                SignIn();
             }
         });
 
