@@ -60,8 +60,8 @@ public class MainPageActivity extends AppCompatActivity {
                     return;
                 }
 
-                makeJsonObjReq(username, password);
-                //SignIn();
+                //makeJsonObjReq(username, password);
+                SignIn();
             }
         });
 

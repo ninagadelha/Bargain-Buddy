@@ -51,7 +51,7 @@
             android:name=".RetailerOptionsActivity"
             android:exported="false"/>
         <activity
-            android:name=".FindGroupActivity"
+            android:name=".GroupListActivity"
             android:exported="false"/>
         <activity
             android:name=".MessagingActivity"
