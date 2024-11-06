@@ -1,5 +1,6 @@
 package com.example.androidexample;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -11,14 +12,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.java_websocket.handshake.ServerHandshake;
 
 public class ws2Activity extends AppCompatActivity implements WebSocketListener {
 
     private Button sendBtn;
     private EditText msgEdt;
-    private TextView msgTv;
+    private TextView msgTv, homeBtn;
 
     private RecyclerView messageRecyclerView;
     private MessageAdapter messageAdapter;
@@ -29,25 +29,30 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ws2);
 
-        // Initialize UI elements
         messageRecyclerView = findViewById(R.id.messageRecyclerView);
         msgEdt = findViewById(R.id.msgEdt);
         sendBtn = findViewById(R.id.sendBtn);
-        msgTv = findViewById(R.id.tx1); // Initialize msgTv to avoid NullPointerException
+        msgTv = findViewById(R.id.tx2);
+        homeBtn = findViewById(R.id.returnHome);
 
-        // Setup RecyclerView
         messageList = new ArrayList<>();
         messageAdapter = new MessageAdapter(this, messageList);
         messageRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         messageRecyclerView.setAdapter(messageAdapter);
 
-        // Send button listener for adding messages to the chat
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(ws2Activity.this, OptionsActivity.class);
+                startActivity(intent);
+            }
+        });
+
         sendBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String message = msgEdt.getText().toString();
                 if (!message.isEmpty()) {
-                    // Add the message to the list and update RecyclerView
                     messageList.add("You: " + message);
                     messageAdapter.notifyItemInserted(messageList.size() - 1);
                     messageRecyclerView.scrollToPosition(messageList.size() - 1);
@@ -55,10 +60,8 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
             }
         });
 
-        // Set up WebSocket connection and listener
         WebSocketManager.getInstance().setWebSocketListener(ws2Activity.this);
 
-        // Send button listener for sending messages through WebSocket
         sendBtn.setOnClickListener(v -> {
             try {
                 WebSocketManager.getInstance().sendMessage(msgEdt.getText().toString());
@@ -72,7 +75,6 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
     @Override
     public void onWebSocketMessage(String message) {
         runOnUiThread(() -> {
-            // Display received WebSocket message
             String s = msgTv.getText().toString();
             msgTv.setText(s + "\n" + message);
         });

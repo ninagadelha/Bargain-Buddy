@@ -52,7 +52,6 @@ public class OptionsActivity extends AppCompatActivity {
         homeBtn = findViewById(R.id.returnHome);
         editAcct = findViewById(R.id.editUser);
         notifi = findViewById(R.id.Notifications);
-
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
         viewMyFriends = findViewById(R.id.Friends);
