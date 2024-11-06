@@ -36,8 +36,6 @@ public class OptionsActivity extends AppCompatActivity {
     TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn,
             tvResponse, wishListBtn, editAcct, purchase, viewMyFriends, notifi;
 
-
-
     EditText postField;
     String postMessage;
 
@@ -50,7 +48,7 @@ public class OptionsActivity extends AppCompatActivity {
         messagesBtn = findViewById(R.id.messages);
         shopBtn = findViewById(R.id.shop);
         homeBtn = findViewById(R.id.returnHome);
-        editAcct = findViewById(R.id.editUser);
+        editAcct = findViewById(R.id.editAcc);
         notifi = findViewById(R.id.Notifications);
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
@@ -84,11 +82,13 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-        homeBtn.setOnClickListener(new View.OnClickListener() {
+        postBtn.setOnClickListener(new View.OnClickListener() {
+
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(OptionsActivity.this, PostActivity.class);
                 startActivity(intent);
+
             }
         });
 
@@ -100,28 +100,12 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-        signOut.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
-                startActivity(intent);
-            }
-        });
 
-
-        editAcct.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, EditUserActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        postBtn.setOnClickListener(new View.OnClickListener() {
+        notifi.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, PostActivity.class);
+                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
                 startActivity(intent);
 
             }
@@ -137,13 +121,28 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-        notifi.setOnClickListener(new View.OnClickListener() {
-
+        editAcct.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
+                Intent intent = new Intent(OptionsActivity.this, EditUserActivity.class);
                 startActivity(intent);
+            }
+        });
 
+
+        signOut.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                startActivity(intent);
             }
         });
 
