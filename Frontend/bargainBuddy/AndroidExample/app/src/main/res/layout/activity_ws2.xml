@@ -1,44 +1,60 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.LinearLayoutCompat
-xmlns:tools="http://schemas.android.com/tools"
-xmlns:android="http://schemas.android.com/apk/res/android"
-tools:context=".ChatActivity"
-android:layout_height="match_parent"
-android:layout_width="match_parent"
-android:orientation="vertical">
-
-<LinearLayout
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal">
+    android:layout_height="match_parent"
+    android:padding="10dp"
+    android:background="@color/PrimaryVarient">
 
-    <EditText
-        android:layout_height="50dp"
-        android:layout_width="320dp"
-        android:hint="message"
-        android:textSize="20dp"
-        android:id="@+id/msgEdt" />
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Send"
-        android:id="@+id/sendBtn" />
-</LinearLayout>
-
-
-
-<ScrollView
-    android:layout_width="match_parent"
-    android:layout_height="650dp">
-
+    <!-- Connection Status or Header TextView -->
     <TextView
         android:id="@+id/tx1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:hint="The Conversation will appear here:\n"
-        android:textSize="20dp" />
-</ScrollView>
+        android:padding="8dp"
+        android:text="Chat Messages"
+        android:textColor="@android:color/black"
+        android:textSize="18sp"
+        android:background="@color/white"/>
+
+    <!-- RecyclerView to display chat messages -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/messageRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_below="@id/tx1"
+        android:layout_above="@id/messageInputLayout"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false"/>
 
 
-</androidx.appcompat.widget.LinearLayoutCompat>
+    <!-- Message input area at the bottom -->
+    <LinearLayout
+        android:id="@+id/messageInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="@color/white">
+
+        <!-- EditText for typing messages -->
+        <EditText
+            android:id="@+id/msgEdt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Type a message"
+            android:textSize="16sp"
+            android:padding="10dp"
+            android:background="@drawable/message_input_background"
+            android:inputType="textMultiLine|textCapSentences"/>
+
+        <!-- Send button -->
+        <Button
+            android:id="@+id/sendBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Send"/>
+    </LinearLayout>
+</RelativeLayout>
