@@ -1,5 +1,6 @@
 package application.Users;
 
+import application.Friends.Friends;
 import application.Messages.Message.Message;
 import jakarta.persistence.*;
 
@@ -123,5 +124,9 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Friends addFriend(User friend) {
+        return new Friends(this.getId(), friend.getId());
     }
 }
