@@ -5,53 +5,78 @@ import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-
+import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.java_websocket.handshake.ServerHandshake;
 
-public class ws2Activity extends AppCompatActivity implements WebSocketListener{
+public class ws2Activity extends AppCompatActivity implements WebSocketListener {
 
     private Button sendBtn;
-    private EditText msgEtx;
+    private EditText msgEdt;
     private TextView msgTv;
+
+    private RecyclerView messageRecyclerView;
+    private MessageAdapter messageAdapter;
+    private List<String> messageList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ws2);
 
-        /* initialize UI elements */
-        sendBtn = (Button) findViewById(R.id.sendBtn);
-        msgEtx = (EditText) findViewById(R.id.msgEdt);
-        msgTv = (TextView) findViewById(R.id.tx1);
+        // Initialize UI elements
+        messageRecyclerView = findViewById(R.id.messageRecyclerView);
+        msgEdt = findViewById(R.id.msgEdt);
+        sendBtn = findViewById(R.id.sendBtn);
+        msgTv = findViewById(R.id.tx1); // Initialize msgTv to avoid NullPointerException
 
-        /* connect this activity to the websocket instance */
+        // Setup RecyclerView
+        messageList = new ArrayList<>();
+        messageAdapter = new MessageAdapter(this, messageList);
+        messageRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        messageRecyclerView.setAdapter(messageAdapter);
+
+        // Send button listener for adding messages to the chat
+        sendBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String message = msgEdt.getText().toString();
+                if (!message.isEmpty()) {
+                    // Add the message to the list and update RecyclerView
+                    messageList.add("You: " + message);
+                    messageAdapter.notifyItemInserted(messageList.size() - 1);
+                    messageRecyclerView.scrollToPosition(messageList.size() - 1);
+
+                    // Clear the EditText after sending
+                    msgEdt.setText("");
+                }
+            }
+        });
+
+        // Set up WebSocket connection and listener
         WebSocketManager.getInstance().setWebSocketListener(ws2Activity.this);
 
-        /* send button listener */
+        // Send button listener for sending messages through WebSocket
         sendBtn.setOnClickListener(v -> {
             try {
-                // send message
-                WebSocketManager.getInstance().sendMessage(msgEtx.getText().toString());
+                WebSocketManager.getInstance().sendMessage(msgEdt.getText().toString());
             } catch (Exception e) {
-                Log.d("ExceptionSendMessage:", e.getMessage().toString());
+                Log.d("ExceptionSendMessage:", e.getMessage());
             }
         });
     }
 
-
     @Override
     public void onWebSocketMessage(String message) {
-        /**
-         * In Android, all UI-related operations must be performed on the main UI thread
-         * to ensure smooth and responsive user interfaces. The 'runOnUiThread' method
-         * is used to post a runnable to the UI thread's message queue, allowing UI updates
-         * to occur safely from a background or non-UI thread.
-         */
         runOnUiThread(() -> {
+            // Display received WebSocket message
             String s = msgTv.getText().toString();
-            msgTv.setText(s + "\n"+message);
+            msgTv.setText(s + "\n" + message);
         });
     }
 
@@ -60,7 +85,7 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener{
         String closedBy = remote ? "server" : "local";
         runOnUiThread(() -> {
             String s = msgTv.getText().toString();
-            msgTv.setText(s + "---\nconnection closed by " + closedBy + "\nreason: " + reason);
+            msgTv.setText(s + "\n---\nConnection closed by " + closedBy + "\nReason: " + reason);
         });
     }
 

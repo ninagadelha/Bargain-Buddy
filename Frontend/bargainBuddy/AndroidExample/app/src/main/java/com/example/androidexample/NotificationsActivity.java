@@ -1,11 +1,14 @@
 package com.example.androidexample;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.SparseBooleanArray;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
@@ -32,6 +35,10 @@ public class NotificationsActivity extends AppCompatActivity {
     ArrayList<String> notiList = new ArrayList<>();
     ArrayList<JSONObject> items = new ArrayList<>();
     SparseBooleanArray clickedPositions = new SparseBooleanArray();
+    Boolean isRead = false;
+
+    private Context context;
+    //private List<YourItemType> items;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,6 +60,9 @@ public class NotificationsActivity extends AppCompatActivity {
                 if(clickedPositions.get(position)){
                     view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
                 }
+//                if(isRead){
+//                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
+//                }
                 else{
                     view.setBackgroundColor(Color.TRANSPARENT);
                 }
@@ -87,11 +97,13 @@ public class NotificationsActivity extends AppCompatActivity {
 
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject item = response.getJSONObject(i);
-                                String notification = item.getString("item");       //change
+                                String notification = item.getString("TODO");       //change
+                                isRead = Boolean.valueOf(item.getString("TODO"));
                                 notiList.add(notification);
                                 items.add(item);
                             }
                             listView.setAdapter(adapter1);
+
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
