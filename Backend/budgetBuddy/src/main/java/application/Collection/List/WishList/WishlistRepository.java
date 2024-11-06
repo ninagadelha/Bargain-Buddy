@@ -1,6 +1,5 @@
-package application.Wishlist.Wishlists;
+package application.Collection.List.WishList;
 
-import application.Wishlist.Items.Items;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.transaction.annotation.Transactional;
 

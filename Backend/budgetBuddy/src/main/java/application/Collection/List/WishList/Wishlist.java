@@ -1,4 +1,4 @@
-package application.Wishlist.Wishlists;
+package application.Collection.List.WishList;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

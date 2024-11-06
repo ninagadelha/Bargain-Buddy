@@ -1,9 +1,9 @@
 package application;
 
-import application.Wishlist.Items.Items;
-import application.Wishlist.Items.ItemsRepository;
-import application.Wishlist.Wishlists.Wishlist;
-import application.Wishlist.Wishlists.WishlistRepository;
+import application.Collection.Items.Item;
+import application.Collection.Items.ItemRepository;
+import application.Collection.List.WishList.Wishlist;
+import application.Collection.List.WishList.WishlistRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -35,7 +35,7 @@ class Main {
      * As mentioned in User.java just associating the Laptop object with the User will save it into the database because of the CascadeType
      */
     @Bean
-    CommandLineRunner initUser(UserRepository userRepository, ItemsRepository itemsRepository, WishlistRepository wishlistRepository) {
+    CommandLineRunner initUser(UserRepository userRepository, ItemRepository itemsRepository, WishlistRepository wishlistRepository) {
         return args -> {
             User user1 = new User("John", "WACKY", "john@media.com", 1, "12/09/2003");
             User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, "10011999");
@@ -48,10 +48,10 @@ class Main {
             userRepository.save(testUser1);
             int userId = testUser1.getId();
 //            (String item, int price, int userId)
-            Items item1 = new Items("cookies", 100, userId, "food");
-            Items item2 = new Items("shoes", 50, userId, "clothes", "today");
-            Items item3 = new Items("bang energy", 2000, userId, "food");
-            Items item4 = new Items("cotton candy", 500, userId, "food");
+            Item item1 = new Item("cookies", 100, userId, "food");
+            Item item2 = new Item("shoes", 50, userId, "clothes", "today");
+            Item item3 = new Item("bang energy", 2000, userId, "food");
+            Item item4 = new Item("cotton candy", 500, userId, "food");
             itemsRepository.save(item1);
             itemsRepository.save(item2);
             itemsRepository.save(item3);
@@ -66,10 +66,10 @@ class Main {
             userRepository.save(testUser2);
             userId = testUser2.getId();
 //            (String item, int price, int userId)
-            Items item5 = new Items("banana", 10, userId, "food", "today");
-            Items item6 = new Items("phone", 50, userId, "toy", "today");
-            Items item7 = new Items("star", 2000, userId, "toy", "today");
-            Items item8 = new Items("lamborghini", 5000000, userId, "vehicle");
+            Item item5 = new Item("banana", 10, userId, "food", "today");
+            Item item6 = new Item("phone", 50, userId, "toy", "today");
+            Item item7 = new Item("star", 2000, userId, "toy", "today");
+            Item item8 = new Item("lamborghini", 5000000, userId, "vehicle");
             itemsRepository.save(item5);
             itemsRepository.save(item6);
             itemsRepository.save(item7);
