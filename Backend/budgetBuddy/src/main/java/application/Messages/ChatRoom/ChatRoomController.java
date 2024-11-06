@@ -21,11 +21,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class ChatRoomController {
+
     @Autowired
     ChatRoomRepository chatRoomRepository;
-
-//    @Autowired
-//    MessageRepository messageRepository;
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
