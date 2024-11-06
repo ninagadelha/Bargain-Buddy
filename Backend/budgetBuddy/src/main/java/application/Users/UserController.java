@@ -73,14 +73,14 @@ public class UserController {
         if(user.getPassword().equals(password)){
             user.setIsActive(true); //Setting active to true for being logged in
             String json = "{" +
-                    "username: " + user.getName() + ","
-                    + "password: " + user.getPassword() + ","
-                    + "isActive: " + user.getIsActive() + ","
-                    + "id: " + user.getId() + ","
-                    + "email: " + user.getEmail() + ","
-                    + "location: " + user.getLocation() + ","
-                    + "dob: " + user.getDOB() + ","
-                    + "type: " + user.getType() +
+                    "\"username\":\"" + user.getName() + "\","
+                    + "\"password\":\"" + user.getPassword() + "\","
+                    + "\"isActive\":\"" + user.getIsActive() + "\","
+                    + "\"id\":" + user.getId() + ","
+                    + "\"email\":\"" + user.getEmail() + "\","
+                    + "\"location\":\"" + user.getLocation() + "\","
+                    + "\"dob\":\"" + user.getDOB() + "\","
+                    + "\"type\":" + user.getType() +
                     "}";
             userRepository.save(user); //Saving changes to database
             return json;
