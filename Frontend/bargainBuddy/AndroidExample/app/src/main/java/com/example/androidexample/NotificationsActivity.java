@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
-import android.util.SparseBooleanArray;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -75,8 +74,6 @@ public class NotificationsActivity extends AppCompatActivity {
     ArrayList<JSONObject> notifications = new ArrayList<>();
     ArrayList<String> notiList = new ArrayList<>();
 
-    SparseBooleanArray clickedPositions = new SparseBooleanArray();
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -95,13 +92,6 @@ public class NotificationsActivity extends AppCompatActivity {
             public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
                 view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
 
-//                clickedPositions.put(position, !clickedPositions.get(position));
-//
-//                if (clickedPositions.get(position)) {
-//                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-//                } else {
-//                    view.setBackgroundColor(Color.TRANSPARENT);
-//                }
                 JSONObject noti = notifications.get(position);
                 try {
                     makePUTrequest(noti.getInt("id"), position);

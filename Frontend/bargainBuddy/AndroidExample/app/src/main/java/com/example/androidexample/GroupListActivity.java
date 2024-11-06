@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
-import android.util.SparseBooleanArray;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -71,10 +70,9 @@ public class GroupListActivity extends AppCompatActivity {
 
     TextView homeBtn;
     ListView listView;
-    NotificationAdapter adapter1;
+    GroupListAdapter adapter1;
     ArrayList<JSONObject> groups = new ArrayList<>();
     ArrayList<String> findGroupsList = new ArrayList<>();
-    SparseBooleanArray clickedPositions = new SparseBooleanArray();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,30 +82,45 @@ public class GroupListActivity extends AppCompatActivity {
         homeBtn = findViewById(R.id.returnHome);
         listView = findViewById(R.id.groupsList);
 
-        adapter1 = new NotificationAdapter(getApplicationContext(), groups);
+        adapter1 = new GroupListAdapter(getApplicationContext(), groups);
         listView.setAdapter(adapter1);
 
-        GET_notificationsList(4);
+        GET_groupsList(4);
+
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
-                clickedPositions.put(position, !clickedPositions.get(position));
+                view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
 
-                if (clickedPositions.get(position)) {
-                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-                } else {
-                    view.setBackgroundColor(Color.TRANSPARENT);
-                }
-
-                JSONObject lists = groups.get(position);
+                JSONObject groupsList = groups.get(position);
                 try {
-                    makePUTrequest(lists.getInt("id"));
+                    makePUTrequest(groupsList.getInt("id"), position);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
             }
         });
+
+//        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+//            @Override
+//            public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
+//                clickedPositions.put(position, !clickedPositions.get(position));
+//
+//                if (clickedPositions.get(position)) {
+//                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
+//                } else {
+//                    view.setBackgroundColor(Color.TRANSPARENT);
+//                }
+//
+//                JSONObject lists = groups.get(position);
+//                try {
+//                    makePUTrequest(lists.getInt("id"));
+//                } catch (JSONException e) {
+//                    throw new RuntimeException(e);
+//                }
+//            }
+//        });
 
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -118,7 +131,7 @@ public class GroupListActivity extends AppCompatActivity {
         });
     }
 
-    private void GET_notificationsList(int userId) {
+    private void GET_groupsList(int userId) {
         final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
 
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
@@ -167,7 +180,7 @@ public class GroupListActivity extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
     }
 
-    private void makePUTrequest(int id) {
+    private void makePUTrequest(int id, final int position) {
         final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;
 
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
@@ -178,6 +191,13 @@ public class GroupListActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("PUT Response", response.toString());
+
+                        try {
+                            groups.get(position).put("read", true);
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                        adapter1.notifyDataSetChanged();
                     }
                 },
                 new Response.ErrorListener() {
