@@ -51,9 +51,6 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
                     messageList.add("You: " + message);
                     messageAdapter.notifyItemInserted(messageList.size() - 1);
                     messageRecyclerView.scrollToPosition(messageList.size() - 1);
-
-                    // Clear the EditText after sending
-                    msgEdt.setText("");
                 }
             }
         });
@@ -65,6 +62,7 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
         sendBtn.setOnClickListener(v -> {
             try {
                 WebSocketManager.getInstance().sendMessage(msgEdt.getText().toString());
+                msgEdt.setText("");
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage());
             }
