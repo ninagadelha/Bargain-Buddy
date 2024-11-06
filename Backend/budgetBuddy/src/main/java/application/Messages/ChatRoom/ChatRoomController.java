@@ -2,13 +2,11 @@ package application.Messages.ChatRoom;
 
 import java.util.List;
 
+import application.Messages.Message.Message;
+import application.Messages.Message.MessageRepository;
+import application.Users.User;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 //import application.Messages.Message.Message;
 //import application.Messages.Message.MessageRepository;
@@ -27,6 +25,7 @@ public class ChatRoomController {
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
+    private MessageRepository messageRepository;
 
     @GetMapping(path = "/chats")
     List<ChatRoom> getAllChatRooms(){
@@ -38,11 +37,40 @@ public class ChatRoomController {
         return chatRoomRepository.findById(id);
     }
 
+    @GetMapping(path = "/chat")
+    List<ChatRoom> getChatRooms(@RequestParam User sender){
+        return chatRoomRepository.findChatRoomByUser(sender);
+    }
+
+    @PostMapping(path = "/saveMessage/{chatRoomId}")
+    String createMessage(@RequestBody Message message, @PathVariable int chatRoomId){
+        ChatRoom chatRoom = chatRoomRepository.findById(chatRoomId);
+        List<ChatRoom> chatRooms = chatRoomRepository.findChatRoomByUser(chatRoom.getRecipient());
+        ChatRoom otherPerson = null;
+        for(ChatRoom room : chatRooms){
+            if(room.getRecipient().equals(chatRoom.getSender())){
+                otherPerson = chatRoomRepository.findById(room.getChatId());
+            }
+        }
+        if(otherPerson == null){
+            return failure;
+        }
+        chatRoom.addMessage(message);
+        otherPerson.addMessage(message.flipSenderReceiver(message));
+        chatRoomRepository.save(chatRoom);
+        chatRoomRepository.save(otherPerson);
+        messageRepository.save(message);
+        messageRepository.save(message.flipSenderReceiver(message));
+        return success;
+    }
+
     @PostMapping(path = "/chats")
     String createChatRoom(@RequestBody ChatRoom chatRoom){
         if (chatRoom == null)
             return failure;
         chatRoomRepository.save(chatRoom);
+        ChatRoom otherPerson = new ChatRoom(chatRoom.getRecipient(), chatRoom.getSender());
+        chatRoomRepository.save(otherPerson);
         return success;
     }
 
