@@ -18,10 +18,8 @@ import androidx.core.content.ContextCompat;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -29,20 +27,55 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+
+class NotificationAdapter extends ArrayAdapter<JSONObject> {
+    private Context context;
+    private ArrayList<JSONObject> notifications;
+
+    public NotificationAdapter(Context context, ArrayList<JSONObject> notifications) {
+        super(context, android.R.layout.simple_list_item_1, notifications);
+        this.context = context;
+        this.notifications = notifications;
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        if (convertView == null) {
+            convertView = LayoutInflater.from(context).inflate(android.R.layout.simple_list_item_1, parent, false);
+        }
+
+        JSONObject notification = notifications.get(position);
+        TextView textView = convertView.findViewById(android.R.id.text1);
+
+        try {
+            String message = notification.getString("message");
+            textView.setText(message);
+
+            boolean isRead = notification.getBoolean("read");
+            if (!isRead) {
+                convertView.setBackgroundColor(ContextCompat.getColor(context, R.color.Primary)); // Read color
+            } else {
+                convertView.setBackgroundColor(Color.TRANSPARENT); // Unread color
+            }
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        return convertView;
+    }
+}
+
 public class NotificationsActivity extends AppCompatActivity {
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
+
     TextView homeBtn;
-
     ListView listView;
-    ArrayAdapter<String> adapter1;
-    ArrayList<String> notiList = new ArrayList<>();
-    ArrayList<JSONObject> items = new ArrayList<>();
+    NotificationAdapter adapter1;
     ArrayList<JSONObject> notifications = new ArrayList<>();
-    SparseBooleanArray clickedPositions = new SparseBooleanArray();
-    boolean isRead = false;
+    ArrayList<String> notiList = new ArrayList<>();
 
-    private Context context;
-    //private List<YourItemType> items;
+    SparseBooleanArray clickedPositions = new SparseBooleanArray();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,24 +83,21 @@ public class NotificationsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_notifications);
 
         homeBtn = findViewById(R.id.returnHome);
-
         listView = findViewById(R.id.notifList);
-        adapter1 = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, notiList);
+
+        adapter1 = new NotificationAdapter(getApplicationContext(), notifications);
         listView.setAdapter(adapter1);
 
         GET_notificationsList(4);
-
-
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
                 clickedPositions.put(position, !clickedPositions.get(position));
 
-                if(clickedPositions.get(position)){
+                if (clickedPositions.get(position)) {
                     view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-                }
-                else{
+                } else {
                     view.setBackgroundColor(Color.TRANSPARENT);
                 }
 
@@ -77,20 +107,6 @@ public class NotificationsActivity extends AppCompatActivity {
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
-
-//                boolean isRead;
-//                try {
-//                    isRead = noti.getBoolean("read");
-//                } catch (JSONException e) {
-//                    throw new RuntimeException(e);
-//                }
-//                    if (isRead) {
-//                        view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-//                    } else {
-//                        view.setBackgroundColor(Color.TRANSPARENT);
-//                    }
-
-//                GET_notificationsList(4);
             }
         });
 
@@ -101,70 +117,32 @@ public class NotificationsActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
     }
 
     private void GET_notificationsList(int userId) {
-        ArrayList<String> notiList = new ArrayList<>();
-        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + 4;        //change
+        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
 
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
                 Request.Method.GET,
                 URL,
-                null, // Pass null as the request body since it's a GET request
+                null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
-                        Log.d("GET Response", response.toString());
                         try {
                             listView = findViewById(R.id.notifList);
-                            adapter1 = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, notiList);
 
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject item = response.getJSONObject(i);
-                                String notification = item.getString("message");       //change
-                                isRead = item.getBoolean("read");
-                                isRead = Boolean.valueOf(item.getBoolean("read"));
+                                String notification = item.getString("message");
                                 notiList.add(notification);
                                 notifications.add(item);
-//                                if(item.getBoolean("read")) {
-//                                    listView.getChildAt(i).setBackgroundColor(ContextCompat.getColor(listView.getContext(), R.color.Primary));
-//                                }
-//                                listView.setBackgroundColor(ContextCompat.getColor(listView.getContext(), R.color.Primary));
-//                                clickedPositions.put(i, !clickedPositions.get(i));
-//                                if(clickedPositions.get(i)){
-//                                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-//                                }
-//                                else{
-//                                    view.setBackgroundColor(Color.TRANSPARENT);
-//                                }
                             }
-//                            listView.getChildAt(0).setBackgroundColor();
                             listView.setAdapter(adapter1);
-//                            for(int i = 0; i < notifications.size(); i++) {
-//                                if(notifications.get(i).getBoolean("read")) {
-////                                    listView.getItemAtPosition(i)
-////                                    listView.getItemAtPosition(i).
-//                                    adapter1.getView(i, listView.getChildAt(i), listView).setBackgroundColor(Color.RED);
-//                                }
-//                            }
-//                            for (int i = 0; i < notifications.size(); i++) {
-//                                if (notifications.get(i).getBoolean("read")) {
-//                                    // Access the child view for the given position
-//                                    View itemView = listView.getChildAt(i - listView.getFirstVisiblePosition());
-//
-//                                    if (itemView != null) {
-//                                        // Set the background color of the item view
-//                                        itemView.setBackgroundColor(Color.RED);
-//                                    }
-//                                }
-//                            }
-//                            listView.setAdapter(adapter1);
 
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
-                        //responceBox.setText(response.toString());
                     }
                 },
                 new Response.ErrorListener() {
@@ -183,10 +161,7 @@ public class NotificationsActivity extends AppCompatActivity {
 
             @Override
             protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
+                return new HashMap<>();
             }
         };
 
@@ -194,27 +169,22 @@ public class NotificationsActivity extends AppCompatActivity {
     }
 
     private void makePUTrequest(int id) {
-
-        ArrayList<Integer> UserUD =  new ArrayList<>();
-        ArrayList<String> UserWishlist = new ArrayList<>();
         final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;
 
-        JSONObject jsonObject = new JSONObject();
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.PUT,
                 URL,
-                null, // Pass null as the request body since it's a GET request
+                null,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Log.d("GET Response", response.toString());
-//                        responceBox.setText(response.toString());
+                        Log.d("PUT Response", response.toString());
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("GET Error", error.toString());
+                        Log.e("PUT Error", error.toString());
                     }
                 }) {
             @Override
@@ -227,14 +197,10 @@ public class NotificationsActivity extends AppCompatActivity {
 
             @Override
             protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
+                return new HashMap<>();
             }
         };
 
-        // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 }
