@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
+
 import org.java_websocket.handshake.ServerHandshake;
 
 public class ws2Activity extends AppCompatActivity implements WebSocketListener {
