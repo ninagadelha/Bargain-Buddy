@@ -24,7 +24,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class NotificationsActivity extends AppCompatActivity {
-    int id;
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
     TextView homeBtn;
 
@@ -33,7 +32,6 @@ public class NotificationsActivity extends AppCompatActivity {
     ArrayList<String> notiList = new ArrayList<>();
     ArrayList<JSONObject> items = new ArrayList<>();
     SparseBooleanArray clickedPositions = new SparseBooleanArray();
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,8 +71,6 @@ public class NotificationsActivity extends AppCompatActivity {
     }
 
     private void GET_notificationsList() {
-
-        //ArrayList<Integer> UserUD =  new ArrayList<>();
         ArrayList<String> notiList = new ArrayList<>();
         final String URL = URL_JSON_ARRAY + "items?userId=";        //change
 
@@ -91,9 +87,7 @@ public class NotificationsActivity extends AppCompatActivity {
 
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject item = response.getJSONObject(i);
-                                //int Userid = item.getInt("userId");
-                                String notification = item.getString("item");           //change
-
+                                String notification = item.getString("item");       //change
                                 notiList.add(notification);
                                 items.add(item);
                             }

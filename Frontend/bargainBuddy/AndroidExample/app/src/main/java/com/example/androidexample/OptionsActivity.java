@@ -63,11 +63,11 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-
+        //CHANGE BACK TO CONVOTYPEACTIVITY.class
         messagesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent2 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+                Intent intent2 = new Intent(OptionsActivity.this, ws1Activity.class);
                 startActivity(intent2);
             }
         });
