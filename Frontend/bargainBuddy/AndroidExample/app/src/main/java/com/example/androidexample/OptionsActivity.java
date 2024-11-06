@@ -95,7 +95,7 @@ public class OptionsActivity extends AppCompatActivity {
         viewMyFriends.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, FriendsActivity.class);
+                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
                 startActivity(intent);
             }
         });
