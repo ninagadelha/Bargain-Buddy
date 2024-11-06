@@ -2,7 +2,6 @@ package application.Messages.ChatRoom;
 
 import java.util.List;
 
-import application.Friends.FriendsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,26 +21,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class ChatRoomController {
+
     @Autowired
     ChatRoomRepository chatRoomRepository;
-
-//    @Autowired
-//    MessageRepository messageRepository;
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
-    @GetMapping(path = "/friends")
+    @GetMapping(path = "/chats")
     List<ChatRoom> getAllChatRooms(){
         return chatRoomRepository.findAll();
     }
 
-    @GetMapping(path = "/friends/{id}")
+    @GetMapping(path = "/chats/{id}")
     ChatRoom getChatRoomById( @PathVariable int id){
         return chatRoomRepository.findById(id);
     }
 
-    @PostMapping(path = "/friends")
+    @PostMapping(path = "/chats")
     String createChatRoom(@RequestBody ChatRoom chatRoom){
         if (chatRoom == null)
             return failure;
@@ -72,7 +69,7 @@ public class ChatRoomController {
 //        return success;
 //    }
 
-    @DeleteMapping(path = "/friends/{id}")
+    @DeleteMapping(path = "/chats/{id}")
     String deleteChatRoom(@PathVariable int id){
         chatRoomRepository.deleteById(id);
         return success;

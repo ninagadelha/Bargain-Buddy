@@ -2,7 +2,6 @@ package application.Friends;
 
 import java.util.List;
 
-import application.Friends.FriendsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,11 +16,9 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class FriendsController {
+
     @Autowired
     FriendsRepository friendsRepository;
-
-//    @Autowired
-//    MessageRepository messageRepository;
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
@@ -36,8 +33,8 @@ public class FriendsController {
         return friendsRepository.findById(id);
     }
 
-    @GetMapping(path = "/friends/{userId}")
-    List<Friends> getFriendByUserId(@PathVariable int userId){
+    @GetMapping(path = "/friends")
+    List<Friends> getFriendByUserId(@RequestParam int userId){
         return friendsRepository.findByUserId(userId);
     }
 

@@ -53,6 +53,7 @@ public class Notifications {
 
     public void setNotificationType(int notificationType) {
         this.notificationType = notificationType;
+        this.message = decideMessage();
     }
 
     public int getUserId() {
@@ -65,6 +66,10 @@ public class Notifications {
 
     public String getMessage() {
         return message;
+    }
+
+    public Notifications addNotification(int notificationType, int userId) {
+        return new Notifications(notificationType, userId);
     }
 
     private String decideMessage() {
