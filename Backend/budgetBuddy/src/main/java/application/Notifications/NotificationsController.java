@@ -33,9 +33,20 @@ public class NotificationsController {
         return notificationsRepository.findById(id);
     }
 
-    @GetMapping(path = "/notifications")
+    @GetMapping(path = "/notification")
     List<Notifications> getNotificationsByUserId(@RequestParam int userId){
         return notificationsRepository.findByUserId(userId);
+    }
+
+    @PutMapping(path = "/notifications")
+    String changeNotificationById(@RequestParam int id){
+        Notifications noti = notificationsRepository.findById(id);
+        if(noti == null){
+            return failure;
+        }
+        noti.setRead(true);
+        notificationsRepository.save(noti);
+        return success;
     }
 
     @PostMapping(path = "/notifications")
@@ -48,7 +59,7 @@ public class NotificationsController {
     }
 
     @DeleteMapping(path = "/notifications/{id}")
-    String deleteFriend(@PathVariable int id){
+    String deleteNotification(@PathVariable int id){
         notificationsRepository.deleteById(id);
         return success;
     }

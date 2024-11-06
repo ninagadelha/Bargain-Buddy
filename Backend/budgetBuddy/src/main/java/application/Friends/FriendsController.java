@@ -33,7 +33,7 @@ public class FriendsController {
         return friendsRepository.findById(id);
     }
 
-    @GetMapping(path = "/friends")
+    @GetMapping(path = "/friend")
     List<Friends> getFriendByUserId(@RequestParam int userId){
         return friendsRepository.findByUserId(userId);
     }
