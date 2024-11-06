@@ -53,9 +53,9 @@ class NotificationAdapter extends ArrayAdapter<JSONObject> {
 
             boolean isRead = notification.getBoolean("read");
             if (!isRead) {
-                convertView.setBackgroundColor(ContextCompat.getColor(context, R.color.Primary)); // Read color
+                convertView.setBackgroundColor(ContextCompat.getColor(context, R.color.Primary));
             } else {
-                convertView.setBackgroundColor(Color.TRANSPARENT); // Unread color
+                convertView.setBackgroundColor(Color.TRANSPARENT);
             }
 
         } catch (JSONException e) {
@@ -88,27 +88,48 @@ public class NotificationsActivity extends AppCompatActivity {
         adapter1 = new NotificationAdapter(getApplicationContext(), notifications);
         listView.setAdapter(adapter1);
 
-        GET_notificationsList(4);
+        GET_notificationsList(5);
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
-                clickedPositions.put(position, !clickedPositions.get(position));
+                view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
 
-                if (clickedPositions.get(position)) {
-                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-                } else {
-                    view.setBackgroundColor(Color.TRANSPARENT);
-                }
-
+//                clickedPositions.put(position, !clickedPositions.get(position));
+//
+//                if (clickedPositions.get(position)) {
+//                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
+//                } else {
+//                    view.setBackgroundColor(Color.TRANSPARENT);
+//                }
                 JSONObject noti = notifications.get(position);
                 try {
-                    makePUTrequest(noti.getInt("id"));
+                    makePUTrequest(noti.getInt("id"), position);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
             }
         });
+
+//        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+//            @Override
+//            public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
+//                clickedPositions.put(position, !clickedPositions.get(position));
+//
+//                if (clickedPositions.get(position)) {
+//                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
+//                } else {
+//                    view.setBackgroundColor(Color.TRANSPARENT);
+//                }
+//
+//                JSONObject noti = notifications.get(position);
+//                try {
+//                    makePUTrequest(noti.getInt("id"));
+//                } catch (JSONException e) {
+//                    throw new RuntimeException(e);
+//                }
+//            }
+//        });
 
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -168,7 +189,44 @@ public class NotificationsActivity extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
     }
 
-    private void makePUTrequest(int id) {
+//    private void makePUTrequest(int id) {
+//        final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;
+//
+//        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+//                Request.Method.PUT,
+//                URL,
+//                null,
+//                new Response.Listener<JSONObject>() {
+//                    @Override
+//                    public void onResponse(JSONObject response) {
+//                        Log.d("PUT Response", response.toString());
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        Log.e("PUT Error", error.toString());
+//                    }
+//                }) {
+//            @Override
+//            public Map<String, String> getHeaders() {
+//                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+//                return headers;
+//            }
+//
+//            @Override
+//            protected Map<String, String> getParams() {
+//                return new HashMap<>();
+//            }
+//        };
+//
+//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+//    }
+
+
+    private void makePUTrequest(int id, final int position) {
         final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;
 
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
@@ -179,6 +237,13 @@ public class NotificationsActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("PUT Response", response.toString());
+
+                        try {
+                            notifications.get(position).put("read", true);
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                        adapter1.notifyDataSetChanged();
                     }
                 },
                 new Response.ErrorListener() {
