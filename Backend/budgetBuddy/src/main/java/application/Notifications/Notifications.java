@@ -29,6 +29,12 @@ public class Notifications {
         this.message = decideMessage();
     }
 
+    public Notifications(int userId) {
+        this.userId = userId;
+        this.isRead = false;
+        this.message = decideMessage();
+    }
+
     public Notifications() {}
 
     public boolean isRead() {
@@ -68,22 +74,22 @@ public class Notifications {
         return message;
     }
 
-    public Notifications addNotification(int notificationType, int userId) {
-        return new Notifications(notificationType, userId);
+    public Notifications addNotification(int notificationType) {
+        return new Notifications(notificationType, this.userId);
     }
 
     private String decideMessage() {
         switch (this.notificationType) {
             case 0:
-                return "{\"message\":\"Friend Request\"}";
+                return "Friend Request";
             case 1:
-                return "{\"message\":\"New Message\"}";
+                return "New Message";
             case 2:
-                return "{\"message\":\"Like\"}";
+                return "Like";
             case 3:
-                return "{\"message\":\"Someone Posted\"}";
+                return "Someone You Follow Posted";
             default:
-                return "{\"message\":\"Unknown Notification Type\"}";
+                return "Unknown Notification Type";
         }
     }
 
