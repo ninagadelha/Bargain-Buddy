@@ -33,9 +33,7 @@ public class OptionsActivity extends AppCompatActivity {
    //private static final String URL_POST = "http://coms-3090-027.class.las.iastate.edu:8080/post/create";
     private static final String URL_POST = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
 
-    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn, editAcct, purchase, notifi;
-    EditText postField;
-    String postMessage;
+    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, wishListBtn, editAcct, purchase, notifi;
 
 
     @Override
@@ -48,10 +46,8 @@ public class OptionsActivity extends AppCompatActivity {
         homeBtn = findViewById(R.id.returnHome);
         editAcct = findViewById(R.id.editUser);
         notifi = findViewById(R.id.Notifications);
-
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
-
         wishListBtn = findViewById(R.id.wishList);
 
 

@@ -10,7 +10,6 @@ import androidx.appcompat.app.AppCompatActivity;
 //saftey
 public class MessagingActivity extends AppCompatActivity {
 
-
     TextView homeBtn;
 
     @Override

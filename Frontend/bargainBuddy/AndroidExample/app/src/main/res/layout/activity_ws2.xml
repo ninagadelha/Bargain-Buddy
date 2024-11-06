@@ -5,29 +5,37 @@
     android:padding="10dp"
     android:background="@color/PrimaryVarient">
 
-    <!-- Connection Status or Header TextView -->
     <TextView
-        android:id="@+id/tx1"
+        android:id="@+id/returnHome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="8dp"
-        android:text="Chat Messages"
-        android:textColor="@android:color/black"
-        android:textSize="18sp"
-        android:background="@color/white"/>
+        android:background="@drawable/button_background"
+        android:gravity="center"
+        android:padding="5dp"
+        android:text="Return to Options Page"
+        android:textColor="@color/white"
+        android:textSize="24sp" />
 
-    <!-- RecyclerView to display chat messages -->
+    <TextView
+        android:id="@+id/tx2"
+        android:layout_below="@id/returnHome"
+        android:layout_marginVertical="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="5dp"
+        android:textColor="@android:color/black"
+        android:textSize="20sp"
+        android:background="@color/PrimaryVarient"/>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/messageRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_below="@id/tx1"
+        android:layout_below="@id/tx2"
         android:layout_above="@id/messageInputLayout"
         android:paddingBottom="8dp"
         android:clipToPadding="false"/>
 
-
-    <!-- Message input area at the bottom -->
     <LinearLayout
         android:id="@+id/messageInputLayout"
         android:layout_width="match_parent"
@@ -37,7 +45,6 @@
         android:padding="8dp"
         android:background="@color/white">
 
-        <!-- EditText for typing messages -->
         <EditText
             android:id="@+id/msgEdt"
             android:layout_width="0dp"
@@ -49,7 +56,6 @@
             android:background="@drawable/message_input_background"
             android:inputType="textMultiLine|textCapSentences"/>
 
-        <!-- Send button -->
         <Button
             android:id="@+id/sendBtn"
             android:layout_width="wrap_content"

@@ -11,10 +11,9 @@ import java.util.List;
 
 public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageViewHolder> {
 
-    private List<String> messageList; // Replace String with your message model class if needed
+    private List<String> messageList;
     private Context context;
 
-    // Constructor
     public MessageAdapter(Context context, List<String> messageList) {
         this.context = context;
         this.messageList = messageList;
@@ -29,11 +28,10 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
 
     @Override
     public void onBindViewHolder(@NonNull MessageViewHolder holder, int position) {
-        String message = messageList.get(position);  // Get the message at the current position
-        holder.messageText.setText(message);  // Set the message text
+        String message = messageList.get(position);
+        holder.messageText.setText(message);
 
-        // Example of how to align messages to the left or right:
-        if (isSentMessage(message)) {  // Define a method to check if a message is sent by the user
+        if (isSentMessage(message)) {
             holder.messageText.setBackgroundResource(R.drawable.sent_message_background);
             holder.messageText.setGravity(Gravity.END);
         } else {
@@ -56,9 +54,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         }
     }
 
-    // Helper function to determine if a message is sent or received
     private boolean isSentMessage(String message) {
-        // Replace this logic with your own
-        return message.startsWith("You:");  // Example: assumes messages from the user start with "You:"
+        return message.startsWith("You:");
     }
 }
