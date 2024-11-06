@@ -13,6 +13,8 @@ public class ws1Activity extends AppCompatActivity implements WebSocketListener{
 
     private Button connectBtn;
     private EditText serverEtx, usernameEtx;
+    String URL = "http://coms-3090-027.class.las.iastate.edu:8080/";    //complete
+    String connection = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,8 +30,10 @@ public class ws1Activity extends AppCompatActivity implements WebSocketListener{
         connectBtn.setOnClickListener(view -> {
             String serverUrl = serverEtx.getText().toString() + usernameEtx.getText().toString();
 
+            //connection = URL + usernameEtx.getText().toString();
+
             // Establish WebSocket connection and set listener
-            WebSocketManager.getInstance().connectWebSocket(serverUrl);
+            WebSocketManager.getInstance().connectWebSocket(serverUrl);     //URL
             WebSocketManager.getInstance().setWebSocketListener(ws1Activity.this);
 
             // got to chat activity
