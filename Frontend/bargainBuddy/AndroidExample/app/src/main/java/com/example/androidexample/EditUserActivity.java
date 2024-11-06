@@ -23,7 +23,7 @@ import org.json.JSONObject;
 public class EditUserActivity extends AppCompatActivity {
 
     EditText updatedUserEmail, UserPassword, updatedUsername, updatedBirthday, usertype, updatedPassword;
-    TextView save, msgResponse;
+    TextView save, msgResponse, returnHome;
     String email, usernameReg, password, custType, birthdayReg;
     int userID;
 
@@ -44,6 +44,7 @@ public class EditUserActivity extends AppCompatActivity {
         updatedBirthday = findViewById(R.id.DOBtext);
         usertype = findViewById(R.id.typetext);
         save = findViewById(R.id.buttonSave);
+        returnHome = findViewById(R.id.returnHome);
         userID = 3;
 
 
@@ -97,6 +98,13 @@ public class EditUserActivity extends AppCompatActivity {
             }
         });
 
+       returnHome.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(EditUserActivity.this, OptionsActivity.class);
+                startActivity(intent);
+            }
+        });
 
     }
 
