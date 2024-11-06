@@ -30,13 +30,23 @@ public class ItemsController {
         return itemsRepository.findByUserId(userId);
     }
 
+    @GetMapping(path = "/itemsPurchased")
+    List<Items> getAllPurchasedItemsForUser(@RequestParam int purchasedBy){
+        return itemsRepository.findPurchasedByUserId(purchasedBy);
+    }
+
+    @GetMapping(path = "/items/category")
+    List<Items> getItemsByCategory(@RequestParam String category){
+        return itemsRepository.findByCategory(category);
+    }
+
     @GetMapping(path = "/allItems")
     List<Items> getAllItems(){
         return itemsRepository.findAll();
     }
 
     @GetMapping(path = "/items/{id}")
-    Items getLaptopById(@PathVariable int id){
+    Items getItemById(@PathVariable int id){
         return itemsRepository.findById(id);
     }
 

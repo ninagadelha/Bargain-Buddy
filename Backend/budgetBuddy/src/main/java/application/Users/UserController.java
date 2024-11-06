@@ -49,6 +49,48 @@ public class UserController {
         }
     }
 
+    @GetMapping(path = "users/login/string")
+    String logInString(@RequestParam("username") String username, @RequestParam("password") String password){
+        User user = userRepository.findByName(username);
+        if(user == null){
+            return failure; //Returning null if user doesn't exist
+        }
+        if(user.getPassword().equals(password)){
+            user.setIsActive(true); //Setting active to true for being logged in
+            userRepository.save(user); //Saving changes to database
+            return success;
+        } else {
+            return failure; //Returning null if password doesn't match
+        }
+    }
+
+    @GetMapping(path = "users/login/json")
+    String logInJson(@RequestParam("username") String username, @RequestParam("password") String password){
+        User user = userRepository.findByName(username);
+        if(user == null) {
+            return failure; //Returning null if user doesn't exist
+        }
+        if(user.getPassword().equals(password)){
+            user.setIsActive(true); //Setting active to true for being logged in
+            String json = "{" +
+                    "\"username\":\"" + user.getName() + "\","
+                    + "\"password\":\"" + user.getPassword() + "\","
+                    + "\"isActive\":\"" + user.getIsActive() + "\","
+                    + "\"id\":" + user.getId() + ","
+                    + "\"email\":\"" + user.getEmail() + "\","
+                    + "\"location\":\"" + user.getLocation() + "\","
+                    + "\"dob\":\"" + user.getDOB() + "\","
+                    + "\"type\":" + user.getType() +
+                    "}";
+            userRepository.save(user); //Saving changes to database
+            return json;
+//            return ResponseEntity.ok(Map.of("message", "success"));
+        } else {
+            return failure; //Returning null if password doesn't match
+//            return ResponseEntity.ok(Map.of("message", "failure"));
+        }
+    }
+
     @GetMapping(path = "users/logout")
     String logOut(@RequestParam int id) {
         User user = userRepository.findById(id);
@@ -67,7 +109,7 @@ public class UserController {
     String editUser(@RequestParam int id, @RequestParam String field, @RequestParam String replacement, @RequestParam String pass){
         User user = userRepository.findById(id);
         if(user == null){
-            return failure;
+            return null;
         }
         if(user.getPassword().equals(pass)) {
             switch (field) {
@@ -91,6 +133,16 @@ public class UserController {
         } else {
             return failure;
         }
+    }
+
+    @PutMapping(path = "/editAllFields")
+    User editAllFields(@RequestParam int id, @RequestBody User user){
+        if (user == null) {
+            return null;
+        }
+        user.setId(id);
+        userRepository.save(user);
+        return user;
     }
 
     @PostMapping(path = "/createUser")

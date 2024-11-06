@@ -7,32 +7,33 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+//saftey
 public class ConvoTypeActivity extends AppCompatActivity {
 
 
-    TextView chatOne, newChat, homeBtn;
+    TextView msgFriends, joinGroup, homeBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_convotype);
 
-        chatOne = findViewById(R.id.convo1);
-        newChat = findViewById(R.id.newChat);
+        msgFriends = findViewById(R.id.newChat);
+        joinGroup = findViewById(R.id.convo1);
         homeBtn = findViewById(R.id.returnHome);
 
-        chatOne.setOnClickListener(new View.OnClickListener() {
+        msgFriends.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(ConvoTypeActivity.this, ChattingActivity.class);
+                Intent intent = new Intent(ConvoTypeActivity.this, ws1Activity.class);
                 startActivity(intent);
             }
         });
 
-        newChat.setOnClickListener(new View.OnClickListener() {
+        joinGroup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(ConvoTypeActivity.this,ChattingActivity.class);
+                Intent intent = new Intent(ConvoTypeActivity.this,GroupListActivity.class);
                 startActivity(intent);
             }
         });

@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-
     <uses-permission android:name="android.permission.INTERNET"/>
-
-
 
     <application
         android:allowBackup="true"
@@ -39,7 +36,7 @@
             android:name=".ConvoTypeActivity"
             android:exported="false" />
         <activity
-            android:name=".ChattingActivity"
+            android:name=".ItemShopActivity"
             android:exported="false" />
         <activity
             android:name=".SavedUserActivity"
@@ -55,12 +52,26 @@
             android:name=".FriendsActivity"
             android:exported="false" />
         <activity
+            android:name=".RetailerOptionsActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".GroupListActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".MessagingActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".NotificationsActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".ws1Activity"
+            android:exported="false"/>
+        <activity
+            android:name=".ws2Activity"
+            android:exported="false"/>
+        <activity
             android:name=".MainPageActivity"
             android:exported="true">
-
-
-
-
 
             <intent-filter>
 

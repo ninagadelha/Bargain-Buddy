@@ -1,10 +1,9 @@
 package com.example.androidexample;
 
-
-
-
 import androidx.appcompat.app.AppCompatActivity;
+//saftey
 
+import android.app.Notification;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -36,6 +35,9 @@ public class OptionsActivity extends AppCompatActivity {
 
     TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn,
             tvResponse, wishListBtn, editAcct, purchase, viewMyFriends;
+
+    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn, editAcct, purchase, notifi;
+
     EditText postField;
     String postMessage;
 
@@ -49,6 +51,7 @@ public class OptionsActivity extends AppCompatActivity {
         shopBtn = findViewById(R.id.shop);
         homeBtn = findViewById(R.id.returnHome);
         editAcct = findViewById(R.id.editUser);
+        notifi = findViewById(R.id.Notifications);
 
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
@@ -59,12 +62,12 @@ public class OptionsActivity extends AppCompatActivity {
         shopBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent3 = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+                Intent intent3 = new Intent(OptionsActivity.this, ItemShopActivity.class);
                 startActivity(intent3);
             }
         });
 
-
+        //CHANGE BACK TO CONVOTYPEACTIVITY.class    or ws1
         messagesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -135,9 +138,17 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
+        notifi.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
+                startActivity(intent);
+
+            }
+        });
 
     }
-
 
     /*private void makeStringReqWithBody(JSONObject jsonBody) {
         final String mRequestBody = jsonBody.toString();

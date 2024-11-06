@@ -14,6 +14,10 @@ import java.util.List;
 public interface ItemsRepository extends JpaRepository<Items, Long> {
     List<Items> findByUserId(int userId);
 
+    List<Items> findPurchasedByUserId(int purchasedBy);
+
+    List<Items> findByCategory(String category);
+
     Items findById(int id);
 
     @Transactional
