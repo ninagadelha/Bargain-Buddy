@@ -48,40 +48,13 @@ public class FriendsActivity extends AppCompatActivity {
         signinBtn = findViewById(R.id.login);
         signupBtn = findViewById(R.id.signup);*/
         following = findViewById(R.id.viewFriendList);
-
+        homeBtn = findViewById(R.id.returnHomeBTN);
         following.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                username = userName.getText().toString().trim();
-                password = userPassword.getText().toString().trim();
-                if (TextUtils.isEmpty(username)) {
-                    userName.setError("Please enter your username");
-                    userName.requestFocus();
-                    return;
-                }
-
-                if (TextUtils.isEmpty(password)) {
-                    userPassword.setError("Please enter your password");
-                    userPassword.requestFocus();
-                    return;
-                }
-
-
-              //  Signin();
-                makeJsonObjReq(username, password);
 
 
 
-                //Signin();
-                /*makeJsonObjReq(username, password);
-                if (!isNULL){
-                    //Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
-                    Signin();
-                }
-                else{
-                    Toast.makeText(getApplicationContext(), "You are on the naughty list", Toast.LENGTH_LONG).show();
-                }*/
-               // ConfirmDelete();
 
 
             }
@@ -98,7 +71,7 @@ public class FriendsActivity extends AppCompatActivity {
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(FriendsActivity.this, FriendsActivity.class);
+                Intent intent = new Intent(FriendsActivity.this, OptionsActivity.class);
                 startActivity(intent);
             }
         });
