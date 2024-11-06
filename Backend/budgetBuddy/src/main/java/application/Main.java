@@ -1,5 +1,9 @@
 package application;
 
+import application.Friends.Friends;
+import application.Friends.FriendsRepository;
+import application.Notifications.Notifications;
+import application.Notifications.NotificationsRepository;
 import application.Wishlist.Items.Items;
 import application.Wishlist.Items.ItemsRepository;
 import application.Wishlist.Wishlists.Wishlist;
@@ -35,7 +39,7 @@ class Main {
      * As mentioned in User.java just associating the Laptop object with the User will save it into the database because of the CascadeType
      */
     @Bean
-    CommandLineRunner initUser(UserRepository userRepository, ItemsRepository itemsRepository, WishlistRepository wishlistRepository) {
+    CommandLineRunner initUser(UserRepository userRepository, ItemsRepository itemsRepository, WishlistRepository wishlistRepository, FriendsRepository friendsRepository, NotificationsRepository notificationsRepository) {
         return args -> {
             User user1 = new User("John", "WACKY", "john@media.com", 1, "12/09/2003");
             User user2 = new User("Nate", "MIKEY", "natecoutre@gmail.com", 2, "10011999");
@@ -78,6 +82,26 @@ class Main {
             total = item5.getPrice() + item6.getPrice() + item7.getPrice() + item8.getPrice();
             wish2.setTotal(total);
             wishlistRepository.save(wish2);
+
+            friendsRepository.save(testUser2.addFriend(testUser1));
+            friendsRepository.save(testUser2.addFriend(user2));
+            friendsRepository.save(testUser2.addFriend(user3));
+
+            //0 for friend request, 1 for new message, 2 for likes, 3 for post
+            Notifications noti = new Notifications(testUser2.getId());
+            notificationsRepository.save(noti.addNotification(0));
+            notificationsRepository.save(noti.addNotification(1));
+            notificationsRepository.save(noti.addNotification(2));
+            notificationsRepository.save(noti.addNotification(3));
+            notificationsRepository.save(noti.addNotification(4));
+            notificationsRepository.save(noti.addNotification(1));
+            notificationsRepository.save(noti.addNotification(2));
+
+            noti = new Notifications(testUser1.getId());
+            notificationsRepository.save(noti.addNotification(0));
+            notificationsRepository.save(noti.addNotification(2));
+            notificationsRepository.save(noti.addNotification(2));
+            notificationsRepository.save(noti.addNotification(2));
         };
       }
 

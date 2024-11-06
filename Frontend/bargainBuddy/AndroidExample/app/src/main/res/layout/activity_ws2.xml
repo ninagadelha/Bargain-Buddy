@@ -1,0 +1,60 @@
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="10dp"
+    android:background="@color/PrimaryVarient">
+
+    <!-- Connection Status or Header TextView -->
+    <TextView
+        android:id="@+id/tx1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:text="Chat Messages"
+        android:textColor="@android:color/black"
+        android:textSize="18sp"
+        android:background="@color/white"/>
+
+    <!-- RecyclerView to display chat messages -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/messageRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_below="@id/tx1"
+        android:layout_above="@id/messageInputLayout"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false"/>
+
+
+    <!-- Message input area at the bottom -->
+    <LinearLayout
+        android:id="@+id/messageInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="@color/white">
+
+        <!-- EditText for typing messages -->
+        <EditText
+            android:id="@+id/msgEdt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Type a message"
+            android:textSize="16sp"
+            android:padding="10dp"
+            android:background="@drawable/message_input_background"
+            android:inputType="textMultiLine|textCapSentences"/>
+
+        <!-- Send button -->
+        <Button
+            android:id="@+id/sendBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Send"/>
+    </LinearLayout>
+</RelativeLayout>

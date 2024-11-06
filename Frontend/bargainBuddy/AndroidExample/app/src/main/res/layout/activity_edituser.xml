@@ -90,5 +90,19 @@
         android:layout_marginVertical="10dp"
         />
 
+    <TextView
+        android:id="@+id/returnHome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/DOBtext"
+        android:text="Return to Options"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:background="@drawable/button_background"
+        android:textColor="@color/white"
+        android:layout_marginVertical="700dp"
+        />
+
 
 </RelativeLayout>
