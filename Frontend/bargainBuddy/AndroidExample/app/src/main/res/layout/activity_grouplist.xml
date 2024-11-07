@@ -22,7 +22,7 @@
         android:layout_width="350dp"
         android:layout_height="500dp"
         android:layout_below="@id/image"
-        android:layout_marginTop="10dp">
+        android:layout_marginTop="0dp">
 
     </ListView>
 
@@ -37,5 +37,40 @@
         android:text="Return to Homepage"
         android:textColor="@color/white"
         android:textSize="24sp" />
+
+    <Button
+        android:id="@+id/joinFoods"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Food Chat"
+        android:layout_gravity="end"
+        android:padding="8dp"
+        android:layout_marginStart="6dp"
+        android:layout_below="@id/groupsList"
+        android:background="@drawable/button_background"/>
+
+    <Button
+        android:id="@+id/joinClothes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Clothes Chat"
+        android:layout_gravity="end"
+        android:padding="8dp"
+        android:layout_marginStart="6dp"
+        android:layout_toRightOf="@id/joinFoods"
+        android:layout_below="@id/groupsList"
+        android:background="@drawable/button_background"/>
+
+    <Button
+        android:id="@+id/joinToys"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Toys Chat"
+        android:layout_gravity="end"
+        android:padding="8dp"
+        android:layout_marginStart="6dp"
+        android:layout_toRightOf="@id/joinClothes"
+        android:layout_below="@id/groupsList"
+        android:background="@drawable/button_background"/>
 
 </RelativeLayout>

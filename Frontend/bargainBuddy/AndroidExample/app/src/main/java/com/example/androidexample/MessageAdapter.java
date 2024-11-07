@@ -33,10 +33,10 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
 
         if (isSentMessage(message)) {
             holder.messageText.setBackgroundResource(R.drawable.sent_message_background);
-            holder.messageText.setGravity(Gravity.END);
+            holder.messageText.setGravity(Gravity.RIGHT);
         } else {
             holder.messageText.setBackgroundResource(R.drawable.received_message_background);
-            holder.messageText.setGravity(Gravity.START);
+            holder.messageText.setGravity(Gravity.LEFT);
         }
     }
 

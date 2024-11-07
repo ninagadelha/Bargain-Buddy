@@ -15,6 +15,6 @@
         android:textSize="18sp"
         android:maxWidth="250dp"
         android:background="@drawable/sent_message_background"
-        android:layout_gravity="start"
+        android:gravity="right"
         android:lineSpacingExtra="4dp" />
 </LinearLayout>
