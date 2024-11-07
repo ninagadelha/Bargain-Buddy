@@ -1,7 +1,5 @@
 package application.Collection.RetailerInventory;
 
-import application.Collection.Items.Item;
-import application.Collection.RetailerInventory.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,24 +23,23 @@ public class RetailerInventoryController  {
         return retailerItem;
     }
 
-    @PutMapping
-    void decrementItem(@RequestParam Item item){
-        RetailerItem retItem = retailerRepository.findItemByItem(item);
-        retItem.setCount(retItem.getCount() - 1);
+    @PutMapping(path = "/retailerInventory/increase")
+    void decrementItem(@RequestParam RetailerItem item){
+        RetailerItem retItem = retailerRepository.findItemById(item.getId());
+        retItem.setStock(retItem.getStock() - 1);
         retailerRepository.save(retItem);
     }
 
-    @PutMapping
-    void incrementItem(@RequestParam Item item) {
-        RetailerItem retItem = retailerRepository.findItemByItem(item);
-        retItem.setCount(retItem.getCount() + 1);
+    @PutMapping(path = "retailerInventory/decrease")
+    void incrementItem(@RequestParam RetailerItem item) {
+        RetailerItem retItem = retailerRepository.findItemById(item.getId());
+        retItem.setStock(retItem.getStock() + 1);
         retailerRepository.save(retItem);
     }
 
-
-    @DeleteMapping
-    void deleteItem(@RequestParam Item item) {
-        RetailerItem retItem = retailerRepository.findItemByItem(item);
+    @DeleteMapping(path = "retailerInventory/remove")
+    void deleteItem(@RequestParam RetailerItem item) {
+        RetailerItem retItem = retailerRepository.findItemById(item.getId());
         retailerRepository.delete(retItem);
     }
 
