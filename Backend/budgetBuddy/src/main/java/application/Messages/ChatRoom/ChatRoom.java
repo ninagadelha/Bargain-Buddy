@@ -30,6 +30,8 @@ public class ChatRoom {
     @JoinColumn(name = "recipient")
     private User recipient;
 
+    private int serverId;
+    private int associatedId;
     /*
      * @OneToOne creates a relation between the current entity/table(Laptop) with the entity/table defined below it(User)
      * cascade is responsible propagating all changes, even to children of the class Eg: changes made to laptop within a user object will be reflected
@@ -44,10 +46,27 @@ public class ChatRoom {
         this.sender = sender;
         this.recipient = recipient;
         this.messages = new ArrayList<>();
+        this.serverId = id;
     }
 
     public ChatRoom() {
         this.messages = new ArrayList<>();
+    }
+
+    public int getServerId() {
+        return serverId;
+    }
+
+    public void setServerId(int serverId) {
+        this.serverId = serverId;
+    }
+
+    public void setAssociatedId(int associatedId) {
+        this.associatedId = associatedId;
+    }
+
+    public int getAssociatedId() {
+        return associatedId;
     }
 
     public User getRecipient() {

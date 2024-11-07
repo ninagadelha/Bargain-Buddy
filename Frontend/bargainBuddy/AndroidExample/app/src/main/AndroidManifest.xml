@@ -48,16 +48,25 @@
             android:name=".PurchaseHistoryActivity"
             android:exported="false" />
         <activity
+            android:name=".FriendsActivity"
+            android:exported="false" />
+        <activity
             android:name=".RetailerOptionsActivity"
             android:exported="false"/>
         <activity
-            android:name=".FindGroupActivity"
+            android:name=".GroupListActivity"
             android:exported="false"/>
         <activity
             android:name=".MessagingActivity"
             android:exported="false"/>
         <activity
             android:name=".NotificationsActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".ws2Activity"
+            android:exported="false"/>
+        <activity
+            android:name=".RetailerShopActivity"
             android:exported="false"/>
         <activity
             android:name=".MainPageActivity"

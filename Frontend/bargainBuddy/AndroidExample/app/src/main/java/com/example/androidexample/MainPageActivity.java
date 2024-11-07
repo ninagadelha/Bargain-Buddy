@@ -25,11 +25,17 @@ import java.util.Map;
 
 public class MainPageActivity extends AppCompatActivity {
 
-    private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
+    //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
     EditText userName, userPassword;
     TextView signinBtn, signupBtn, homeBtn;
     String username, password;
     boolean isNULL;
+
+
+    //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
+    private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +60,7 @@ public class MainPageActivity extends AppCompatActivity {
                     userName.requestFocus();
                     return;
                 }
+
                 if (TextUtils.isEmpty(password)) {
                     userPassword.setError("Please enter your password");
                     userPassword.requestFocus();

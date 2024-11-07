@@ -2,14 +2,11 @@ package application.Messages.ChatRoom;
 
 import java.util.List;
 
-import application.Friends.FriendsRepository;
+import application.Messages.Message.Message;
+import application.Messages.Message.MessageRepository;
+import application.Users.User;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 //import application.Messages.Message.Message;
 //import application.Messages.Message.MessageRepository;
@@ -22,30 +19,61 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class ChatRoomController {
+
     @Autowired
     ChatRoomRepository chatRoomRepository;
 
-//    @Autowired
-//    MessageRepository messageRepository;
-
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
+    private MessageRepository messageRepository;
 
-    @GetMapping(path = "/friends")
+    @GetMapping(path = "/chats")
     List<ChatRoom> getAllChatRooms(){
         return chatRoomRepository.findAll();
     }
 
-    @GetMapping(path = "/friends/{id}")
+    @GetMapping(path = "/chats/{id}")
     ChatRoom getChatRoomById( @PathVariable int id){
         return chatRoomRepository.findById(id);
     }
 
-    @PostMapping(path = "/friends")
+    @GetMapping(path = "/chat")
+    List<ChatRoom> getChatRooms(@RequestParam User sender){
+        return chatRoomRepository.findChatRoomByUser(sender);
+    }
+
+    @PostMapping(path = "/saveMessage/{chatRoomId}")
+    String createMessage(@RequestBody Message message, @PathVariable int chatRoomId){
+        ChatRoom chatRoom = chatRoomRepository.findById(chatRoomId);
+        List<ChatRoom> chatRooms = chatRoomRepository.findChatRoomByUser(chatRoom.getRecipient());
+        ChatRoom otherPerson = null;
+        for(ChatRoom room : chatRooms){
+            if(room.getRecipient().equals(chatRoom.getSender())){
+                otherPerson = chatRoomRepository.findById(room.getChatId());
+            }
+        }
+        if(otherPerson == null){
+            return failure;
+        }
+        chatRoom.addMessage(message);
+        otherPerson.addMessage(message.flipSenderReceiver(message));
+        chatRoomRepository.save(chatRoom);
+        chatRoomRepository.save(otherPerson);
+        messageRepository.save(message);
+        messageRepository.save(message.flipSenderReceiver(message));
+        return success;
+    }
+
+    @PostMapping(path = "/chats")
     String createChatRoom(@RequestBody ChatRoom chatRoom){
         if (chatRoom == null)
             return failure;
+        ChatRoom otherPerson = new ChatRoom(chatRoom.getRecipient(), chatRoom.getSender());
+        otherPerson.setServerId(chatRoom.getServerId());
+        chatRoom.setAssociatedId(otherPerson.getChatId());
+        otherPerson.setAssociatedId(chatRoom.getChatId());
         chatRoomRepository.save(chatRoom);
+        chatRoomRepository.save(otherPerson);
         return success;
     }
 
@@ -72,7 +100,7 @@ public class ChatRoomController {
 //        return success;
 //    }
 
-    @DeleteMapping(path = "/friends/{id}")
+    @DeleteMapping(path = "/chats/{id}")
     String deleteChatRoom(@PathVariable int id){
         chatRoomRepository.deleteById(id);
         return success;

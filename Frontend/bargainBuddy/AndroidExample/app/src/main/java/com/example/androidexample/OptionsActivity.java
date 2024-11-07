@@ -33,7 +33,9 @@ public class OptionsActivity extends AppCompatActivity {
    //private static final String URL_POST = "http://coms-3090-027.class.las.iastate.edu:8080/post/create";
     private static final String URL_POST = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
 
-    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn, tvResponse, wishListBtn, editAcct, purchase, notifi;
+    TextView messagesBtn, shopBtn, homeBtn, signOut, postBtn,
+            tvResponse, wishListBtn, editAcct, purchase, viewMyFriends, notifi;
+
     EditText postField;
     String postMessage;
 
@@ -46,24 +48,23 @@ public class OptionsActivity extends AppCompatActivity {
         messagesBtn = findViewById(R.id.messages);
         shopBtn = findViewById(R.id.shop);
         homeBtn = findViewById(R.id.returnHome);
-        editAcct = findViewById(R.id.editUser);
+        editAcct = findViewById(R.id.editAcc);
         notifi = findViewById(R.id.Notifications);
-
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
-
+        viewMyFriends = findViewById(R.id.Friends);
         wishListBtn = findViewById(R.id.wishList);
 
 
         shopBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent3 = new Intent(OptionsActivity.this, ItemShopActivity.class);
+                Intent intent3 = new Intent(OptionsActivity.this, RetailerShopActivity.class);
                 startActivity(intent3);
             }
         });
 
-
+        //CHANGE BACK TO CONVOTYPEACTIVITY.class    or ws1
         messagesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -81,36 +82,30 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-        homeBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        signOut.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
-                startActivity(intent);
-            }
-        });
-
-
-        editAcct.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, EditUserActivity.class);
-                startActivity(intent);
-            }
-        });
-
         postBtn.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(OptionsActivity.this, PostActivity.class);
+                startActivity(intent);
+
+            }
+        });
+
+        viewMyFriends.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
+                startActivity(intent);
+            }
+        });
+
+
+        notifi.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
                 startActivity(intent);
 
             }
@@ -126,13 +121,28 @@ public class OptionsActivity extends AppCompatActivity {
             }
         });
 
-        notifi.setOnClickListener(new View.OnClickListener() {
-
+        editAcct.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
+                Intent intent = new Intent(OptionsActivity.this, EditUserActivity.class);
                 startActivity(intent);
+            }
+        });
 
+
+        signOut.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                startActivity(intent);
             }
         });
 
