@@ -13,7 +13,7 @@ public class RetailerInventoryController  {
 
     @GetMapping(path = "/retailerInventory")
     List<RetailerItem> getInventory(@RequestParam int userId) {
-        return retailerRepository.findAllByRetailerId(userId);
+        return retailerRepository.findAllByUserId(userId);
     }
 
     //Must pass a product in a nested JSON area
@@ -23,22 +23,31 @@ public class RetailerInventoryController  {
         return retailerItem;
     }
 
-    @PutMapping(path = "/retailerInventory/increase")
-    void decrementItem(@RequestParam RetailerItem item){
+    @PutMapping(path = "/retailerInventory/decrease")
+    void decrementItem(@RequestBody RetailerItem item){
         RetailerItem retItem = retailerRepository.findItemById(item.getId());
-        retItem.setStock(retItem.getStock() - 1);
+        if (!(retItem.getStock() <= 0)){
+            retItem.setStock(retItem.getStock() - 1);
+            retailerRepository.save(retItem);
+        }
+    }
+
+    @PutMapping(path = "retailerInventory/setStock")
+    void setStock(@RequestBody RetailerItem item, @RequestParam int stock) {
+        RetailerItem retItem = retailerRepository.findItemById(item.getId());
+        retItem.setStock(stock);
         retailerRepository.save(retItem);
     }
 
-    @PutMapping(path = "retailerInventory/decrease")
-    void incrementItem(@RequestParam RetailerItem item) {
+    @PutMapping(path = "retailerInventory/increase")
+    void incrementItem(@RequestBody RetailerItem item) {
         RetailerItem retItem = retailerRepository.findItemById(item.getId());
         retItem.setStock(retItem.getStock() + 1);
         retailerRepository.save(retItem);
     }
 
     @DeleteMapping(path = "retailerInventory/remove")
-    void deleteItem(@RequestParam RetailerItem item) {
+    void deleteItem(@RequestBody RetailerItem item) {
         RetailerItem retItem = retailerRepository.findItemById(item.getId());
         retailerRepository.delete(retItem);
     }

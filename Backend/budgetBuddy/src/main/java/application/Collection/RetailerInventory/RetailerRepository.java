@@ -11,11 +11,11 @@ public interface RetailerRepository extends JpaRepository<RetailerItem, Long> {
 
     RetailerItem findItemById(int id);
 
-    List<RetailerItem> findAllByRetailerId(int id);
+    List<RetailerItem> findAllByUserId(int id);
 
     //Purpose of transactional?
     @Transactional
     void deleteItemById(int id);
 
-    void deleteAllByRetailer(User user);
+    void deleteAllByUserId(int userId);
 }

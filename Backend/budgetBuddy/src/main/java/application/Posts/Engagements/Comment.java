@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 import java.sql.Time;
 
+@Entity
 public class Comment {
 
     @Id
