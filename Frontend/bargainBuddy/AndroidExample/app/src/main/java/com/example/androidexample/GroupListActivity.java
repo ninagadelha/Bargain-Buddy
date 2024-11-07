@@ -10,6 +10,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -25,7 +26,6 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
 
 class GroupListAdapter extends ArrayAdapter<JSONObject> {
     private Context context;
@@ -50,12 +50,31 @@ class GroupListAdapter extends ArrayAdapter<JSONObject> {
             String message = getGroups.getString("message");
             textView.setText(message);
 
-            boolean isRead = getGroups.getBoolean("read");      //change, + isRead
+            boolean isRead = getGroups.getBoolean("read");
             if (!isRead) {
-                convertView.setBackgroundColor(ContextCompat.getColor(context, R.color.Primary)); // Read color
+                convertView.setBackgroundColor(ContextCompat.getColor(context, R.color.Primary));
             } else {
-                convertView.setBackgroundColor(Color.TRANSPARENT); // Unread color
+                convertView.setBackgroundColor(Color.TRANSPARENT);
             }
+
+            convertView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    try {
+                        boolean newReadStatus = !getGroups.getBoolean("read");
+                        getGroups.put("read", newReadStatus);
+
+                        notifyDataSetChanged();
+
+                        if (context instanceof GroupListActivity) {
+                            ((GroupListActivity) context).updateButtonStates();
+                        }
+
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                }
+            });
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -68,11 +87,12 @@ class GroupListAdapter extends ArrayAdapter<JSONObject> {
 public class GroupListActivity extends AppCompatActivity {
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
 
-    TextView homeBtn;
+    TextView homeBtn, foodBtn, clothesBtn, toysBtn;
     ListView listView;
     GroupListAdapter adapter1;
     ArrayList<JSONObject> groups = new ArrayList<>();
     ArrayList<String> findGroupsList = new ArrayList<>();
+    boolean isFoodJoined = false, isClothesJoined = false, isToysJoined = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,13 +100,15 @@ public class GroupListActivity extends AppCompatActivity {
         setContentView(R.layout.activity_grouplist);
 
         homeBtn = findViewById(R.id.returnHome);
+        foodBtn = findViewById(R.id.joinFoods);
+        clothesBtn = findViewById(R.id.joinClothes);
+        toysBtn = findViewById(R.id.joinToys);
         listView = findViewById(R.id.groupsList);
 
-        adapter1 = new GroupListAdapter(getApplicationContext(), groups);
+        adapter1 = new GroupListAdapter(GroupListActivity.this, groups);
         listView.setAdapter(adapter1);
 
-        GET_groupsList(4);
-
+        GET_groupsList(4); // Get groups for the user
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -95,32 +117,37 @@ public class GroupListActivity extends AppCompatActivity {
 
                 JSONObject groupsList = groups.get(position);
                 try {
-                    makePUTrequest(groupsList.getInt("id"), position);
+                    makePUTrequest(groupsList.getInt("id"), position); // Make the PUT request
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
                 }
             }
         });
 
-//        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-//            @Override
-//            public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
-//                clickedPositions.put(position, !clickedPositions.get(position));
-//
-//                if (clickedPositions.get(position)) {
-//                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-//                } else {
-//                    view.setBackgroundColor(Color.TRANSPARENT);
-//                }
-//
-//                JSONObject lists = groups.get(position);
-//                try {
-//                    makePUTrequest(lists.getInt("id"));
-//                } catch (JSONException e) {
-//                    throw new RuntimeException(e);
-//                }
-//            }
-//        });
+        foodBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(GroupListActivity.this, FoodChat.class);
+                startActivity(intent);
+            }
+        });
+
+        clothesBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(GroupListActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        toysBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(GroupListActivity.this, MainPageActivity.class);
+                startActivity(intent);
+            }
+        });
+
 
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -132,11 +159,12 @@ public class GroupListActivity extends AppCompatActivity {
     }
 
     private void GET_groupsList(int userId) {
-        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;       //change
+        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
+        final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/get";
 
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
                 Request.Method.GET,
-                URL,
+                testURL,                //URL
                 null,
                 new Response.Listener<JSONArray>() {
                     @Override
@@ -149,8 +177,20 @@ public class GroupListActivity extends AppCompatActivity {
                                 String notification = item.getString("message");
                                 findGroupsList.add(notification);
                                 groups.add(item);
+
+                                boolean isRead = item.getBoolean("read");
+
+                                if (notification.equals("Food Chat")) {
+                                    isFoodJoined = isRead;
+                                } else if (notification.equals("Clothes Chat")) {
+                                    isClothesJoined = isRead;
+                                } else if (notification.equals("Toys Chat")) {
+                                    isToysJoined = isRead;
+                                }
                             }
                             listView.setAdapter(adapter1);
+
+                            updateButtonStates();
 
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -180,12 +220,41 @@ public class GroupListActivity extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
     }
 
+    void updateButtonStates() {
+        for (JSONObject group : groups) {
+            try {
+                String message = group.getString("message");
+                boolean isRead = group.getBoolean("read");
+
+                if (message.equals("Food Chat")) {
+                    isFoodJoined = isRead;
+                } else if (message.equals("Clothes Chat")) {
+                    isClothesJoined = isRead;
+                } else if (message.equals("Toys Chat")) {
+                    isToysJoined = isRead;
+                }
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
+
+        foodBtn.setEnabled(isFoodJoined);
+        clothesBtn.setEnabled(isClothesJoined);
+        toysBtn.setEnabled(isToysJoined);
+
+        foodBtn.setAlpha(isFoodJoined ? 1f : 0.5f);
+        clothesBtn.setAlpha(isClothesJoined ? 1f : 0.5f);
+        toysBtn.setAlpha(isToysJoined ? 1f : 0.5f);
+    }
+
     private void makePUTrequest(int id, final int position) {
-        final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;      //change
+        final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;
+        final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";
 
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.PUT,
-                URL,
+                testURL,            //URL
                 null,
                 new Response.Listener<JSONObject>() {
                     @Override
@@ -193,11 +262,13 @@ public class GroupListActivity extends AppCompatActivity {
                         Log.d("PUT Response", response.toString());
 
                         try {
-                            groups.get(position).put("read", true);
+                            groups.get(position).put("read", true);  // Mark as read (joined)
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
                         adapter1.notifyDataSetChanged();
+
+                        updateButtonStates();
                     }
                 },
                 new Response.ErrorListener() {
@@ -223,6 +294,181 @@ public class GroupListActivity extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+//public class GroupListActivity extends AppCompatActivity {
+//    private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
+//
+//    TextView homeBtn, foodBtn, clothesBtn, toysBtn;
+//    ListView listView;
+//    GroupListAdapter adapter1;
+//    ArrayList<JSONObject> groups = new ArrayList<>();
+//    ArrayList<String> findGroupsList = new ArrayList<>();
+//    int isJoined = 0;
+//
+//    @Override
+//    protected void onCreate(Bundle savedInstanceState) {
+//        super.onCreate(savedInstanceState);
+//        setContentView(R.layout.activity_grouplist);
+//
+//        homeBtn = findViewById(R.id.returnHome);
+//        foodBtn = findViewById(R.id.joinFoods);
+//        clothesBtn = findViewById(R.id.joinClothes);
+//        toysBtn = findViewById(R.id.joinToys);
+//        listView = findViewById(R.id.groupsList);
+//
+//        adapter1 = new GroupListAdapter(getApplicationContext(), groups);
+//        listView.setAdapter(adapter1);
+//
+//        GET_groupsList(4);
+//
+//
+//        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+//            @Override
+//            public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
+//                view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
+//
+//                JSONObject groupsList = groups.get(position);
+//                try {
+//                    makePUTrequest(groupsList.getInt("id"), position);
+//                } catch (JSONException e) {
+//                    throw new RuntimeException(e);
+//                }
+//            }
+//        });
+//
+////        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+////            @Override
+////            public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
+////                clickedPositions.put(position, !clickedPositions.get(position));
+////
+////                if (clickedPositions.get(position)) {
+////                    view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
+////                } else {
+////                    view.setBackgroundColor(Color.TRANSPARENT);
+////                }
+////
+////                JSONObject lists = groups.get(position);
+////                try {
+////                    makePUTrequest(lists.getInt("id"));
+////                } catch (JSONException e) {
+////                    throw new RuntimeException(e);
+////                }
+////            }
+////        });
+//
+//        homeBtn.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                Intent intent = new Intent(GroupListActivity.this, MainPageActivity.class);
+//                startActivity(intent);
+//            }
+//        });
+//    }
+//
+//    private void GET_groupsList(int userId) {
+//        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;       //change
+//
+//        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
+//                Request.Method.GET,
+//                URL,
+//                null,
+//                new Response.Listener<JSONArray>() {
+//                    @Override
+//                    public void onResponse(JSONArray response) {
+//                        try {
+//                            listView = findViewById(R.id.groupsList);
+//
+//                            for (int i = 0; i < response.length(); i++) {
+//                                JSONObject item = response.getJSONObject(i);
+//                                String notification = item.getString("message");
+//                                findGroupsList.add(notification);
+//                                groups.add(item);
+//                            }
+//                            listView.setAdapter(adapter1);
+//
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        Log.e("GET Error", error.toString());
+//                    }
+//                }) {
+//            @Override
+//            public Map<String, String> getHeaders() {
+//                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+//                return headers;
+//            }
+//
+//            @Override
+//            protected Map<String, String> getParams() {
+//                return new HashMap<>();
+//            }
+//        };
+//
+//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
+//    }
+//
+//    private void makePUTrequest(int id, final int position) {
+//        final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;      //change
+//
+//        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+//                Request.Method.PUT,
+//                URL,
+//                null,
+//                new Response.Listener<JSONObject>() {
+//                    @Override
+//                    public void onResponse(JSONObject response) {
+//                        Log.d("PUT Response", response.toString());
+//
+//                        try {
+//                            groups.get(position).put("read", true);
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//                        adapter1.notifyDataSetChanged();
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        Log.e("PUT Error", error.toString());
+//                    }
+//                }) {
+//            @Override
+//            public Map<String, String> getHeaders() {
+//                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+//                return headers;
+//            }
+//
+//            @Override
+//            protected Map<String, String> getParams() {
+//                return new HashMap<>();
+//            }
+//        };
+//
+//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+//    }
+//}
 
 
 
