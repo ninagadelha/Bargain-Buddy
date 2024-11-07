@@ -52,8 +52,10 @@ public class RetailerShopActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 String text = input1.getText().toString();
+                if (!text.isEmpty()) {
                     addItem(text);
                     input1.setText("");
+                }
             }
         });
 
@@ -62,7 +64,7 @@ public class RetailerShopActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        GET_shopList(5);  // Using sample ID 5
+        adapter.sendGETrequest(5);  // Using sample ID 5
     }
 
     public void addItem(String itemInput) {
@@ -88,39 +90,23 @@ public class RetailerShopActivity extends AppCompatActivity {
         }
     }
 
-    private void GET_shopList(int userId) {
-        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
-        final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/get";
+    private void deleteItem(int position) throws JSONException {
+        if (products.isEmpty() || position < 0 || position >= products.size()) {
+            Log.e("Delete Error", "Invalid position or empty products list");
+            return;
+        }
 
-        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
-                Request.Method.GET,
-                testURL,
-                null,
-                response -> {
-                    try {
-                        products.clear();  // Clear products list to avoid duplication
-                        for (int i = 0; i < response.length(); i++) {
-                            JSONObject item = response.getJSONObject(i);
-                            products.add(item);
-                        }
-                        isDataLoaded = true;
-                        adapter.notifyDataSetChanged();
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                },
-                error -> Log.e("GET Error", error.toString())
-        ) {
-            @Override
-            public Map<String, String> getHeaders() {
-                Map<String, String> headers = new HashMap<>();
-                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                headers.put("Content-Type", "application/json");
-                return headers;
-            }
-        };
+        JSONObject item = products.get(position);
+        int itemId = item.optInt("id", -1);
 
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
+        if (itemId == -1) {
+            Log.e("DELETE Error", "Item does not have a valid ID; skipping deletion");
+            return;
+        }
+
+        adapter.makeDELETErequest(itemId);
+        products.remove(position);
+        adapter.notifyDataSetChanged();
     }
 
     public class ProductAdapter extends ArrayAdapter<JSONObject> {
@@ -158,17 +144,17 @@ public class RetailerShopActivity extends AppCompatActivity {
                     if (!hasFocus) {
                         stockAmount.postDelayed(() -> {
                             int newStock = Integer.parseInt(stockAmount.getText().toString());
-                            updateBackendField(product, "stock", newStock, position);
-                        }, 500000000);  // Delay for 200ms to give time for any UI transition
+                            sendPUTrequest(product, "stock", newStock, position);
+                        }, 7000);
                     }
                 });
 
                 priceAmount.setOnFocusChangeListener((v, hasFocus) -> {
                     if (!hasFocus) {
                         priceAmount.postDelayed(() -> {
-                            int newPrice = Integer.parseInt(priceAmount.getText().toString());
-                            updateBackendField(product, "price", newPrice, position);
-                        }, 500000000);  // Delay for 200ms to give time for any UI transition
+                            double newPrice = Double.parseDouble(priceAmount.getText().toString());
+                            sendPUTrequest(product, "price", newPrice, position);
+                        }, 7000);
                     }
                 });
 
@@ -191,26 +177,42 @@ public class RetailerShopActivity extends AppCompatActivity {
             return convertView;
         }
 
-        private void deleteItem(int position) throws JSONException {
-            if (products.isEmpty() || position < 0 || position >= products.size()) {
-                Log.e("Delete Error", "Invalid position or empty products list");
-                return;
-            }
+        private void sendGETrequest(int userId) {
+            final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
+            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/get";
 
-            JSONObject item = products.get(position);
-            int itemId = item.optInt("id", -1);
+            JsonArrayRequest jsonArrReq = new JsonArrayRequest(
+                    Request.Method.GET,
+                    testURL,
+                    null,
+                    response -> {
+                        try {
+                            products.clear();
+                            for (int i = 0; i < response.length(); i++) {
+                                JSONObject item = response.getJSONObject(i);
+                                products.add(item);
+                            }
+                            isDataLoaded = true;
+                            adapter.notifyDataSetChanged();
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    },
+                    error -> Log.e("GET Error", error.toString())
+            ) {
+                @Override
+                public Map<String, String> getHeaders() {
+                    Map<String, String> headers = new HashMap<>();
+                    headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                    headers.put("Content-Type", "application/json");
+                    return headers;
+                }
+            };
 
-            if (itemId == -1) {
-                Log.e("DELETE Error", "Item does not have a valid ID; skipping deletion");
-                return;  // Skip deletion for items without a valid backend ID
-            }
-
-            makeDELETErequest(itemId);
-            products.remove(position);
-            adapter.notifyDataSetChanged();
+            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
         }
 
-        private void updateBackendField(JSONObject product, String field, Object newValue, int position) {
+        private void sendPUTrequest(JSONObject product, String field, Object newValue, int position) {
             final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + product.optInt("id");
             final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";  // Ensure this is the correct URL
 
@@ -261,29 +263,7 @@ public class RetailerShopActivity extends AppCompatActivity {
             VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
         }
 
-        private void makeDELETErequest(int itemId) {
-            final String URL = URL_JSON_ARRAY + "notifications/" + itemId;  //change
-            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete";
-
-            JsonObjectRequest deleteReq = new JsonObjectRequest(
-                    Request.Method.DELETE,
-                    testURL,    // change to actual URL
-                    null,
-                    response -> Log.d("DELETE Response", response.toString()),
-                    error -> Log.e("DELETE Error", error.toString())) {
-                @Override
-                public Map<String, String> getHeaders() {
-                    Map<String, String> headers = new HashMap<>();
-                    headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                    headers.put("Content-Type", "application/json");
-                    return headers;
-                }
-            };
-
-            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(deleteReq);
-        }
-
-        private void sendPOSTrequest(JSONObject newItem) {
+        public void sendPOSTrequest(JSONObject newItem) {
             final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";  // Replace with your actual URL
 
             JsonObjectRequest postRequest = new JsonObjectRequest(
@@ -295,8 +275,9 @@ public class RetailerShopActivity extends AppCompatActivity {
                             if (response.has("id")) {
                                 newItem.put("id", response.getInt("id"));
                             }
+
                             products.add(newItem);
-                            adapter.notifyDataSetChanged();
+                            notifyDataSetChanged();
 
                             Log.d("POST Response", response.toString());
                         } catch (JSONException e) {
@@ -315,6 +296,29 @@ public class RetailerShopActivity extends AppCompatActivity {
             };
 
             VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(postRequest);
+        }
+
+        private void makeDELETErequest(int itemId) {
+            final String URL = URL_JSON_ARRAY + "notifications/" + itemId;  //change
+            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete";  // Actual URL
+
+            JsonObjectRequest deleteRequest = new JsonObjectRequest(
+                    Request.Method.DELETE,
+                    testURL,
+                    null,
+                    response -> Log.d("DELETE Response", "Deleted item with ID: " + itemId),
+                    error -> Log.e("DELETE Error", error.toString())
+            ) {
+                @Override
+                public Map<String, String> getHeaders() {
+                    Map<String, String> headers = new HashMap<>();
+                    headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                    headers.put("Content-Type", "application/json");
+                    return headers;
+                }
+            };
+
+            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(deleteRequest);
         }
     }
 }

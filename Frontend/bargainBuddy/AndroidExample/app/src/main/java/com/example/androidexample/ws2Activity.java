@@ -90,6 +90,7 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
         runOnUiThread(() -> {
             String s = msgTv.getText().toString();
             msgTv.setText(s + "\n---\nConnection closed by " + closedBy + "\nReason: " + reason);
+            //msgTv.setText(s + "\n---\n" + closedBy + " Has left the chat");   //closed by = server, make it user messaging (back end)
         });
     }
 
