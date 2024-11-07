@@ -68,8 +68,11 @@ public class ChatRoomController {
     String createChatRoom(@RequestBody ChatRoom chatRoom){
         if (chatRoom == null)
             return failure;
-        chatRoomRepository.save(chatRoom);
         ChatRoom otherPerson = new ChatRoom(chatRoom.getRecipient(), chatRoom.getSender());
+        otherPerson.setServerId(chatRoom.getServerId());
+        chatRoom.setAssociatedId(otherPerson.getChatId());
+        otherPerson.setAssociatedId(chatRoom.getChatId());
+        chatRoomRepository.save(chatRoom);
         chatRoomRepository.save(otherPerson);
         return success;
     }

@@ -3,7 +3,10 @@ package application.Messages.ChatRoom;
 import java.io.IOException;
 import java.util.Hashtable;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
+import application.Messages.Message.Message;
+import application.Messages.Message.MessageRepository;
 import application.Users.User;
 import application.Users.UserRepository;
 import jakarta.websocket.OnClose;
@@ -39,13 +42,22 @@ public class ChatServer {
 
     // Store all socket session and their corresponding username
     // Two maps for the ease of retrieval by key
-    private static Map < Session, Integer > sessionUsernameMap = new Hashtable < > ();
-    private static Map < Integer, Session > usernameSessionMap = new Hashtable < > ();
+    private static Map<Integer, Map<Session, String>> sessionGetsUsername = new ConcurrentHashMap<>();
+    private static Map<Integer, Map<String, Session>> usernameGetsSession = new ConcurrentHashMap<>();
+//    private static Map < Session, String > sessionUsernameMap = new Hashtable < > ();
+//    private static Map < String, Session > usernameSessionMap = new Hashtable < > ();
 
     // server side logger
     private final Logger logger = LoggerFactory.getLogger(ChatServer.class);
+
+    private MessageRepository messageRepository;
     private ChatRoomRepository chatRoomRepository;
     private UserRepository userRepository;
+
+    private ChatRoom chatRoom;
+    private User user;
+    private int serverId;
+
     /**
      * This method is called when a new WebSocket connection is established.
      *
@@ -55,31 +67,40 @@ public class ChatServer {
     @OnOpen
     public void onOpen(Session session, @PathParam("chatId") int chatId) throws IOException {
 
-        // server side log
-        logger.info("[onOpen] " + chatId);
+        chatRoom = chatRoomRepository.findById(chatId);
+        serverId = chatRoom.getServerId();
+        user = chatRoom.getSender();
+        String userName = user.getName();
 
-        ChatRoom chatRoom = chatRoomRepository.findById(chatId);
-        User sender = userRepository.findById(chatRoom.getSender().getId());
-        User receiver = userRepository.findById(chatRoom.getRecipient().getId());
+        // server side log
+        logger.info("[onOpen] " + userName);
+
+        usernameGetsSession.putIfAbsent(serverId, new ConcurrentHashMap<>());
+        sessionGetsUsername.putIfAbsent(serverId, new ConcurrentHashMap<>());
+
+        usernameGetsSession.get(serverId).put(userName, session);
+        sessionGetsUsername.get(serverId).put(session, userName);
+
+        broadcast(serverId, userName + " is active");
 
         // Handle the case of a duplicate username
-        if (usernameSessionMap.containsKey(chatId)) {
-            session.getBasicRemote().sendText("Username already exists");
-            session.close();
-        }
-        else {
+//        if (usernameSessionMap.containsKey(chatId)) {
+//            session.getBasicRemote().sendText("Username already exists");
+//            session.close();
+//        }
+//        else {
             // map current session with username
-            sessionUsernameMap.put(session, chatId);
-
-            // map current username with session
-            usernameSessionMap.put(chatId, session);
+//            sessionUsernameMap.put(session, userName);
+//
+//            // map current username with session
+//            usernameSessionMap.put(userName, session);
 
             // send to the user joining in
-//            sendMessageToPArticularUser(username, "Welcome to the chat server, "+username);
+//            sendMessageToPArticularServer(serverId, "Welcome to the chat server, " + username);
 
             // send to everyone in the chat
-            broadcast(sender.getName() + " is active");
-        }
+//            broadcast(serverId,  + " is active");
+//        }
     }
 
     /**
@@ -92,30 +113,41 @@ public class ChatServer {
     public void onMessage(Session session, String message) throws IOException {
 
         // get the username by session
-        String username = sessionUsernameMap.get(session);
+        String username = sessionGetsUsername.get(serverId).get(session);
 
         // server side log
         logger.info("[onMessage] " + username + ": " + message);
 
+        Message message1 = new Message(chatRoom.getSender().getId(), chatRoom.getRecipient().getId(), message, "today", "now");
+        Message message2 = message1.flipSenderReceiver(message1);
+        chatRoom.addMessage(message1);
+        messageRepository.save(message1);
+        chatRoomRepository.save(chatRoom);
+        chatRoom.setChatId(chatRoom.getAssociatedId());
+        chatRoom.addMessage(message2);
+        messageRepository.save(message2);
+        chatRoomRepository.save(chatRoom);
+        chatRoom.setChatId(chatRoom.getAssociatedId());
+
         // Direct message to a user using the format "@username <message>"
-        if (message.startsWith("@")) {
-
-            // split by space
-            String[] split_msg =  message.split("\\s+");
-
-            // Combine the rest of message
-            StringBuilder actualMessageBuilder = new StringBuilder();
-            for (int i = 1; i < split_msg.length; i++) {
-                actualMessageBuilder.append(split_msg[i]).append(" ");
-            }
-            String destUserName = split_msg[0].substring(1);    //@username and get rid of @
-            String actualMessage = actualMessageBuilder.toString();
-            sendMessageToPArticularUser(destUserName, "[DM from " + username + "]: " + actualMessage);
-            sendMessageToPArticularUser(username, "[DM from " + username + "]: " + actualMessage);
-        }
-        else { // Message to whole chat
-            broadcast(username + ": " + message);
-        }
+//        if (message.startsWith("@")) {
+//
+//            // split by space
+//            String[] split_msg =  message.split("\\s+");
+//
+//            // Combine the rest of message
+//            StringBuilder actualMessageBuilder = new StringBuilder();
+//            for (int i = 1; i < split_msg.length; i++) {
+//                actualMessageBuilder.append(split_msg[i]).append(" ");
+//            }
+//            String destUserName = split_msg[0].substring(1);    //@username and get rid of @
+//            String actualMessage = actualMessageBuilder.toString();
+//            sendMessageToPArticularUser(destUserName, "[DM from " + username + "]: " + actualMessage);
+//            sendMessageToPArticularUser(username, "[DM from " + username + "]: " + actualMessage);
+//        }
+//        else { // Message to whole chat
+//            broadcast(username + ": " + message);
+//        }
     }
 
     /**
@@ -127,17 +159,17 @@ public class ChatServer {
     public void onClose(Session session) throws IOException {
 
         // get the username from session-username mapping
-        String username = sessionUsernameMap.get(session);
+        String username = sessionGetsUsername.get(serverId).get(session);
 
         // server side log
         logger.info("[onClose] " + username);
 
         // remove user from memory mappings
-        sessionUsernameMap.remove(session);
-        usernameSessionMap.remove(username);
+        sessionGetsUsername.get(serverId).remove(session);
+        usernameGetsSession.get(serverId).remove(username);
 
         // send the message to chat
-        broadcast(username + " disconnected");
+        broadcast(serverId, username + " left the chat");
     }
 
     /**
@@ -148,9 +180,8 @@ public class ChatServer {
      */
     @OnError
     public void onError(Session session, Throwable throwable) {
-
         // get the username from session-username mapping
-        String username = sessionUsernameMap.get(session);
+        String username = sessionGetsUsername.get(serverId).get(session);
 
         // do error handling here
         logger.info("[onError]" + username + ": " + throwable.getMessage());
@@ -162,21 +193,30 @@ public class ChatServer {
      * @param username The username of the recipient.
      * @param message  The message to be sent.
      */
-    private void sendMessageToPArticularUser(String username, String message) {
-        try {
-            usernameSessionMap.get(username).getBasicRemote().sendText(message);
-        } catch (IOException e) {
-            logger.info("[DM Exception] " + e.getMessage());
-        }
-    }
+//    private void sendMessageToPArticularUser(String username, String message) {
+//        try {
+//            usernameSessionMap.get(username).getBasicRemote().sendText(message);
+//        } catch (IOException e) {
+//            logger.info("[DM Exception] " + e.getMessage());
+//        }
+//    }
 
     /**
      * Broadcasts a message to all users in the chat.
      *
      * @param message The message to be broadcasted to all users.
      */
-    private void broadcast(String message) {
-        sessionUsernameMap.forEach((session, username) -> {
+//    private void broadcast(String message) {
+//        sessionUsernameMap.forEach((session, username) -> {
+//            try {
+//                session.getBasicRemote().sendText(message);
+//            } catch (IOException e) {
+//                logger.info("[Broadcast Exception] " + e.getMessage());
+//            }
+//        });
+//    }
+    private void broadcast(int serverId, String message) {
+        sessionGetsUsername.get(serverId).forEach((session, username) -> {
             try {
                 session.getBasicRemote().sendText(message);
             } catch (IOException e) {
