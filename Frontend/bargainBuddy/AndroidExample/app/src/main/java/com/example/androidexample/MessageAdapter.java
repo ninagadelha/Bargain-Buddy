@@ -55,6 +55,6 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
     }
 
     private boolean isSentMessage(String message) {
-        return message.startsWith("You:");
+        return message.startsWith("you:");
     }
 }

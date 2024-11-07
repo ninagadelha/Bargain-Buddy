@@ -24,10 +24,8 @@ public class ConvoTypeActivity extends AppCompatActivity implements WebSocketLis
         msgFriends.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-//                Intent intent = new Intent(ConvoTypeActivity.this, ws1Activity.class);
-//                startActivity(intent);
 
-                String serverUrl = "ws://10.0.2.2:8080/chat/" + "nina";
+                String serverUrl = "ws://10.0.2.2:8080/chat/" + "you";
                 //connection = URL + usernameEtx.getText().toString();
 
                 // Establish WebSocket connection and set listener

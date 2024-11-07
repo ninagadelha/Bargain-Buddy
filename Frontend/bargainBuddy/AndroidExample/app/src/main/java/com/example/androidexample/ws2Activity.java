@@ -48,14 +48,17 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
             }
         });
 
-        sendBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String message = msgEdt.getText().toString();
-                if (!message.isEmpty()) {
-                    messageList.add("You: " + message);
-                    messageAdapter.notifyItemInserted(messageList.size() - 1);
-                    messageRecyclerView.scrollToPosition(messageList.size() - 1);
+        sendBtn.setOnClickListener(v -> {
+            String message = msgEdt.getText().toString();
+            if (!message.isEmpty()) {
+                messageList.add(message);
+                messageAdapter.notifyItemInserted(messageList.size() - 1);
+                messageRecyclerView.scrollToPosition(messageList.size() - 1);
+                try {
+                    WebSocketManager.getInstance().sendMessage(message);
+                    msgEdt.setText("");
+                } catch (Exception e) {
+                    Log.d("ExceptionSendMessage:", e.getMessage());
                 }
             }
         });
@@ -75,8 +78,9 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
     @Override
     public void onWebSocketMessage(String message) {
         runOnUiThread(() -> {
-            String s = msgTv.getText().toString();
-            msgTv.setText(s + "\n" + message);
+            messageList.add(message);
+            messageAdapter.notifyItemInserted(messageList.size() - 1);
+            messageRecyclerView.scrollToPosition(messageList.size() - 1);
         });
     }
 
