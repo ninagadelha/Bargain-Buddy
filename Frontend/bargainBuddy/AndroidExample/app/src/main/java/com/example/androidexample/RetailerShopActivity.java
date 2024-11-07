@@ -16,7 +16,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import org.json.JSONException;
@@ -31,7 +30,6 @@ public class RetailerShopActivity extends AppCompatActivity {
     private ListView listView;
     private ProductAdapter adapter;
     private ArrayList<JSONObject> products = new ArrayList<>();
-    private ArrayList<String> items = new ArrayList<>();
     private boolean isDataLoaded = false;
     ImageView enter;
     EditText input1;
@@ -54,7 +52,6 @@ public class RetailerShopActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 String text = input1.getText().toString();
-                    //makePOSTrequest(text);
                     addItem(text);
                     input1.setText("");
             }
