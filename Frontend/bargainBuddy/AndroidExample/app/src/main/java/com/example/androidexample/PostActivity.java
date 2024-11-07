@@ -20,6 +20,7 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -35,8 +36,13 @@ public class PostActivity extends AppCompatActivity {
     TextView  homeBtn, signOut, postBtn, tvResponse, publish;
     EditText postField;
     String postMessage;
-    ListView listview;
+
     TextView PostID;
+ArrayAdapter<String> adapter;
+    ArrayList<String> categoryList = new ArrayList<>();
+    ArrayList<JSONObject> items = new ArrayList<>();
+    static ArrayList<String> archive = new ArrayList<>();
+    static ListView listview;
     /*ArrayAdapter<String> adapter;
     ArrayList<String> allPosts = new ArrayList<>();
     ArrayList<JSONObject> items = new ArrayList<>();*/
@@ -54,11 +60,12 @@ public class PostActivity extends AppCompatActivity {
         signOut = findViewById(R.id.signOut);
         postBtn = findViewById(R.id.Posting);
         postField = findViewById(R.id.postMessage);
-        //listview = findViewById(R.id.listview1);
+        listview = findViewById(R.id.listview1);
         postField.setVisibility(View.INVISIBLE);
 
-        tvResponse = findViewById(R.id.tvResponse);
-
+        tvResponse = findViewById(R.id.postFeed);
+        adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, archive);
+        listview.setAdapter(adapter);
        /* adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, allPosts);
         listview.setAdapter(adapter);*/
 
@@ -70,6 +77,19 @@ public class PostActivity extends AppCompatActivity {
             public void onClick(View view) {
                 Intent intent = new Intent(PostActivity.this, OptionsActivity.class);
                 startActivity(intent);
+            }
+        });
+
+        listview.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                String name = archive.get(i);
+                try {
+                    removeItem(i);
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+                makeToast(name);
             }
         });
 
@@ -130,7 +150,74 @@ public class PostActivity extends AppCompatActivity {
 
     }
 
+    private void postRequest(String caption, int authorID, int retailerID) {
+        final String URL = URL_POST + "?caption=" + caption + "&authorId=" + authorID + "&retailerId=" + retailerID;
+        Toast.makeText(getApplicationContext(), URL, Toast.LENGTH_LONG).show();
+        // Convert input to JSONObject
+        {
+            JSONObject jsonObject = new JSONObject();
+            try {
 
+                //input your API parameters
+                jsonObject.put("caption", caption);
+               /*jsonObject.put("authorId", 3);
+                jsonObject.put("retailer", 1);*/
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
+            JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.POST,
+                    URL_POST, jsonObject,
+                    new Response.Listener<JSONObject>() {
+
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            int result = 0; // Replace with actual field name
+                            try {
+                                result = response.getInt("postID");
+                                Log.d("PostID", String.valueOf(result));
+                            } catch (JSONException e) {
+                                throw new RuntimeException(e);
+                            }
+
+                            tvResponse.setText(caption);
+                            PostID.setText((String.valueOf(result)));
+                        }
+                    }, new Response.ErrorListener() {
+
+                @Override
+                public void onErrorResponse(VolleyError error) {
+                    VolleyLog.d("", "Error: " + error.getMessage());
+                }
+            });
+
+            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+
+        }
+
+
+        public void makeDELETErequest(int itemId) {
+            final String URL = URL_JSON_ARRAY + "items/" + itemId;
+            JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, URL, null,
+                    new Response.Listener<JSONObject>() {
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            DisplayMessage();
+                        }
+                    },
+                    new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            // Handle error
+                            error.printStackTrace();
+                        }
+                    });
+
+            // Add the request to the RequestQueue.
+            Volley.newRequestQueue(this).add(jsonObjectRequest);
+            DisplayMessage();
+        }
     /*private void makeStringReqWithBody(JSONObject jsonBody) {
         final String mRequestBody = jsonBody.toString();
 
@@ -192,51 +279,7 @@ public class PostActivity extends AppCompatActivity {
     }*/
 
 
-    private void postRequest(String caption, int authorID, int retailerID) {
-        final String URL = URL_POST + "?caption=" + caption + "&authorId=" + authorID + "&retailerId=" + retailerID;
-        Toast.makeText(getApplicationContext(), URL, Toast.LENGTH_LONG).show();
-        // Convert input to JSONObject
-        {
-            JSONObject jsonObject = new JSONObject();
-            try {
 
-                //input your API parameters
-                jsonObject.put("caption", caption);
-               /*jsonObject.put("authorId", 3);
-                jsonObject.put("retailer", 1);*/
-
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
-
-            JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.POST,
-                    URL_POST, jsonObject,
-                    new Response.Listener<JSONObject>() {
-
-                        @Override
-                        public void onResponse(JSONObject response) {
-                            int result = 0; // Replace with actual field name
-                            try {
-                                result = response.getInt("postID");
-                                Log.d("PostID", String.valueOf(result));
-                            } catch (JSONException e) {
-                                throw new RuntimeException(e);
-                            }
-
-                            tvResponse.setText(caption);
-                            PostID.setText((String.valueOf(result)));
-                        }
-                    }, new Response.ErrorListener() {
-
-                @Override
-                public void onErrorResponse(VolleyError error) {
-                    VolleyLog.d("", "Error: " + error.getMessage());
-                }
-            });
-
-            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-
-        }
     }
 }
 
