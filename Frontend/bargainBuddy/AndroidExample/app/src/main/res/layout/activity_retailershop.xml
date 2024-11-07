@@ -29,10 +29,9 @@
         android:background="@drawable/button_background"/>
 
     <ListView
-        android:id="@+id/notifList"
+        android:id="@+id/itemShopList"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:divider="@android:color/darker_gray"
         android:dividerHeight="1dp"/>
 
