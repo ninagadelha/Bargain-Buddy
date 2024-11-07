@@ -50,7 +50,7 @@ class GroupListAdapter extends ArrayAdapter<JSONObject> {
             String message = getGroups.getString("message");
             textView.setText(message);
 
-            boolean isRead = getGroups.getBoolean("read");
+            boolean isRead = getGroups.getBoolean("read");      //change, + isRead
             if (!isRead) {
                 convertView.setBackgroundColor(ContextCompat.getColor(context, R.color.Primary)); // Read color
             } else {
@@ -132,7 +132,7 @@ public class GroupListActivity extends AppCompatActivity {
     }
 
     private void GET_groupsList(int userId) {
-        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
+        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;       //change
 
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
                 Request.Method.GET,
@@ -181,7 +181,7 @@ public class GroupListActivity extends AppCompatActivity {
     }
 
     private void makePUTrequest(int id, final int position) {
-        final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;
+        final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;      //change
 
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.PUT,

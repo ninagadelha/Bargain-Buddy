@@ -59,7 +59,7 @@ public class OptionsActivity extends AppCompatActivity {
         shopBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent3 = new Intent(OptionsActivity.this, ItemShopActivity.class);
+                Intent intent3 = new Intent(OptionsActivity.this, RetailerShopActivity.class);
                 startActivity(intent3);
             }
         });
