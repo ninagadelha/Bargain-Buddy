@@ -9,10 +9,14 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import org.json.JSONException;
@@ -29,6 +33,8 @@ public class RetailerShopActivity extends AppCompatActivity {
     private ArrayList<JSONObject> products = new ArrayList<>();
     private ArrayList<String> items = new ArrayList<>();
     private boolean isDataLoaded = false;
+    ImageView enter;
+    EditText input1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,8 +44,21 @@ public class RetailerShopActivity extends AppCompatActivity {
         homeBtn = findViewById(R.id.returnHome);
         listView = findViewById(R.id.itemShopList);
 
+        input1 = findViewById(R.id.inputField);
+        enter = findViewById(R.id.add1);
+
         adapter = new ProductAdapter(this, products);
         listView.setAdapter(adapter);
+
+        enter.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String text = input1.getText().toString();
+                    //makePOSTrequest(text);
+                    addItem(text);
+                    input1.setText("");
+            }
+        });
 
         homeBtn.setOnClickListener(view -> {
             Intent intent = new Intent(RetailerShopActivity.this, MainPageActivity.class);
@@ -47,6 +66,29 @@ public class RetailerShopActivity extends AppCompatActivity {
         });
 
         GET_shopList(5);  // Using sample ID 5
+    }
+
+    public void addItem(String itemInput) {
+        String[] itemDetails = itemInput.split(",");
+        if (itemDetails.length == 3) {
+            String itemName = itemDetails[0].trim();
+            String stock = itemDetails[1].trim();
+            String price = itemDetails[2].trim();
+
+            JSONObject newItem = new JSONObject();
+            try {
+                newItem.put("item", itemName);
+                newItem.put("stock", Integer.parseInt(stock));
+                newItem.put("price", Double.parseDouble(price));
+
+                adapter.sendPOSTrequest(newItem);
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        } else {
+            Log.e("Input Error", "Invalid input format. Please enter in 'item, stock, price' format.");
+        }
     }
 
     private void GET_shopList(int userId) {
@@ -262,6 +304,39 @@ public class RetailerShopActivity extends AppCompatActivity {
             };
 
             VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(deleteReq);
+        }
+
+        private void sendPOSTrequest(JSONObject newItem) {
+            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";  // Replace with your actual URL
+
+            JsonObjectRequest postRequest = new JsonObjectRequest(
+                    Request.Method.POST,
+                    testURL,
+                    newItem,
+                    new Response.Listener<JSONObject>() {
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            Log.d("POST Response", response.toString());
+                            products.add(newItem);
+                            adapter.notifyDataSetChanged();
+                        }
+                    },
+                    new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            Log.e("POST Error", error.toString());
+                        }
+                    }) {
+                @Override
+                public Map<String, String> getHeaders() {
+                    Map<String, String> headers = new HashMap<>();
+                    headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                    headers.put("Content-Type", "application/json");
+                    return headers;
+                }
+            };
+
+            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(postRequest);
         }
     }
 }
