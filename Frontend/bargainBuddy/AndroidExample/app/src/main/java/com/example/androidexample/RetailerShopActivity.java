@@ -94,26 +94,23 @@ public class RetailerShopActivity extends AppCompatActivity {
 
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
                 Request.Method.GET,
-                testURL,    // change to URL
+                testURL,
                 null,
                 response -> {
                     try {
-                        if (response.length() == 0) {
-                            Log.d("GET Response", "No items found");
-                        } else {
-                            for (int i = 0; i < response.length(); i++) {
-                                JSONObject item = response.getJSONObject(i);
-                                Log.d("GET Item", item.toString());
-                                products.add(item);
-                            }
-                            isDataLoaded = true;
+                        products.clear();  // Clear products list to avoid duplication
+                        for (int i = 0; i < response.length(); i++) {
+                            JSONObject item = response.getJSONObject(i);
+                            products.add(item);
                         }
+                        isDataLoaded = true;
                         adapter.notifyDataSetChanged();
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
                 },
-                error -> Log.e("GET Error", error.toString())) {
+                error -> Log.e("GET Error", error.toString())
+        ) {
             @Override
             public Map<String, String> getHeaders() {
                 Map<String, String> headers = new HashMap<>();
@@ -159,15 +156,19 @@ public class RetailerShopActivity extends AppCompatActivity {
 
                 stockAmount.setOnFocusChangeListener((v, hasFocus) -> {
                     if (!hasFocus) {
-                        int newStock = Integer.parseInt(stockAmount.getText().toString());
-                        updateBackendField(product, "stock", newStock, position);
+                        stockAmount.postDelayed(() -> {
+                            int newStock = Integer.parseInt(stockAmount.getText().toString());
+                            updateBackendField(product, "stock", newStock, position);
+                        }, 500000000);  // Delay for 200ms to give time for any UI transition
                     }
                 });
 
                 priceAmount.setOnFocusChangeListener((v, hasFocus) -> {
                     if (!hasFocus) {
-                        double newPrice = Double.parseDouble(priceAmount.getText().toString());
-                        updateBackendField(product, "price", newPrice, position);
+                        priceAmount.postDelayed(() -> {
+                            int newPrice = Integer.parseInt(priceAmount.getText().toString());
+                            updateBackendField(product, "price", newPrice, position);
+                        }, 500000000);  // Delay for 200ms to give time for any UI transition
                     }
                 });
 
@@ -191,42 +192,21 @@ public class RetailerShopActivity extends AppCompatActivity {
         }
 
         private void deleteItem(int position) throws JSONException {
-            Log.d("Delete Check", "Products list size before delete: " + products.size());
-
-            if (products.isEmpty()) {
-                Log.e("Delete Error", "Products list is empty");
-                return;
-            }
-
-            if (position < 0 || position >= products.size()) {
-                Log.e("Delete Error", "Invalid position: " + position);
+            if (products.isEmpty() || position < 0 || position >= products.size()) {
+                Log.e("Delete Error", "Invalid position or empty products list");
                 return;
             }
 
             JSONObject item = products.get(position);
-            if (item == null) {
-                Log.e("Delete Error", "Item at position " + position + " is null");
-                return;
-            }
-
-            Log.d("DELETE Item", item.toString());
-
             int itemId = item.optInt("id", -1);
-            Log.d("DELETE Item ID", String.valueOf(itemId));
 
             if (itemId == -1) {
-                Log.e("DELETE Error", "Invalid item ID for item: " + item.toString());
-                return;
+                Log.e("DELETE Error", "Item does not have a valid ID; skipping deletion");
+                return;  // Skip deletion for items without a valid backend ID
             }
 
             makeDELETErequest(itemId);
-
-            Log.d("Delete Check", "Products list size after DELETE request: " + products.size());
-
             products.remove(position);
-
-            Log.d("Products after removal", products.toString());
-
             adapter.notifyDataSetChanged();
         }
 
@@ -282,7 +262,7 @@ public class RetailerShopActivity extends AppCompatActivity {
         }
 
         private void makeDELETErequest(int itemId) {
-            final String URL = URL_JSON_ARRAY + "notifications/" + itemId;
+            final String URL = URL_JSON_ARRAY + "notifications/" + itemId;  //change
             final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete";
 
             JsonObjectRequest deleteReq = new JsonObjectRequest(
@@ -310,20 +290,21 @@ public class RetailerShopActivity extends AppCompatActivity {
                     Request.Method.POST,
                     testURL,
                     newItem,
-                    new Response.Listener<JSONObject>() {
-                        @Override
-                        public void onResponse(JSONObject response) {
-                            Log.d("POST Response", response.toString());
+                    response -> {
+                        try {
+                            if (response.has("id")) {
+                                newItem.put("id", response.getInt("id"));
+                            }
                             products.add(newItem);
                             adapter.notifyDataSetChanged();
+
+                            Log.d("POST Response", response.toString());
+                        } catch (JSONException e) {
+                            e.printStackTrace();
                         }
                     },
-                    new Response.ErrorListener() {
-                        @Override
-                        public void onErrorResponse(VolleyError error) {
-                            Log.e("POST Error", error.toString());
-                        }
-                    }) {
+                    error -> Log.e("POST Error", error.toString())
+            ) {
                 @Override
                 public Map<String, String> getHeaders() {
                     Map<String, String> headers = new HashMap<>();
