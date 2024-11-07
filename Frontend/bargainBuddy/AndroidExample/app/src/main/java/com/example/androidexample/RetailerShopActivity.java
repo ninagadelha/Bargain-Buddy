@@ -193,7 +193,7 @@ public class RetailerShopActivity extends AppCompatActivity {
 
         private void updateBackendField(JSONObject product, String field, Object newValue, int position) {
             final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + product.optInt("id");
-            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";
+            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";  // Ensure this is the correct URL
 
             JSONObject payload = new JSONObject();
             try {
@@ -204,19 +204,28 @@ public class RetailerShopActivity extends AppCompatActivity {
                 e.printStackTrace();
             }
 
-            // Send the PUT request to the backend
             JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                     Request.Method.PUT,
                     testURL,        // change to actual URL
                     payload,
                     response -> {
                         Log.d("PUT Response", response.toString());
+
                         try {
-                            product.put(field, newValue);
+                            if (response.has("id")) {
+                                if (field.equals("stock")) {
+                                    product.put("stock", newValue);
+                                } else if (field.equals("price")) {
+                                    product.put("price", newValue);
+                                }
+
+                                products.set(position, product);
+
+                                notifyDataSetChanged();
+                            }
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
-                        notifyDataSetChanged();
                     },
                     error -> {
                         Log.e("PUT Error", error.toString());
