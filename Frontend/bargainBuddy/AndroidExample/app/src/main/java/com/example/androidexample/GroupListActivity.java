@@ -10,7 +10,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -54,31 +53,12 @@ class GroupListAdapter extends ArrayAdapter<JSONObject> {
             textView.setText(message);
 
             boolean isRead = getGroups.getBoolean("read");
-            if (!isRead) {
-                convertView.setBackgroundColor(ContextCompat.getColor(context, R.color.Primary));
-            } else {
+
+            if (isRead) {
                 convertView.setBackgroundColor(Color.TRANSPARENT);
+            } else {
+                convertView.setBackgroundColor(ContextCompat.getColor(context, R.color.Primary));
             }
-
-//            convertView.setOnClickListener(new View.OnClickListener() {
-//                @Override
-//                public void onClick(View view) {
-//                    try {
-//                        boolean newReadStatus = !getGroups.getBoolean("read");
-//                        getGroups.put("read", newReadStatus);
-//
-//                        notifyDataSetChanged();
-//
-//                        if (context instanceof GroupListActivity) {
-//                            ((GroupListActivity) context).updateButtonStates();
-//                        }
-//
-//                    } catch (JSONException e) {
-//                        e.printStackTrace();
-//                    }
-//                }
-//            });
-
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -116,13 +96,34 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
-            public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
-                view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-                JSONObject groupsList = groups.get(position);
+            public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
+                JSONObject group = groups.get(position);
+
                 try {
-                    updateIsJoined(groupsList.getInt("id"), position);
+                    boolean newReadStatus = !group.getBoolean("read");
+                    group.put("read", newReadStatus);
+
+                    if (newReadStatus) {
+                        view.setBackgroundColor(Color.TRANSPARENT);
+                    } else {
+                        view.setBackgroundColor(ContextCompat.getColor(getApplicationContext(), R.color.Primary));
+                    }
+
+                    String message = group.getString("message");
+                    if (message.equals("Food Chat")) {
+                        isFoodJoined = newReadStatus;
+                    } else if (message.equals("Clothes Chat")) {
+                        isClothesJoined = newReadStatus;
+                    } else if (message.equals("Toys Chat")) {
+                        isToysJoined = newReadStatus;
+                    }
+
+                    updateIsJoined(group.getInt("id"), position, message);
+
+                    updateButtonStates();
+
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
                 }
             }
         });
@@ -130,7 +131,6 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
         foodBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                makePOSTrequest("You joined: Food Group");
                 String serverUrl = "ws://10.0.2.2:8080/chat/1/" + "nina";
 
                 WebSocketManager2.getInstance().connectWebSocket(serverUrl);     //URL
@@ -235,39 +235,33 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
                 boolean isRead = group.getBoolean("read");
 
                 if (message.equals("Food Chat")) {
-                    isFoodJoined = isRead;
+                    foodBtn.setEnabled(isRead);
+                    foodBtn.setAlpha(isRead ? 1f : 0.5f);
                 } else if (message.equals("Clothes Chat")) {
-                    isClothesJoined = isRead;
+                    clothesBtn.setEnabled(isRead);
+                    clothesBtn.setAlpha(isRead ? 1f : 0.5f);
                 } else if (message.equals("Toys Chat")) {
-                    isToysJoined = isRead;
+                    toysBtn.setEnabled(isRead);
+                    toysBtn.setAlpha(isRead ? 1f : 0.5f);
                 }
 
             } catch (JSONException e) {
                 e.printStackTrace();
             }
         }
-
-        foodBtn.setEnabled(isFoodJoined);
-        clothesBtn.setEnabled(isClothesJoined);
-        toysBtn.setEnabled(isToysJoined);
-
-        foodBtn.setAlpha(isFoodJoined ? 1f : 0.5f);
-        clothesBtn.setAlpha(isClothesJoined ? 1f : 0.5f);
-        toysBtn.setAlpha(isToysJoined ? 1f : 0.5f);
     }
 
-    void updateIsJoined(int id, final int position) {
+    void updateIsJoined(int id, final int position, String message) {
         final String URL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";
         JSONObject jsonObject = new JSONObject();
 
         try {
             JSONObject group = groups.get(position);
             boolean newReadStatus = !group.getBoolean("read");
-
-            Log.d("PUT Request", "Sending data: " + jsonObject.toString());
+            group.put("read", newReadStatus);
 
             jsonObject.put("id", id);
-            jsonObject.put("read", newReadStatus);
+            jsonObject.put("read", !newReadStatus);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -281,11 +275,20 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
                     @Override
                     public void onResponse(JSONObject response) {
                         try {
-                            Log.d("PUT Response", response.toString()); // Log response
-
-                            // Update the local list based on response (optional)
+                            boolean newReadStatus = groups.get(position).getBoolean("read");
                             groups.get(position).put("read", !groups.get(position).getBoolean("read"));
+
                             adapter1.notifyDataSetChanged();
+                            updateButtonStates();
+
+                            String actionMessage;
+                            if (!newReadStatus) {
+                                actionMessage = "You joined: " + groups.get(position).getString("message");
+                            } else {
+                                actionMessage = "You left: " + groups.get(position).getString("message");
+                            }
+
+                            makePOSTrequest(actionMessage);
 
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -296,20 +299,9 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Log.e("PUT Error", error.toString());
-                        // Add user feedback (e.g., Toast)
                         Toast.makeText(GroupListActivity.this, "Failed to update status", Toast.LENGTH_SHORT).show();
                     }
-                }) {
-
-            @Override
-            public Map<String, String> getHeaders() {
-                Map<String, String> headers = new HashMap<>();
-                headers.put("Content-Type", "application/json");
-                // Optional: Add Authorization header if necessary
-                // headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                return headers;
-            }
-        };
+                });
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
@@ -331,8 +323,7 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
 
                     @Override
                     public void onResponse(JSONObject response) {
-                        Log.d("", response.toString());
-                        //msgResponce2.setText(response.toString());
+                        Log.d("POST Response", response.toString());
                     }
                 }, new Response.ErrorListener() {
 
