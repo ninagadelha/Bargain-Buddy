@@ -14,7 +14,6 @@ import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import com.android.volley.Request;
@@ -23,7 +22,6 @@ import com.android.volley.VolleyError;
 import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
-
 import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -62,24 +60,25 @@ class GroupListAdapter extends ArrayAdapter<JSONObject> {
                 convertView.setBackgroundColor(Color.TRANSPARENT);
             }
 
-            convertView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    try {
-                        boolean newReadStatus = !getGroups.getBoolean("read");
-                        getGroups.put("read", newReadStatus);
+//            convertView.setOnClickListener(new View.OnClickListener() {
+//                @Override
+//                public void onClick(View view) {
+//                    try {
+//                        boolean newReadStatus = !getGroups.getBoolean("read");
+//                        getGroups.put("read", newReadStatus);
+//
+//                        notifyDataSetChanged();
+//
+//                        if (context instanceof GroupListActivity) {
+//                            ((GroupListActivity) context).updateButtonStates();
+//                        }
+//
+//                    } catch (JSONException e) {
+//                        e.printStackTrace();
+//                    }
+//                }
+//            });
 
-                        notifyDataSetChanged();
-
-                        if (context instanceof GroupListActivity) {
-                            ((GroupListActivity) context).updateButtonStates();
-                        }
-
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                }
-            });
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -110,7 +109,7 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
         toysBtn = findViewById(R.id.joinToys);
         listView = findViewById(R.id.groupsList);
 
-        adapter1 = new GroupListAdapter(getApplicationContext(), groups);
+        adapter1 = new GroupListAdapter(GroupListActivity.this, groups);
         listView.setAdapter(adapter1);
 
         GET_groupsList(4); // Get groups for the user
@@ -119,10 +118,9 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
                 view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
-
-                JSONObject groupList = groups.get(position);
+                JSONObject groupsList = groups.get(position);
                 try {
-                    makePUTrequest(groupList.getInt("id"), position);
+                    updateIsJoined(groupsList.getInt("id"), position);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
@@ -136,6 +134,7 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
                 makePOSTrequest("You joined: Food Group");
 
                 String serverUrl = "ws://10.0.2.2:8080/chat/" + "you";
+
                 WebSocketManager2.getInstance().connectWebSocket(serverUrl);     //URL
                 WebSocketManager2.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);
                 Intent intent = new Intent(GroupListActivity.this, FoodChat.class);
@@ -259,44 +258,58 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
         toysBtn.setAlpha(isToysJoined ? 1f : 0.5f);
     }
 
-    private void makePUTrequest(int id, final int position) {
-        final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + id;
-        final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";
+    void updateIsJoined(int id, final int position) {
+        final String URL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";
+        JSONObject jsonObject = new JSONObject();
+
+        try {
+            JSONObject group = groups.get(position);
+            boolean newReadStatus = !group.getBoolean("read");
+
+            Log.d("PUT Request", "Sending data: " + jsonObject.toString());
+
+            jsonObject.put("id", id);
+            jsonObject.put("read", newReadStatus);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
 
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.PUT,
-                testURL,
-                null,
+                URL,
+                jsonObject,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Log.d("PUT Response", response.toString());
-
                         try {
-                            groups.get(position).put("read", true);
+                            Log.d("PUT Response", response.toString()); // Log response
+
+                            // Update the local list based on response (optional)
+                            groups.get(position).put("read", !groups.get(position).getBoolean("read"));
+                            adapter1.notifyDataSetChanged();
+
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
-                        adapter1.notifyDataSetChanged();
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Log.e("PUT Error", error.toString());
+                        // Add user feedback (e.g., Toast)
+                        Toast.makeText(GroupListActivity.this, "Failed to update status", Toast.LENGTH_SHORT).show();
                     }
                 }) {
+
             @Override
             public Map<String, String> getHeaders() {
                 Map<String, String> headers = new HashMap<>();
-                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
                 headers.put("Content-Type", "application/json");
+                // Optional: Add Authorization header if necessary
+                // headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
                 return headers;
-            }
-
-            @Override
-            protected Map<String, String> getParams() {
-                return new HashMap<>();
             }
         };
 
