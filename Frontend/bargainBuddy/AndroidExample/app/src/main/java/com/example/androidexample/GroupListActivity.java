@@ -20,6 +20,8 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
+
+import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -84,7 +86,7 @@ class GroupListAdapter extends ArrayAdapter<JSONObject> {
     }
 }
 
-public class GroupListActivity extends AppCompatActivity {
+public class GroupListActivity extends AppCompatActivity implements WebSocketListener {
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
 
     TextView homeBtn, foodBtn, clothesBtn, toysBtn;
@@ -127,6 +129,10 @@ public class GroupListActivity extends AppCompatActivity {
         foodBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                String serverUrl = "ws://10.0.2.2:8080/chat/" + "you";
+
+                WebSocketManager2.getInstance().connectWebSocket(serverUrl);     //URL
+                WebSocketManager2.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);
                 Intent intent = new Intent(GroupListActivity.this, FoodChat.class);
                 startActivity(intent);
             }
@@ -293,6 +299,18 @@ public class GroupListActivity extends AppCompatActivity {
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
+
+    @Override
+    public void onWebSocketMessage(String message) {}
+
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {}
+
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {}
+
+    @Override
+    public void onWebSocketError(Exception ex) {}
 }
 
 

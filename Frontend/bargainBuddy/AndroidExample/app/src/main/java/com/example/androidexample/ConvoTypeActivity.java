@@ -28,8 +28,8 @@ public class ConvoTypeActivity extends AppCompatActivity implements WebSocketLis
                 String serverUrl = "ws://10.0.2.2:8080/chat/" + "you";
                 //connection = URL + usernameEtx.getText().toString();
 
-                WebSocketManager.getInstance().connectWebSocket(serverUrl);     //URL
-                WebSocketManager.getInstance().setWebSocketListener((WebSocketListener) ConvoTypeActivity.this);
+                WebSocketManager1.getInstance().connectWebSocket(serverUrl);     //URL
+                WebSocketManager1.getInstance().setWebSocketListener((WebSocketListener) ConvoTypeActivity.this);
 
                 Intent intent = new Intent(ConvoTypeActivity.this, ws2Activity.class);
                 startActivity(intent);

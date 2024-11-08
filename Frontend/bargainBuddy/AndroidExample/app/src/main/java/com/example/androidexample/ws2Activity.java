@@ -55,7 +55,7 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
                 messageAdapter.notifyItemInserted(messageList.size() - 1);
                 messageRecyclerView.scrollToPosition(messageList.size() - 1);
                 try {
-                    WebSocketManager.getInstance().sendMessage(message);
+                    WebSocketManager1.getInstance().sendMessage(message);
                     msgEdt.setText("");
                 } catch (Exception e) {
                     Log.d("ExceptionSendMessage:", e.getMessage());
@@ -63,11 +63,11 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
             }
         });
 
-        WebSocketManager.getInstance().setWebSocketListener(ws2Activity.this);
+        WebSocketManager1.getInstance().setWebSocketListener(ws2Activity.this);
 
         sendBtn.setOnClickListener(v -> {
             try {
-                WebSocketManager.getInstance().sendMessage(msgEdt.getText().toString());
+                WebSocketManager1.getInstance().sendMessage(msgEdt.getText().toString());
                 msgEdt.setText("");
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage());
