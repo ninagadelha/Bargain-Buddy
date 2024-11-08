@@ -130,10 +130,8 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
         foodBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 makePOSTrequest("You joined: Food Group");
-
-                String serverUrl = "ws://10.0.2.2:8080/chat/" + "you";
+                String serverUrl = "ws://10.0.2.2:8080/chat/1/" + "nina";
 
                 WebSocketManager2.getInstance().connectWebSocket(serverUrl);     //URL
                 WebSocketManager2.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);

@@ -24,7 +24,7 @@ public class ConvoTypeActivity extends AppCompatActivity implements WebSocketLis
             @Override
             public void onClick(View view) {
 
-                String serverUrl = "ws://10.0.2.2:8080/chat/" + "you";
+                String serverUrl = "ws://10.0.2.2:8080/chat/2/" + "you";
                 //connection = URL + usernameEtx.getText().toString();
 
                 WebSocketManager1.getInstance().connectWebSocket(serverUrl);     //URL
