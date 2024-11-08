@@ -39,14 +39,13 @@ public class ChatRoom {
      * @JoinColumn defines the ownership of the foreign key i.e. the user table will have a field called laptop_id
      */
     @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "chatroom")
+    @JoinColumn(name = "messages")
     private List<Message> messages;
 
     public ChatRoom(User sender, User recipient) {
         this.sender = sender;
         this.recipient = recipient;
         this.messages = new ArrayList<>();
-        this.serverId = id;
     }
 
     public ChatRoom() {

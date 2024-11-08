@@ -15,7 +15,7 @@ import java.util.List;
 public interface ChatRoomRepository extends JpaRepository<ChatRoom, Long> {
     ChatRoom findById(int id);
 
-    List<ChatRoom> findChatRoomByUser(User sender);
+    List<ChatRoom> findChatRoomBySender(User user);
 
     @Transactional
     void deleteById(int id);
