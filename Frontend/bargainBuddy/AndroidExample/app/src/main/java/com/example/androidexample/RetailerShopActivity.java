@@ -214,7 +214,7 @@ public class RetailerShopActivity extends AppCompatActivity {
 
         private void sendPUTrequest(JSONObject product, String field, Object newValue, int position) {
             final String URL = URL_JSON_ARRAY + "notifications" + "?id=" + product.optInt("id");
-            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";  // Ensure this is the correct URL
+            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/put";
 
             JSONObject payload = new JSONObject();
             try {
@@ -264,7 +264,7 @@ public class RetailerShopActivity extends AppCompatActivity {
         }
 
         public void sendPOSTrequest(JSONObject newItem) {
-            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";  // Replace with your actual URL
+            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";
 
             JsonObjectRequest postRequest = new JsonObjectRequest(
                     Request.Method.POST,
@@ -300,8 +300,7 @@ public class RetailerShopActivity extends AppCompatActivity {
 
         private void makeDELETErequest(int itemId) {
             final String URL = URL_JSON_ARRAY + "notifications/" + itemId;  //change
-            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete";  // Actual URL
-
+            final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/delete";
             JsonObjectRequest deleteRequest = new JsonObjectRequest(
                     Request.Method.DELETE,
                     testURL,
