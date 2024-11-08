@@ -30,7 +30,7 @@ public class FoodChat extends AppCompatActivity implements WebSocketListener {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_ws2);
+        setContentView(R.layout.activity_foodchat);
 
         messageRecyclerView = findViewById(R.id.messageRecyclerView);
         msgEdt = findViewById(R.id.msgEdt);
@@ -58,7 +58,7 @@ public class FoodChat extends AppCompatActivity implements WebSocketListener {
                 messageAdapter.notifyItemInserted(messageList.size() - 1);
                 messageRecyclerView.scrollToPosition(messageList.size() - 1);
                 try {
-                    WebSocketManager.getInstance().sendMessage(message);
+                    WebSocketManager2.getInstance().sendMessage(message);
                     msgEdt.setText("");
                 } catch (Exception e) {
                     Log.d("ExceptionSendMessage:", e.getMessage());
@@ -66,11 +66,11 @@ public class FoodChat extends AppCompatActivity implements WebSocketListener {
             }
         });
 
-        WebSocketManager.getInstance().setWebSocketListener(FoodChat.this);
+        WebSocketManager2.getInstance().setWebSocketListener(FoodChat.this);
 
         sendBtn.setOnClickListener(v -> {
             try {
-                WebSocketManager.getInstance().sendMessage(msgEdt.getText().toString());
+                WebSocketManager2.getInstance().sendMessage(msgEdt.getText().toString());
                 msgEdt.setText("");
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage());
