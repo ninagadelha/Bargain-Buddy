@@ -7,7 +7,6 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import org.java_websocket.handshake.ServerHandshake;
 
-//saftey
 public class ConvoTypeActivity extends AppCompatActivity implements WebSocketListener {
 
     TextView msgFriends, joinGroup, homeBtn;
