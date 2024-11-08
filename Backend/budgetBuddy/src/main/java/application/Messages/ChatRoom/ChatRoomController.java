@@ -5,6 +5,7 @@ import java.util.List;
 import application.Messages.Message.Message;
 import application.Messages.Message.MessageRepository;
 import application.Users.User;
+import jakarta.websocket.server.PathParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -38,14 +39,14 @@ public class ChatRoomController {
     }
 
     @GetMapping(path = "/chat")
-    List<ChatRoom> getChatRooms(@RequestParam User sender){
-        return chatRoomRepository.findChatRoomByUser(sender);
+    List<ChatRoom> getChatRooms(@RequestParam User user){
+        return chatRoomRepository.findChatRoomBySender(user);
     }
 
     @PostMapping(path = "/saveMessage/{chatRoomId}")
     String createMessage(@RequestBody Message message, @PathVariable int chatRoomId){
         ChatRoom chatRoom = chatRoomRepository.findById(chatRoomId);
-        List<ChatRoom> chatRooms = chatRoomRepository.findChatRoomByUser(chatRoom.getRecipient());
+        List<ChatRoom> chatRooms = chatRoomRepository.findChatRoomBySender(chatRoom.getRecipient());
         ChatRoom otherPerson = null;
         for(ChatRoom room : chatRooms){
             if(room.getRecipient().equals(chatRoom.getSender())){
@@ -65,10 +66,14 @@ public class ChatRoomController {
     }
 
     @PostMapping(path = "/chats")
-    String createChatRoom(@RequestBody ChatRoom chatRoom){
-        if (chatRoom == null)
+    String createChatRoom(@RequestParam("sender") User sender, @RequestParam("recipient") User recipient){
+        if (sender == null || recipient == null)
             return failure;
+        ChatRoom chatRoom = new ChatRoom(sender, recipient);
         ChatRoom otherPerson = new ChatRoom(chatRoom.getRecipient(), chatRoom.getSender());
+        chatRoomRepository.save(chatRoom);
+        chatRoomRepository.save(otherPerson);
+        chatRoom.setServerId(chatRoom.getChatId());
         otherPerson.setServerId(chatRoom.getServerId());
         chatRoom.setAssociatedId(otherPerson.getChatId());
         otherPerson.setAssociatedId(chatRoom.getChatId());
