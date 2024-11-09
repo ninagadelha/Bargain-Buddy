@@ -22,7 +22,24 @@ function connect() {
     };
 }
 
-function send() {  // this is how to send messages
+function sendMessage() {  // this is how to send messages
     var content = document.getElementById("msg").value;
     ws.send(content);
+}
+
+
+function sendComment() {  // this is how to send messages
+    var content = document.getElementById("comment").value
+
+    const data = {
+        action: "comment",
+        postId: 1,
+        userId: 2,
+        comment: content
+    };
+    ws.send(data);
+}
+
+function likePost(){
+    //don't need content
 }
