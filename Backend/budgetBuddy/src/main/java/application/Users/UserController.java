@@ -33,7 +33,7 @@ public class UserController {
     @GetMapping(path = "users/login")
     //Getting username and checking the password with username given
 //    ResponseEntity<Map<String, String>>
-        User logIn(@RequestParam("username") String username, @RequestParam("password") String password){
+    User logIn(@RequestParam("username") String username, @RequestParam("password") String password){
         User user = userRepository.findByName(username);
         if(user == null){
             return null; //Returning null if user doesn't exist
@@ -42,12 +42,12 @@ public class UserController {
             user.setIsActive(true); //Setting active to true for being logged in
             userRepository.save(user); //Saving changes to database
             return user;
-//            return ResponseEntity.ok(Map.of("message", "success"));
+    //            return ResponseEntity.ok(Map.of("message", "success"));
         } else {
             return null; //Returning null if password doesn't match
-//            return ResponseEntity.ok(Map.of("message", "failure"));
+    //      return ResponseEntity.ok(Map.of("message", "failure"));
         }
-    }
+}
 
     @GetMapping(path = "users/login/string")
     String logInString(@RequestParam("username") String username, @RequestParam("password") String password){
