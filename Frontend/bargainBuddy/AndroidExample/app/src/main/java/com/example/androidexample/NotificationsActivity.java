@@ -227,7 +227,6 @@ public class NotificationsActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("PUT Response", response.toString());
-
                         try {
                             notifications.get(position).put("read", true);
                         } catch (JSONException e) {

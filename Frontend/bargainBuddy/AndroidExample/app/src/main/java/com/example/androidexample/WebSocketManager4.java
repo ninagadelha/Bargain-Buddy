@@ -14,13 +14,13 @@ import java.net.URI;
  * This instance ensures that there is only one WebSocketManager throughout
  * the application's lifecycle, allowing for centralized WebSocket handling.
  */
-public class WebSocketManager {
+public class WebSocketManager4 {
 
-    private static WebSocketManager instance;
+    private static WebSocketManager4 instance;
     private MyWebSocketClient webSocketClient;
     private WebSocketListener webSocketListener;
 
-    private WebSocketManager() {}
+    private WebSocketManager4() {}
 
     /**
      * Retrieves a synchronized instance of the WebSocketManager, ensuring that
@@ -29,9 +29,9 @@ public class WebSocketManager {
      *
      * @return A synchronized instance of WebSocketManager.
      */
-    public static synchronized WebSocketManager getInstance() {
+    public static synchronized WebSocketManager4 getInstance() {
         if (instance == null) {
-            instance = new WebSocketManager();
+            instance = new WebSocketManager4();
         }
         return instance;
     }
