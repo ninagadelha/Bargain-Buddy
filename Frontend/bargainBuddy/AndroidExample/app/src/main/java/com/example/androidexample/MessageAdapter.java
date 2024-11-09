@@ -31,7 +31,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         String message = messageList.get(position);
         holder.messageText.setText(message);
 
-        if (isSentMessage(message) || isSentMessage1(message)) {
+        if (isSentMessage(message) || isSentMessage1(message) || isSentMessage4(message)) {
             holder.messageText.setBackgroundResource(R.drawable.sent_message_background);
             holder.messageText.setGravity(Gravity.RIGHT);
         } else if(isSentMessage2(message) || isSentMessage3(message)) {
@@ -65,12 +65,15 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         return message.startsWith("nina:");
     }
 
-
     private boolean isSentMessage2(String message) {
         return message.startsWith("*");
     }
 
     private boolean isSentMessage3(String message) {
         return message.startsWith("User:");
+    }
+
+    private boolean isSentMessage4(String message) {
+        return message.startsWith("you:");
     }
 }
