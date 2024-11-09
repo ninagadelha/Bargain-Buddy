@@ -100,15 +100,6 @@ public class PostSocket {
 //		String action = jsonMessage.getString("action");
 //
 //		switch(action) {
-//			case "create":
-//				createPost(jsonMessage.getJSONObject("post"));
-//				break;
-//			case "update":
-//				updatePost(jsonMessage.getJSONObject("post"));
-//				break;
-//			case "delete":
-//				deletePost(jsonMessage.getInt("postId"));
-//				break;
 //			case "like":
 //				onLike();
 //			case "comment":
@@ -119,107 +110,60 @@ public class PostSocket {
     }
     //potentially check for header through the message
 
-    //TODO: check if user post valid here
-    //List<Friend> friendList = friendsRepo.findAllById(authorId);
-    //Traverse through the friends list and add post to their feed
-    int post = -1;
-//		try{
-//			post = postService.createPost(file, caption, authorId, retailerId);
-//		}
-//		catch(Exception e){
-//			logger.info(e.toString());
-//		}
-//		if (post != -1){
-//			for (Friend friend : friendList) {
-//				if (friend.isActive()){
-//					sendMessageToPArticularUser(friend.getUsername(), post);
-//				}
-//				else {
-//					FeedPost feedPost = new FeedPost(postRepo.findById(post), friend.getId());
-//					feedRepo.save(feedPost);
-//				}
-//			}
-//		}
-//		else{
-//			logger.info("Failed to post.");
-//		}
-//		broadcast("postId: "+ post);
 
-    //Post is saved to db by service class
+
+	@OnClose
+	public void onClose(Session session) throws IOException {
+		logger.info("Entered into Close");
+
+    // remove the user connection information
+		String username = sessionUsernameMap.get(session);
+		sessionUsernameMap.remove(session);
+		usernameSessionMap.remove(username);
+		//no need for close to do anything besides killing connection.
+	}
+
+
+	@OnError
+	public void onError(Session session, Throwable throwable) {
+		// Do error handling here
+		logger.info("Entered into Error");
+		throwable.printStackTrace();
+	}
+
+
+	private void sendPostToParticularUser(String username, int postId) {
+		try {
+			PostDTO dto = postService.getPostById(postId);
+			usernameSessionMap.get(username).getBasicRemote().sendText(dto.toString());
+		}
+    	catch (IOException e) {
+			logger.info("Exception: " + e.getMessage().toString());
+			e.printStackTrace();
+		}
 }
 
+	private void broadcast(String message) {
+		sessionUsernameMap.forEach((session, username) -> {
+			try {
+				session.getBasicRemote().sendText(message);
+			}
+      	catch (IOException e) {
+				logger.info("Exception: " + e.getMessage().toString());
+				e.printStackTrace();
+			}
 
-//	@OnClose
-//	public void onClose(Session session) throws IOException {
-//		logger.info("Entered into Close");
-//
-//    // remove the user connection information
-//		String username = sessionUsernameMap.get(session);
-//		sessionUsernameMap.remove(session);
-//		usernameSessionMap.remove(username);
-//		//no need for close to do anything besides killing connection.
-//	}
-//
-//
-//	@OnError
-//	public void onError(Session session, Throwable throwable) {
-//		// Do error handling here
-//		logger.info("Entered into Error");
-//		throwable.printStackTrace();
-//	}
-//
-//
-//	private void sendPostToParticularUser(String username, int postId) {
-//		try {
-//			PostDTO dto = postService.getPostById(postId);
-//			usernameSessionMap.get(username).getBasicRemote().sendText(dto.toString());
-//		}
-//    	catch (IOException e) {
-//			logger.info("Exception: " + e.getMessage().toString());
-//			e.printStackTrace();
-//		}
-//}
+		});
 
+	}
 
-//	private void broadcast(String message) {
-//		sessionUsernameMap.forEach((session, username) -> {
-//			try {
-//				session.getBasicRemote().sendText(message);
-//			}
-//      	catch (IOException e) {
-//				logger.info("Exception: " + e.getMessage().toString());
-//				e.printStackTrace();
-//			}
-//
-//		});
-//
-//	}
-//
-//
-//	//returns a users feed while removing said feed posts from the feed repository
-//	private String getFeed(int userId){
-//		List<Post> feed = feedRepo.findAllPostsByUserId(userId);
-//		//May need to change this to string implementation
-//		List<PostDTO> postList = new ArrayList<>();
-//		// convert the feed to a string
-//		if(feed != null && !feed.isEmpty()) {
-//			for (Post post : feed) {
-//				PostDTO postData = postService.getPostById(post.getId());
-//				postList.add(postData);
-//				feedRepo.deleteByPostId(post.getId());
-//			}
-//		}
-//		return postList.toString();
-//	}
-//
-//
-//	//TODO: implement onLike and onComment
-//	private String onLike(){
-//
-//	}
-//
-//	private String onComment(){
-//
-//	}
+	//TODO: implement onLike and onComment
+	private String onLike(){
+
+	}
+
+	private String onComment(){
+
+    }
 
 
