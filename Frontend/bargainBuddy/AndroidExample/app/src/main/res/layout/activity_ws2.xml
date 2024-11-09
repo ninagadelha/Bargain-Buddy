@@ -19,22 +19,27 @@
     <TextView
         android:id="@+id/tx2"
         android:layout_below="@id/returnHome"
-        android:layout_marginVertical="20dp"
+        android:layout_marginVertical="10dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="5dp"
         android:textColor="@android:color/black"
-        android:textSize="20sp"
+        android:textSize="18sp"
+        android:text="MESSAGES APPEAR BELOW"
+        android:textStyle="bold"
+        android:textAlignment="center"
         android:background="@color/PrimaryVarient"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/messageRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_below="@id/tx2"
         android:layout_above="@id/messageInputLayout"
-        android:paddingBottom="8dp"
-        android:clipToPadding="false"/>
+        android:layout_below="@id/tx2"
+        android:layout_marginTop="-15dp"
+        android:layout_marginBottom="36dp"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp" />
 
     <LinearLayout
         android:id="@+id/messageInputLayout"

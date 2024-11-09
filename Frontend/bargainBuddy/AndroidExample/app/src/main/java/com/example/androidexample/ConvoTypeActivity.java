@@ -7,7 +7,6 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import org.java_websocket.handshake.ServerHandshake;
 
-//saftey
 public class ConvoTypeActivity extends AppCompatActivity implements WebSocketListener {
 
     TextView msgFriends, joinGroup, homeBtn;
@@ -24,17 +23,13 @@ public class ConvoTypeActivity extends AppCompatActivity implements WebSocketLis
         msgFriends.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-//                Intent intent = new Intent(ConvoTypeActivity.this, ws1Activity.class);
-//                startActivity(intent);
 
-                String serverUrl = "ws://10.0.2.2:8080/chat/" + "nina";
-                //connection = URL + usernameEtx.getText().toString();
+                String serverUrl = "ws://10.0.2.2:8080/chat/2/" + "you";
+                //String serverUrl = "ws://coms-3090-027.class.las.iastate.edu:8080/chatRoom/" + "1";
 
-                // Establish WebSocket connection and set listener
-                WebSocketManager.getInstance().connectWebSocket(serverUrl);     //URL
-                WebSocketManager.getInstance().setWebSocketListener((WebSocketListener) ConvoTypeActivity.this);
+                WebSocketManager1.getInstance().connectWebSocket(serverUrl);     //URL
+                WebSocketManager1.getInstance().setWebSocketListener((WebSocketListener) ConvoTypeActivity.this);
 
-                // got to chat activity
                 Intent intent = new Intent(ConvoTypeActivity.this, ws2Activity.class);
                 startActivity(intent);
             }

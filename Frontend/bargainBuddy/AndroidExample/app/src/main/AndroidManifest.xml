@@ -69,6 +69,15 @@
             android:name=".RetailerShopActivity"
             android:exported="false"/>
         <activity
+            android:name=".FoodChat"
+            android:exported="false"/>
+        <activity
+            android:name=".ClothesChat"
+            android:exported="false"/>
+        <activity
+            android:name=".ToysChat"
+            android:exported="false"/>
+        <activity
             android:name=".MainPageActivity"
             android:exported="true">
 
