@@ -131,7 +131,8 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
         foodBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String serverUrl = "ws://10.0.2.2:8080/chat/1/" + "nina";
+                //String serverUrl = "ws://10.0.2.2:8080/chat/1/" + "nina";
+                String serverUrl = "ws://coms-3090-027.class.las.iastate.edu:8080/groupChat/1/nina";
 
                 WebSocketManager2.getInstance().connectWebSocket(serverUrl);     //URL
                 WebSocketManager2.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);
@@ -143,7 +144,11 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
         clothesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(GroupListActivity.this, MainPageActivity.class);
+                String serverUrl = "ws://coms-3090-027.class.las.iastate.edu:8080/groupChat/4/nina";
+
+                WebSocketManager3.getInstance().connectWebSocket(serverUrl);     //URL
+                WebSocketManager3.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);
+                Intent intent = new Intent(GroupListActivity.this, ClothesChat.class);
                 startActivity(intent);
             }
         });
@@ -151,7 +156,11 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
         toysBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(GroupListActivity.this, MainPageActivity.class);
+                String serverUrl = "ws://coms-3090-027.class.las.iastate.edu:8080/groupChat/5/nina";
+
+                WebSocketManager4.getInstance().connectWebSocket(serverUrl);     //URL
+                WebSocketManager4.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);
+                Intent intent = new Intent(GroupListActivity.this, ClothesChat.class);
                 startActivity(intent);
             }
         });
