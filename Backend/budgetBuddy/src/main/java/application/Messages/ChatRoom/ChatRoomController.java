@@ -43,6 +43,11 @@ public class ChatRoomController {
         return chatRoomRepository.findChatRoomBySender(user);
     }
 
+    @GetMapping(path = "/groupChats")
+    List<ChatRoom> getAllGroupChatRooms(){
+        return chatRoomRepository.findByIsGroupChat(true);
+    }
+
     @PostMapping(path = "/saveMessage/{chatRoomId}")
     String createMessage(@RequestBody Message message, @PathVariable int chatRoomId){
         ChatRoom chatRoom = chatRoomRepository.findById(chatRoomId);
@@ -79,6 +84,13 @@ public class ChatRoomController {
         otherPerson.setAssociatedId(chatRoom.getChatId());
         chatRoomRepository.save(chatRoom);
         chatRoomRepository.save(otherPerson);
+        return success;
+    }
+
+    @PostMapping(path = "/groupChat")
+    String createChatRoom(@RequestParam("groupName") String name){
+        ChatRoom chatRoom = new ChatRoom(name);
+        chatRoomRepository.save(chatRoom);
         return success;
     }
 
