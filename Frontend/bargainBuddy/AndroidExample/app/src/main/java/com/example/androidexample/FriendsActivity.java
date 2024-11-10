@@ -1,5 +1,6 @@
 package com.example.androidexample;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -28,18 +29,18 @@ import java.util.Map;
 public class FriendsActivity extends AppCompatActivity {
 
     EditText userName, userPassword;
-    TextView signinBtn, signupBtn, homeBtn, following;
+    TextView signinBtn, signupBtn, homeBtn, following, addFriends;
     String username, password;
     boolean isNULL;
 
     //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
-    private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
+    private static final String URL_GET_FRIENDS = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/";
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.friend_request);
+        setContentView(R.layout.friends_request);
 
         isNULL = true;
 
@@ -47,26 +48,12 @@ public class FriendsActivity extends AppCompatActivity {
         userPassword = findViewById(R.id.passwordtext);
         signinBtn = findViewById(R.id.login);
         signupBtn = findViewById(R.id.signup);*/
-        following = findViewById(R.id.viewFriendList);
-        homeBtn = findViewById(R.id.returnHomeBTN);
-        following.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        //following = findViewById(R.id.viewFriendList);
+        homeBtn = findViewById(R.id.returnHome);
+        addFriends = findViewById(R.id.addFriend);
 
 
 
-
-
-            }
-        });
-
-        signupBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(FriendsActivity.this, NewUserActivity.class);
-                startActivity(intent);
-            }
-        });
 
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -78,12 +65,7 @@ public class FriendsActivity extends AppCompatActivity {
 
     }
 
-    private void SignIn() {
-        Toast.makeText(getApplicationContext(), "Signing in", Toast.LENGTH_LONG).show();
-        Intent intent = new Intent(FriendsActivity.this, OptionsActivity.class);
-        startActivity(intent);
-    }
-
+}
 
 
    /* private void makeJsonObjReq() {
@@ -141,8 +123,8 @@ public class FriendsActivity extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 */
-    private void makeJsonObjReq(String name, String pass) {
-        final String URL = URL_GET_LOGIN + "?username=" + name + "&password=" + pass;
+    /*private void makeJsonObjReq(String name, String pass) {
+        final String URL = URL_GET_FRIENDS + "?username=" + name + "&password=" + pass;
         Toast.makeText(getApplicationContext(), URL, Toast.LENGTH_LONG).show();
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
@@ -171,12 +153,12 @@ public class FriendsActivity extends AppCompatActivity {
                                 Toast.makeText(getApplicationContext(), "Correct", Toast.LENGTH_LONG).show();
                                 SignIn();
                             }
-                            /* String passphrase = response.getString("password");
-                            msgResponse.setText(username );*/
+                            *//* String passphrase = response.getString("password");
+                            msgResponse.setText(username );*//*
                             // Populate text views with the parsed data
-                            /*tvName.setText(name);
+                            *//*tvName.setText(name);
                             tvEmail.setText(email);
-                            tvPhone.setText(phone);*/
+                            tvPhone.setText(phone);*//*
 
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -211,6 +193,7 @@ public class FriendsActivity extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
       // Toast.makeText(getApplicationContext(), "blah ", Toast.LENGTH_LONG).show();
     }
+*/
 
 
 
@@ -220,7 +203,6 @@ public class FriendsActivity extends AppCompatActivity {
 
 
 
-}
 
 
 
