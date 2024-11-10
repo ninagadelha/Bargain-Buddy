@@ -17,5 +17,6 @@ public interface RetailerRepository extends JpaRepository<RetailerItem, Long> {
     @Transactional
     void deleteItemById(int id);
 
+    @Transactional
     void deleteAllByUserId(int userId);
 }
