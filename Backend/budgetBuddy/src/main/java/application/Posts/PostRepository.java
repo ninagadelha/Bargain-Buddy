@@ -13,7 +13,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     List<Post> findAllByAuthorId(int id);
 
     @Query("SELECT p.author FROM Post p WHERE p.id = :postId")
-    User findAuthorByPostId(int postID);
+    User findAuthorByPostId(int postId);
 
     List<Post> findAllByCaption(String caption);
 

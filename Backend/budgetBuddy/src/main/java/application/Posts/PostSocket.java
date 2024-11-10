@@ -27,7 +27,7 @@ import org.json.JSONObject;
 
 
 @Component    // this is needed for this to be an endpoint to springboot
-@ServerEndpoint(value = "/post/interactions")  // this is Websocket url
+@ServerEndpoint(value = "/post/{username}")  // this is Websocket url
 public class PostSocket {
 
 
@@ -65,11 +65,11 @@ public class PostSocket {
 
     //onOpen sends the connecting user the feed queue
     @OnOpen
-    public void onOpen(Session session, @PathParam("username") String username, @PathParam("password") String password)
+    public void onOpen(Session session, @PathParam("username") String username)
             throws IOException {
 
         logger.info("Entered into Open");
-
+        logger.info(username);
         // store connecting user information
         //stores in double direction who has connected
         sessionUsernameMap.put(session, username);
@@ -153,6 +153,7 @@ public class PostSocket {
 
         Post post = postRepo.findById(postId);
         post.setLikes(post.getLikes() + 1);
+        postRepo.save(post);
         User poster = postRepo.findAuthorByPostId(postId);
         String usernameOfPoster = poster.getName();
         String usernameOfLiker = userRepo.findById(userId).getName();
@@ -186,11 +187,12 @@ public class PostSocket {
             sendMessageToParticularUser(usernameOfPoster, message);
         }
 
+        //Give new comment to all online friends
         List<User> friends = friendRepo.findAllByUserId(poster.getId());
         JSONObject jsonObj = new JSONObject();
         jsonObj.append("postId", postId);
         jsonObj.append("commenter", usernameOfCommenter);
-        jsonObj.append("comment", post.getLikes());
+        jsonObj.append("comment", comm);
         String message = jsonObj.toString();
         for (User friend : friends) {
             if (usernameSessionMap.containsKey(friend.getName())){
