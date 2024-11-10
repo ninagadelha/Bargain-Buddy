@@ -1,10 +1,12 @@
 package application.Friends;
 
+import application.Users.UserRepository;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
 import application.Users.User;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  *
@@ -17,12 +19,19 @@ public class Friends {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private int userId;
-    private int friendId;
 
-    public Friends(int userId , int friendId) {
-        this.userId = userId;
-        this.friendId = friendId;
+    @ManyToOne
+    @JoinColumn(name = "userId_id")
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "friendId_id")
+    private User friend;
+
+
+    public Friends(User user , User friend) {
+        this.user = user;
+        this.friend = friend;
     }
 
     public Friends() {
@@ -36,19 +45,19 @@ public class Friends {
         this.id = id;
     }
 
-    public int getUserId() {
-        return userId;
+    public User getUser() {
+        return this.user;
     }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
 
-    public int getFriendId() {
-        return friendId;
+    public User getFriend() {
+        return friend;
     }
 
-    public void setFriendId(int friendId) {
-        this.friendId = friendId;
+    public void setFriend(User friend) {
+        this.friend = friend;
     }
 }

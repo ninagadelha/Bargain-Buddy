@@ -1,0 +1,44 @@
+<html>
+
+<head>
+  <title>Post</title>
+</head>
+
+<body>
+  <table style="width: 100%">
+    <tr>
+      <td>
+        <input type="text" id="wspostserver"
+	style = "width: 15rem;"
+        placeholder="ws://coms-3090-027.class.las.iastate.edu:8080/post/"
+	value ="ws://coms-3090-027.class.las.iastate.edu:8080/post/"
+/>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <input type="text" id="username" style="width: 100%" placeholder="username" />
+        <button type="button" onclick="connectPost();">Connect</button>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <textarea readonly="true" rows="10" cols="80" id="log"></textarea>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <input type="text" size="51" id="comment" placeholder="What's on your mind..." />
+        <button type="button" onclick="sendComment();">Comment</button>
+      </td>
+    </tr>
+  <tr>
+      <td>
+          <button type="button" onclick="likePost();">Like</button>
+      </td>
+  </tr>>
+  </table>
+</body>
+<script src="websocket.js"></script>
+
+</html>

@@ -1,5 +1,6 @@
 package application.Posts;
 
+import java.io.File;
 import java.sql.Blob;
 import jakarta.persistence.*;
 import application.Users.*;

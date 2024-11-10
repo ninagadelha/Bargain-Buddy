@@ -14,10 +14,16 @@ public interface FeedRepository extends JpaRepository<FeedPost, Long>
 {
     //Returns feed (list of post ids) for specific user by finding all feed objects marked for said user
     @Query("SELECT fp.post FROM FeedPost fp WHERE fp.recipient.id = :userId")
-    List<Post> findPostsByUserId(int userId);
+    List<Post> findAllPostsByRecipientId(int userId);
+
+    List<FeedPost> findAllFeedPostByPostId(int postId);
+
+//    @Transactional
+//    void deleteAllByUserId(int userId);
 
     @Transactional
-    void deleteAllByUserId(int userId);
+    void deleteByPostId(int postId);
 
+    @Transactional
     void deleteAllByPostId(int postId);
 }

@@ -1,12 +1,15 @@
-package application.Wishlist.Wishlists;
+package application.Collection.List.WishList;
 
-import application.Wishlist.Items.Items;
-import application.Wishlist.Items.ItemsRepository;
+import application.Collection.Items.Item;
+import application.Collection.Items.ItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
+//deleting item from items is akin to deleting the item from the wishlist ex: wishlist <- item
+//Code may not be completely decoupled post-transfer
 @RestController
 public class WishlistController {
 
@@ -15,8 +18,9 @@ public class WishlistController {
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
+
     @Autowired
-    private ItemsRepository itemsRepository;
+    private ItemRepository itemsRepository;
 
     @GetMapping(path = "/wishlist")
     Wishlist getWishlist(@RequestParam int userId) {
@@ -31,6 +35,20 @@ public class WishlistController {
     @GetMapping(path = "/wishlist/{id}")
     Wishlist getWishlistById(@PathVariable int id) {
         return wishlistRepository.findById(id);
+    }
+
+    @PostMapping(path = "/wishlist/add")
+    String addItem(@RequestBody Item item){
+        if(item == null)
+            return failure;
+        itemsRepository.save(item);
+        Wishlist wishlist = wishlistRepository.findByUserId(item.getUserId()).get(0);
+        if(wishlist == null)
+            return failure;
+        int total = wishlist.getTotal() + item.getPrice();
+        wishlist.setTotal(total);
+        wishlistRepository.save(wishlist);
+        return success;
     }
 
     @PostMapping(path = "/wishlist")
@@ -51,14 +69,31 @@ public class WishlistController {
         return wishlistRepository.findById(id);
     }
 
+
+    @DeleteMapping(path = "/wishlists/delete/{id}")
+    String deleteItem(@PathVariable int id){
+        Item item = itemsRepository.findById(id);
+        if(item == null)
+            return failure;
+        Wishlist wishlist = wishlistRepository.findByUserId(item.getUserId()).get(0);
+        if(wishlist == null)
+            return failure;
+        int total = wishlist.getTotal() - item.getPrice();
+        wishlist.setTotal(total);
+        wishlistRepository.save(wishlist);
+        itemsRepository.deleteById(id);
+        return success;
+    }
+
     @DeleteMapping(path = "/wishlist/{id}")
     String deleteWishlist(@PathVariable int id) {
         Wishlist wishlist = wishlistRepository.findById(id);
-        List<Items> items = itemsRepository.findByUserId(wishlist.getUserId());
-        for(Items item : items) {
+        List<Item> items = itemsRepository.findByUserId(wishlist.getUserId());
+        for(Item item : items) {
             itemsRepository.deleteById(item.getId());
         }
         wishlistRepository.deleteById(id);
         return success;
     }
+
 }

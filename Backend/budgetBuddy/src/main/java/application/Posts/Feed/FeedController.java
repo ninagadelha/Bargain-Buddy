@@ -18,16 +18,22 @@ public class FeedController {
     @Autowired
     private PostService postService;
 
+    @GetMapping(path = "/getFeedPosts")
+    List<FeedPost> getFeed(){
+        return feedRepository.findAll();
+    }
 
     //Really the only thing that user needs is their feed refreshed, all other actions occur through Post.
     @GetMapping(path = "/getFeed")
     List<PostDTO> getFeed(@RequestParam("userId") int userId){
-        List<Post> feed = feedRepository.findPostsByUserId(userId);
+        List<Post> feed = feedRepository.findAllPostsByRecipientId(userId);
         //May need to change this to string implementation
         List<PostDTO> postList = new ArrayList<>();
         // convert the feed to a string
         if(feed != null && !feed.isEmpty()) {
             for (Post post : feed) {
+                //Remove post from feed database
+                feedRepository.deleteByPostId(post.getId());
                 PostDTO postData = postService.getPostById(post.getId());
                 postList.add(postData);
             }

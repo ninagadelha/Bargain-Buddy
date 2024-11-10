@@ -104,7 +104,7 @@ public class PostService {
                     post.setImagePath(path);
                 }
                 postRepository.save(post);
-                return post.getId();
+                return post.getAuthor().getId();
             }
             return -1;
         }
@@ -137,7 +137,7 @@ public class PostService {
                 if (prevPath != null && prevPath.compareTo("") != 0 ) {
                     S3Service.deleteFile(bucket, prevPath);
                 }
-                return "Updated Image successfully";
+                return currPath;
             }
             catch (Exception e) {
                 return "Updated Image failed";
@@ -149,7 +149,7 @@ public class PostService {
             if (post != null) {
                 post.setCaption(caption);
                 postRepository.save(post);
-                return "Updated Caption Successfully";
+                return "New Caption: " + caption;
             }
             else{
                 return "Could not find post";
