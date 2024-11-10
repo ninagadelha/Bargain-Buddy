@@ -40,9 +40,6 @@ public class RetailerItem{
         this.stock = count;
     }
 
-<<<<<<< Updated upstream
-
-=======
     public void setId(int id) {
         this.id = id;
     }
@@ -66,5 +63,4 @@ public class RetailerItem{
     public String getCategory() { return category; }
 
     public void setCategory(String category) { this.category = category; }
->>>>>>> Stashed changes
 }
