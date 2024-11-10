@@ -83,6 +83,7 @@ class Main {
             wish2.setTotal(total);
             wishlistRepository.save(wish2);
 
+<<<<<<< Updated upstream
             friendsRepository.save(testUser2.addFriend(testUser1));
             friendsRepository.save(testUser2.addFriend(user2));
             friendsRepository.save(testUser2.addFriend(user3));
@@ -102,6 +103,23 @@ class Main {
             notificationsRepository.save(noti.addNotification(2));
             notificationsRepository.save(noti.addNotification(2));
             notificationsRepository.save(noti.addNotification(2));
+=======
+            //0 for friend request, 1 for new message, 2 for likes, 3 for post
+//            Notifications noti = new Notifications(testUser2.getId());
+//            notificationsRepository.save(noti.addNotification(0));
+//            notificationsRepository.save(noti.addNotification(1));
+//            notificationsRepository.save(noti.addNotification(2));
+//            notificationsRepository.save(noti.addNotification(3));
+//            notificationsRepository.save(noti.addNotification(4));
+//            notificationsRepository.save(noti.addNotification(1));
+//            notificationsRepository.save(noti.addNotification(2));
+//
+//            noti = new Notifications(testUser1.getId());
+//            notificationsRepository.save(noti.addNotification(0));
+//            notificationsRepository.save(noti.addNotification(2));
+//            notificationsRepository.save(noti.addNotification(2));
+//            notificationsRepository.save(noti.addNotification(2));
+>>>>>>> Stashed changes
         };
       }
 
