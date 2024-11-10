@@ -27,8 +27,6 @@ public class FeedPost {
         this.recipient = user;
     }
 
-
-
     public Post getPost() {
         return post;
     }

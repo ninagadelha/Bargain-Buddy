@@ -104,7 +104,7 @@ public class PostService {
                     post.setImagePath(path);
                 }
                 postRepository.save(post);
-                return post.getAuthor().getId();
+                return post.getId();
             }
             return -1;
         }

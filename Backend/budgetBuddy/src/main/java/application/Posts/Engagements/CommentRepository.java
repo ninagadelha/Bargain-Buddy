@@ -18,5 +18,6 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
     @Transactional
     void deleteById(int commentId);
 
+    @Transactional
     void deleteAllByPostId(int postId);
 }
