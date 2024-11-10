@@ -125,7 +125,7 @@ public class User {
         this.email = email;
     }
 
-    public Friends addFriend(User friend) {
-        return new Friends(this.getId(), friend.getId());
-    }
+//    public Friends addFriend(User friend) {
+//        return new Friends(this.getId(), friend.getId());
+//    }
 }

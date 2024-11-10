@@ -87,9 +87,9 @@ class Main {
             wish2.setTotal(total);
             wishlistRepository.save(wish2);
 
-            friendsRepository.save(testUser2.addFriend(testUser1));
-            friendsRepository.save(testUser2.addFriend(user2));
-            friendsRepository.save(testUser2.addFriend(user3));
+//            friendsRepository.save(testUser2.addFriend(testUser1));
+//            friendsRepository.save(testUser2.addFriend(user2));
+//            friendsRepository.save(testUser2.addFriend(user3));
 //
 //            //0 for friend request, 1 for new message, 2 for likes, 3 for post
 //            Notifications noti = new Notifications(testUser2.getId());

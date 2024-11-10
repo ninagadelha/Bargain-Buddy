@@ -14,5 +14,4 @@ public class RetailerItem extends Item{
         this.stock = count;
     }
 
-
 }
