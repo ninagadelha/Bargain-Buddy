@@ -1,7 +1,6 @@
 package application.Users;
 
 import application.Friends.Friends;
-import application.Messages.Message.Message;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
