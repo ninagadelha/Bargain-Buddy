@@ -1,6 +1,8 @@
 package application.Posts;
 import application.Friends.Friends;
 import application.Friends.FriendsRepository;
+import application.Posts.Engagements.Comment;
+import application.Posts.Engagements.CommentRepository;
 import application.Posts.Feed.FeedController;
 import application.Posts.Feed.FeedPost;
 import application.Posts.Feed.FeedRepository;
@@ -27,6 +29,8 @@ public class PostController {
     private FriendsRepository friendsRepository;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private CommentRepository commentRepository;
 
     //What's nice about this is you only need one request to obtain all information on a post object
     //Alternatively, methods with raw binaries and multipart required or more than one required
@@ -87,6 +91,7 @@ public class PostController {
     @DeleteMapping(path = "/post/delete")
     String deletePost(@RequestParam("postId") int postId){
         //Will remove the post from all other users feeds
+        commentRepository.deleteAllByPostId(postId);
         feedRepository.deleteAllByPostId(postId);
         return postService.deletePost(postId);
     }

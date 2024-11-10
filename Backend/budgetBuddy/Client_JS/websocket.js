@@ -26,8 +26,6 @@ function connectMessage() {
 function connectPost() {
     var username = document.getElementById("username").value;
     var wsserver = document.getElementById("wspostserver").value;
-    var log = document.getElementById("log");
-    log.innerHTML += "Username: " + username + "wsserver: " + wsserver + "\n"; // Debugging username
 
     var url = wsserver + username;
     //var url = "ws://echo.websocket.org";
