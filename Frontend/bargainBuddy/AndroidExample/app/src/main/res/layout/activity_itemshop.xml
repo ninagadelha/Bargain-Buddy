@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:layout_width="match_parent"
     android:padding="10dp"
-    android:background="@color/PrimaryVarient"
+    android:background="@color/R_PrimaryVarient"
     tools:context=".MainPageActivity"
     android:orientation="vertical">
 
@@ -35,27 +35,28 @@
 
     <ListView
         android:id="@+id/listview1"
-        android:layout_width="match_parent"
+        android:layout_width="350dp"
         android:layout_height="500dp"
-        android:layout_below="@id/header1" />
+        android:layout_below="@id/header1"
+        android:background="@color/R_PrimaryVarient"
+        android:layout_marginTop="-10dp">
 
+    </ListView>
 
 <!--    <ImageView-->
-<!--        android:id="@+id/upWlist"-->
-<!--        android:layout_width="40dp"-->
-<!--        android:layout_height="40dp"-->
-<!--        android:layout_toRightOf="@id/listName"-->
+<!--        android:id="@+id/INCRstock"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
 <!--        android:layout_marginLeft="7sp"-->
-<!--        android:layout_centerVertical="true"-->
-<!--        android:src="@drawable/updatelist"-->
-<!--        />-->
+<!--        android:src="@drawable/incrstock" />-->
+
 
     <TextView
         android:id="@+id/getItemStock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginVertical="750dp"
-        android:background="@drawable/button_background"
+        android:background="@drawable/r_button_background"
         android:gravity="center"
         android:padding="5dp"
         android:text="View Updated Wishlist"
@@ -67,7 +68,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginVertical="800dp"
-        android:background="@drawable/button_background"
+        android:background="@drawable/r_button_background"
         android:gravity="center"
         android:padding="5dp"
         android:text="Return to Homepage"

@@ -21,12 +21,14 @@ public class Message {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String message;
-    private int userId;
+    private int senderId;
+    private int receiverId;
     private String date;
     private String time;
 
-    public Message(int userId, String message, String date, String time) {
-        this.userId = userId;
+    public Message(int senderId, int receiverId, String message, String date, String time) {
+        this.senderId = senderId;
+        this.receiverId = receiverId;
         this.message = message;
         this.date = date;
         this.time = time;
@@ -34,6 +36,10 @@ public class Message {
 
     public Message() {
 
+    }
+
+    public Message flipSenderReceiver(Message message) {
+        return new Message(message.getReceiverId(), message.getSenderId(), message.getMessage(), message.getDate(), message.getTime());
     }
 
     public int getId() {
@@ -52,12 +58,20 @@ public class Message {
         this.message = message;
     }
 
-    public int getUserId() {
-        return userId;
+    public int getSenderId() {
+        return senderId;
     }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
+    public void setSenderId(int senderId) {
+        this.senderId = senderId;
+    }
+
+    public int getReceiverId() {
+        return receiverId;
+    }
+
+    public void setReceiverId(int receiverId) {
+        this.receiverId = receiverId;
     }
 
     public String getDate() {

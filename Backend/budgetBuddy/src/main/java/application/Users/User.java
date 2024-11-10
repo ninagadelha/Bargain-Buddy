@@ -1,6 +1,11 @@
 package application.Users;
 
+import application.Friends.Friends;
+import application.Messages.Message.Message;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 
@@ -27,6 +32,10 @@ public class User {
     private String DOB;
     private boolean isActive;
 
+//    @OneToMany(cascade = CascadeType.ALL)
+//    @JoinColumn(name = "friends")
+//    private ArrayList<User> friends;
+
     /*
      * @OneToOne creates a relation between the current entity/table(Laptop) with the entity/table defined below it(User)
      * cascade is responsible propagating all changes, even to children of the class Eg: changes made to laptop within a user object will be reflected
@@ -44,10 +53,18 @@ public class User {
         this.location = "";
         this.isActive = false;
         this.DOB = DOB;
+//        this.friends = new ArrayList<>();
     }
 
     public User(){}
     // =============================== Getters and Setters for each field ================================== //
+//    public ArrayList<User> getFriends() {
+//        return friends;
+//    }
+//
+//    public void addFriend(User user){
+//        this.friends.add(user);
+//    }
 
     public int getId(){
         return id;
@@ -107,5 +124,9 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Friends addFriend(User friend) {
+        return new Friends(this.getId(), friend.getId());
     }
 }
