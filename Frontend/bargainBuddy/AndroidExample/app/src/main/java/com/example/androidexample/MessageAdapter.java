@@ -31,12 +31,15 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         String message = messageList.get(position);
         holder.messageText.setText(message);
 
-        if (isSentMessage(message)) {
+        if (isSentMessage(message) || isSentMessage1(message) || isSentMessage4(message)) {
             holder.messageText.setBackgroundResource(R.drawable.sent_message_background);
-            holder.messageText.setGravity(Gravity.END);
-        } else {
+            holder.messageText.setGravity(Gravity.RIGHT);
+        } else if(isSentMessage2(message) || isSentMessage3(message)) {
+            holder.messageText.setBackgroundResource(R.drawable.server_message_background);
+            holder.messageText.setGravity(Gravity.LEFT);
+        } else{
             holder.messageText.setBackgroundResource(R.drawable.received_message_background);
-            holder.messageText.setGravity(Gravity.START);
+            holder.messageText.setGravity(Gravity.LEFT);
         }
     }
 
@@ -55,6 +58,22 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
     }
 
     private boolean isSentMessage(String message) {
-        return message.startsWith("You:");
+        return message.startsWith("Nina:");
+    }
+
+    private boolean isSentMessage1(String message) {
+        return message.startsWith("nina:");
+    }
+
+    private boolean isSentMessage2(String message) {
+        return message.startsWith("*");
+    }
+
+    private boolean isSentMessage3(String message) {
+        return message.startsWith("User:");
+    }
+
+    private boolean isSentMessage4(String message) {
+        return message.startsWith("you:");
     }
 }

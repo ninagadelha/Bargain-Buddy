@@ -49,7 +49,6 @@
         <activity
             android:name=".PurchaseHistoryActivity"
             android:exported="false" />
-
         <activity
             android:name=".FriendsActivity"
             android:exported="false" />
@@ -67,6 +66,18 @@
             android:exported="false"/>
         <activity
             android:name=".ws2Activity"
+            android:exported="false"/>
+        <activity
+            android:name=".RetailerShopActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".FoodChat"
+            android:exported="false"/>
+        <activity
+            android:name=".ClothesChat"
+            android:exported="false"/>
+        <activity
+            android:name=".ToysChat"
             android:exported="false"/>
         <activity
             android:name=".MainPageActivity"

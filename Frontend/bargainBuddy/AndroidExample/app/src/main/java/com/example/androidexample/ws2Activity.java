@@ -48,23 +48,26 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
             }
         });
 
-        sendBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String message = msgEdt.getText().toString();
-                if (!message.isEmpty()) {
-                    messageList.add("You: " + message);
-                    messageAdapter.notifyItemInserted(messageList.size() - 1);
-                    messageRecyclerView.scrollToPosition(messageList.size() - 1);
+        sendBtn.setOnClickListener(v -> {
+            String message = msgEdt.getText().toString();
+            if (!message.isEmpty()) {
+                messageList.add(message);
+                messageAdapter.notifyItemInserted(messageList.size() - 1);
+                messageRecyclerView.scrollToPosition(messageList.size() - 1);
+                try {
+                    WebSocketManager1.getInstance().sendMessage(message);
+                    msgEdt.setText("");
+                } catch (Exception e) {
+                    Log.d("ExceptionSendMessage:", e.getMessage());
                 }
             }
         });
 
-        WebSocketManager.getInstance().setWebSocketListener(ws2Activity.this);
+        WebSocketManager1.getInstance().setWebSocketListener(ws2Activity.this);
 
         sendBtn.setOnClickListener(v -> {
             try {
-                WebSocketManager.getInstance().sendMessage(msgEdt.getText().toString());
+                WebSocketManager1.getInstance().sendMessage(msgEdt.getText().toString());
                 msgEdt.setText("");
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage());
@@ -75,8 +78,9 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
     @Override
     public void onWebSocketMessage(String message) {
         runOnUiThread(() -> {
-            String s = msgTv.getText().toString();
-            msgTv.setText(s + "\n" + message);
+            messageList.add(message);
+            messageAdapter.notifyItemInserted(messageList.size() - 1);
+            messageRecyclerView.scrollToPosition(messageList.size() - 1);
         });
     }
 
@@ -86,6 +90,7 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
         runOnUiThread(() -> {
             String s = msgTv.getText().toString();
             msgTv.setText(s + "\n---\nConnection closed by " + closedBy + "\nReason: " + reason);
+            //msgTv.setText(s + "\n---\n" + closedBy + " Has left the chat");   //closed by = server, make it user messaging (back end)
         });
     }
 
