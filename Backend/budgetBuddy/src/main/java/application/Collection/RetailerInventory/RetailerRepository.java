@@ -1,7 +1,5 @@
 package application.Collection.RetailerInventory;
 
-import application.Collection.Items.Item;
-import application.Users.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,7 +11,13 @@ public interface RetailerRepository extends JpaRepository<RetailerItem, Long> {
 
     List<RetailerItem> findAllByUserId(int id);
 
-    //Purpose of transactional?
+    List<RetailerItem> findByUserId(int userId);
+
+    List<RetailerItem> findByCategory(String category);
+
+//    @Transactional
+//    void deleteByUserId(int userId);
+
     @Transactional
     void deleteItemById(int id);
 
