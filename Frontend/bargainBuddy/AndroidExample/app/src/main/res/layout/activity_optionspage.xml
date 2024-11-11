@@ -147,4 +147,18 @@
         android:textColor="@color/white"
         android:textSize="24sp" />
 
+
+
+    <TextView
+        android:id="@+id/splashPageNoFriends"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="300dp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:hint="You have no connections at the moment"
+        android:visibility="invisible"
+        android:textColor="@color/black"
+        android:textSize="24sp" />
+
 </RelativeLayout>

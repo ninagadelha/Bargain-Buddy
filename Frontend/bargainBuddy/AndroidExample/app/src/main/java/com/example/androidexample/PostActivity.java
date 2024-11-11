@@ -21,19 +21,26 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.bumptech.glide.Glide;
 
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
-public class PostActivity extends AppCompatActivity {
+public class PostActivity extends AppCompatActivity implements WebSocketListener {
     private static final String URL_POST_CREATE = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
     private static final String URL_POST_DELETE = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/delete";
     private static final String HARDCODED_IMAGE_URL = "https://i5.walmartimages.com/seo/Kibbles-n-Bits-Savory-Bacon-Steak-Flavor-Dry-Dog-Food-16-lb-Bag_47990057-36cc-4c18-9229-b816d0b0edb4.d710453ec4a56b2a087162adba59f575.jpeg";
@@ -49,6 +56,8 @@ public class PostActivity extends AppCompatActivity {
     ArrayAdapter<String> adapter;
     static ArrayList<String> postList = new ArrayList<>();
     static ListView listViewPosts;
+
+
 
     //Image Adapter Class
     private class ImageAdapter extends BaseAdapter {
@@ -137,10 +146,27 @@ public class PostActivity extends AppCompatActivity {
             }
         });
 
-        listViewPosts.setOnItemLongClickListener((parent, view, position, id) -> {
+        WebSocketManager5.getInstance().setWebSocketListener(PostActivity.this);
+
+        /*listViewPosts.setOnItemLongClickListener((parent, view, position, id) -> {
             makeDELETErequest(position);
             return true;
+        });*/
+
+        listViewPosts.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
+                view.setBackgroundColor(ContextCompat.getColor(view.getContext(), R.color.Primary));
+
+                try {
+                    String msg = "Like";
+                    WebSocketManager5.getInstance().sendMessage(msg);
+                } catch (Exception e) {
+                    Log.d("ExceptionSendMessage:", e.getMessage());
+                }
+            }
         });
+
     }
     private void showImageSelectionDialog() {
         // Inflate the GridView layout
@@ -173,6 +199,7 @@ public class PostActivity extends AppCompatActivity {
             dialog.dismiss();
         });
     }
+
     private void postRequest(String caption, int authorID, int retailerID) {
         JSONObject jsonObject = new JSONObject();
         try {
@@ -225,6 +252,84 @@ public class PostActivity extends AppCompatActivity {
 
         Volley.newRequestQueue(this).add(jsonObjectRequest);
     }
+
+/*
+    private void GET_notificationsList(int userId) {
+        final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
+
+        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
+                Request.Method.GET,
+                URL,
+                null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        try {
+                            listView = findViewById(R.id.notifList);
+
+                            for (int i = 0; i < response.length(); i++) {
+                                JSONObject item = response.getJSONObject(i);
+                                String notification = item.getString("message");
+                                notiList.add(notification);
+                                notifications.add(item);
+                            }
+                            listView.setAdapter(adapter1);
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("GET Error", error.toString());
+                    }
+                }) {
+            @Override
+            public Map<String, String> getHeaders() {
+                Map<String, String> headers = new HashMap<>();
+                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                return new HashMap<>();
+            }
+        };
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
+    }*/
+
+
+
+
+    @Override
+    public void onWebSocketMessage(String message) {
+//        runOnUiThread(() -> {
+//            String s = listViewPosts.getText().toString();
+//            listViewPosts.setText(s + "\n"+message);
+//        });
+    }
+
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+//        String closedBy = remote ? "server" : "local";
+//        runOnUiThread(() -> {
+//            String s = msgTv.getText().toString();
+//            msgTv.setText(s + "\n---\nConnection closed by " + closedBy + "\nReason: " + reason);
+//
+//        });
+    }
+
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {}
+
+    @Override
+    public void onWebSocketError(Exception ex) {}
+
 }
 
 

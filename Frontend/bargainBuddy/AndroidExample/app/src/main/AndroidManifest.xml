@@ -80,6 +80,9 @@
             android:name=".ToysChat"
             android:exported="false"/>
         <activity
+            android:name=".AllUsers"
+            android:exported="false"/>
+        <activity
             android:name=".MainPageActivity"
             android:exported="true">
 

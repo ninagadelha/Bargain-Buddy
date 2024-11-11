@@ -28,7 +28,7 @@ public class MainPageActivity extends AppCompatActivity {
     //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
     EditText userName, userPassword;
     TextView signinBtn, signupBtn, homeBtn;
-    public static String username, password, email;
+    public static String username, password, email, usersID;
     boolean isNULL;
 
 
@@ -124,9 +124,11 @@ public class MainPageActivity extends AppCompatActivity {
                         String responseMSG3 = "";*/
                         String responseMSG4 = "";
 
+
                         int type = -1;
 
                         try {
+                            usersID = response.getString("id");
                             if (response.has("message") && response.getString("message").equals("failure")) {
                                 // Failed login
                                 Toast.makeText(getApplicationContext(), "Invalid username and/or password", Toast.LENGTH_LONG).show();
