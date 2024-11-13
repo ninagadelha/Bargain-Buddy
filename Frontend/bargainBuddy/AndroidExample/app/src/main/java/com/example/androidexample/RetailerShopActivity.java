@@ -178,7 +178,7 @@ public class RetailerShopActivity extends AppCompatActivity {
         }
 
         private void sendGETrequest(int userId) {
-            final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
+            //final String URL = URL_JSON_ARRAY + "notification" + "?userId=" + userId;
             final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/get";
 
             JsonArrayRequest jsonArrReq = new JsonArrayRequest(

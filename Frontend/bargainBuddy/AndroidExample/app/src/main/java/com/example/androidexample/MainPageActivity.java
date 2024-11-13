@@ -25,17 +25,14 @@ import java.util.Map;
 
 public class MainPageActivity extends AppCompatActivity {
 
-    //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
+    private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
     EditText userName, userPassword;
     TextView signinBtn, signupBtn, homeBtn;
     public static String username, password, email, usersID;
     boolean isNULL;
 
-
     //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
-    private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login/json";
-
-
+    //private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,8 +65,8 @@ public class MainPageActivity extends AppCompatActivity {
                 }
 
                 //makeJsonObjReq(username, password);
-                SignIn();
-                //SignInRetailer();;
+                //SignIn();
+                SignInRetailer();
             }
         });
 
@@ -102,61 +99,46 @@ public class MainPageActivity extends AppCompatActivity {
         Intent intent1 = new Intent(MainPageActivity.this, RetailerOptionsActivity.class);
         startActivity(intent1);
     }
-    Toast t;
-    private void makeToast(String s){
-        if(t != null) t.cancel();
-        t = Toast.makeText(getApplicationContext(), s, Toast.LENGTH_SHORT);
-        t.show();
-    }
-    private void makeJsonObjReq(String name, String pass) {
-        final String URL = URL_GET_LOGIN  + "?username=" + name + "&password=" + pass;
 
+    private void makeJsonObjReq(String name, String pass) {
+        final String URL = URL_GET_LOGIN +  "users/login/json" + "?username=" + name + "&password=" + pass;
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-                Request.Method.GET, URL, null,
+                Request.Method.GET,
+                URL,
+                null,
                 new Response.Listener<JSONObject>() {
 
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
 
-                        String responseMSG = "";
-                       /* String responseMSG2 ="";
-                        String responseMSG3 = "";*/
-                        String responseMSG4 = "";
-
-
+                        String responceMSG = "";
                         int type = -1;
 
                         try {
-                            usersID = response.getString("id");
-                            if (response.has("message") && response.getString("message").equals("failure")) {
-                                // Failed login
-                                Toast.makeText(getApplicationContext(), "Invalid username and/or password", Toast.LENGTH_LONG).show();
-                            }
-                            else if (response.has("username") && response.has("password")) {
-                                // Successful login
-                                String responseMSG2 = response.getString("username");
-                                String responseMSG3 = response.getString("password");
-
-                                if (responseMSG2.equals("John") && responseMSG3.equals("WACKY")) {
-                                    SignIn();
-                                }
-                            }
-                           /* responseMSG = response.getString("id");
-                            responseMSG2 = response.getString("username");
-                            responseMSG3 = response.getString("password");
-                            responseMSG4 = response.getString("message");*/
-
-                            Log.d("Response", "ID: " + responseMSG);
-                            /*Log.d("Response", "Username: " + responseMSG2);
-                            Log.d("Response", "Password: " + responseMSG3);*/
-                            Log.d("Response", "message: " + responseMSG4);
-                            makeToast("Here");
+                            responceMSG = response.getString("message");
 
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
 
+                        if (responceMSG.equals("failure")) {
+                            Toast.makeText(getApplicationContext(), "Invalid username and/or password", Toast.LENGTH_LONG).show();
+                        }
+                        else {
+                            try {
+                                type = response.getInt("type");
+                            } catch (JSONException e) {
+                                throw new RuntimeException(e);
+                            }
+                            if (type == 2) {
+                                SignInRetailer();
+                            }
+                            if (type == 1) {
+                                SignIn();
+                            }
+
+                        }
                     }
                 },
                 new Response.ErrorListener() {
@@ -165,9 +147,7 @@ public class MainPageActivity extends AppCompatActivity {
                         Log.e("Volley Error", error.toString());
                     }
                 }
-
         ) {
-
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 HashMap<String, String> headers = new HashMap<String, String>();
@@ -187,8 +167,6 @@ public class MainPageActivity extends AppCompatActivity {
 
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
-
-
 }
 
 //end (currently) executable code
