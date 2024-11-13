@@ -7,6 +7,7 @@ import java.util.Base64;
 
 //DTO used for sending post data in response to request
 //No need to set anything besides the file, all else is final upon creation
+//PostDTO as of this moment does not contain a time reference
 public class PostDTO {
 
     private final int id;

@@ -2,6 +2,7 @@ package application.Friends;
 
 import java.util.List;
 
+import application.Users.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,38 +41,38 @@ public class FriendsController {
 
     @PostMapping(path = "/friends")
     String createFriend(@RequestBody Friends friend){
-        List<Friends> friends = friendsRepository.findByUserId(friend.getUserId());
+        List<Friends> friends = friendsRepository.findByUserId(friend.getUser().getId());
         if (friends == null) {
             return failure;
         }
         for(Friends person : friends) {
-            if(person.getFriendId() == friend.getFriendId()) {
+            if(person.getFriend().equals(friend.getFriend())) {
                 return "{\"message\":\"Already friends\"}";
             }
         }
         friendsRepository.save(friend);
-        friendsRepository.save(new Friends(friend.getFriendId(), friend.getUserId()));
+        friendsRepository.save(new Friends(friend.getUser(), friend.getFriend()));
         return success;
     }
 
-    //You get an objectarray when getting the list of friends for the user so you should
+    //You get an object array when getting the list of friends for the user so you should
     //be able to get the id for this
     @DeleteMapping(path = "/friends")
-    String deleteFriend(@RequestParam("userId") int userId, @RequestParam("friendId") int friendId){
-        List<Friends> userFriends = friendsRepository.findByUserId(userId);
-        List<Friends> friendsFriends = friendsRepository.findByUserId(friendId);
+    String deleteFriend(@RequestParam("user") User user, @RequestParam("friend") User friend){
+        List<Friends> userFriends = friendsRepository.findByUserId(user.getId());
+        List<Friends> friendsFriends = friendsRepository.findByUserId(friend.getId());
         if(userFriends == null || friendsFriends == null) {
             return failure;
         }
         int deleteThisId = 0;
         for(Friends person : userFriends) {
-            if(person.getFriendId() == friendId) {
+            if(person.getFriend().getId() == friend.getId()) {
                 deleteThisId = person.getId();
             }
         }
         friendsRepository.deleteById(deleteThisId);
         for(Friends person : friendsFriends) {
-            if(person.getFriendId() == userId) {
+            if(person.getFriend().getId() == user.getId()) {
                 deleteThisId = person.getId();
             }
         }

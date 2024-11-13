@@ -1,4 +1,4 @@
-package application.Wishlist.Items;
+package application.Collection.Items;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -10,8 +10,16 @@ import jakarta.persistence.Id;
  * @author Caleb and Nate
  */
 
+//Not a super heavy need to have an items controller or Repo: see one of two viable methods for dealing with items
+//(1) have item have more fields: for user type, list type, etc. this complicates quickly and is a tad harder to
+//understand and use quickly-
+//(2) have separate controllers and classes for different types of lists, and keep items agnostic of anything
+//not related to themselves like user. have an interface/parent class for list controllers.
+
+    //Item is not per say a directly accessible class, it cannot be created in general form by user, but instead describes the
+    //object that many different types of lists use.
 @Entity
-public class Items {
+public class Item {
 
     /*
      * The annotation @ID marks the field below as the primary key for the table created by springboot
@@ -19,22 +27,24 @@ public class Items {
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //perhaps eventually change this to User type
     private int id;
     private int userId = 0;
     private String item;
     private int price;
+    //If we are going to have seperate controllers and tables for specific lists then category isn't necessary
     private String category = "default";
     private String purchaseDate = "";
     private int purchasedBy = 0;
 
-    public Items(String item, int price, int userId, String category) {
+    public Item(String item, int price, int userId, String category) {
         this.userId = userId;
         this.item = item;
         this.price = price;
         this.category = category;
     }
 
-    public Items(String item, int price, int userId, String category, String purchaseDate) {
+    public Item(String item, int price, int userId, String category, String purchaseDate) {
         this.item = item;
         this.price = price;
         this.category = category;
@@ -42,7 +52,7 @@ public class Items {
         this.purchasedBy = userId;
     }
 
-    public Items() {
+    public Item() {
     }
 
     public int getId() {
@@ -81,3 +91,4 @@ public class Items {
 
     public void setPurchasedBy(int purchasedBy) { this.purchasedBy = purchasedBy; }
 }
+

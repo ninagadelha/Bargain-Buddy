@@ -1,11 +1,13 @@
 package application.Posts;
 
+import java.io.File;
 import java.sql.Blob;
 import jakarta.persistence.*;
 import application.Users.*;
 
 
 import java.awt.*;
+import java.sql.Time;
 
 @Entity
 public class Post {
@@ -19,6 +21,10 @@ public class Post {
 
     private String caption;
 
+    private Time time;
+
+    private int likes;
+
     //Can be NULL
     //If the user has added a shout-out to a retailer or selected the shopping location
     @ManyToOne
@@ -30,11 +36,13 @@ public class Post {
     private User author;
 
     //Doesn't have knowledge of captions so no field needed (like a list)
-    public Post(String caption, User author, User retailer) {
+    public Post(String caption, User author, User retailer, Time time) {
         this.caption = caption;
         this.retailer = retailer;
         this.author = author;
         this.imagePath = "";
+        this.time = time;
+        this.likes = 0;
     }
 
     public Post(){}
@@ -51,6 +59,10 @@ public class Post {
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
     }
+    public void setTime(Time time) {
+        this.time = time;
+    }
+    public Time getTime() {return time;}
     public String getCaption() {
         return caption;
     }
@@ -69,7 +81,10 @@ public class Post {
     public void setAuthor(User author) {
         this.author = author;
     }
-
-
-
+    public int getLikes() {
+        return likes;
+    }
+    public void setLikes(int likes) {
+        this.likes = likes;
+    }
 }

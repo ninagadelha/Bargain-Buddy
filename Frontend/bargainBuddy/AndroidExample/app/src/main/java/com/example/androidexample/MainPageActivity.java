@@ -28,7 +28,7 @@ public class MainPageActivity extends AppCompatActivity {
     private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
     EditText userName, userPassword;
     TextView signinBtn, signupBtn, homeBtn;
-    String username, password;
+    public static String username, password, email, usersID;
     boolean isNULL;
 
     //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
