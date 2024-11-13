@@ -64,9 +64,9 @@ public class MainPageActivity extends AppCompatActivity {
                     return;
                 }
 
-                makeJsonObjReq(username, password);
+                //makeJsonObjReq(username, password);
                 //SignIn();
-                //SignInRetailer();;
+                SignInRetailer();
             }
         });
 

@@ -12,7 +12,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonObjectRequest;
+
 import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,6 +68,10 @@ public class FoodChat extends AppCompatActivity implements WebSocketListener {
                 try {
                     WebSocketManager2.getInstance().sendMessage(message);
                     msgEdt.setText("");
+
+                    String sentTXTnoti = "You have sent a message";
+                    makePOSTrequest(sentTXTnoti);
+
                 } catch (Exception e) {
                     Log.d("ExceptionSendMessage:", e.getMessage());
                 }
@@ -75,6 +87,9 @@ public class FoodChat extends AppCompatActivity implements WebSocketListener {
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage());
             }
+
+            String sentTXTnoti = "You have sent a message";
+            makePOSTrequest(sentTXTnoti);
         });
     }
 
@@ -102,4 +117,34 @@ public class FoodChat extends AppCompatActivity implements WebSocketListener {
 
     @Override
     public void onWebSocketError(Exception ex) {}
+
+
+    private void makePOSTrequest(String noti) {
+        final String testURL = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("message", noti);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.POST,
+                testURL, jsonObject,            //URL
+                new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("POST Response", response.toString());
+                    }
+                }, new Response.ErrorListener() {
+
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                VolleyLog.d("", "Error: " + error.getMessage());
+            }
+        });
+
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    }
 }
