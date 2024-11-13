@@ -30,6 +30,10 @@ public class ChatRoom {
     @JoinColumn(name = "recipient")
     private User recipient;
 
+    private int serverId;
+    private int associatedId;
+    private String groupName;
+    private boolean isGroupChat;
     /*
      * @OneToOne creates a relation between the current entity/table(Laptop) with the entity/table defined below it(User)
      * cascade is responsible propagating all changes, even to children of the class Eg: changes made to laptop within a user object will be reflected
@@ -37,17 +41,48 @@ public class ChatRoom {
      * @JoinColumn defines the ownership of the foreign key i.e. the user table will have a field called laptop_id
      */
     @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "chatroom")
+    @JoinColumn(name = "messages")
     private List<Message> messages;
 
     public ChatRoom(User sender, User recipient) {
         this.sender = sender;
         this.recipient = recipient;
         this.messages = new ArrayList<>();
+        this.groupName = "Conversation with " + recipient.getName();
+        this.isGroupChat = false;
+    }
+
+    public ChatRoom(String groupName) {
+        this.groupName = groupName;
+        this.isGroupChat = true;
     }
 
     public ChatRoom() {
         this.messages = new ArrayList<>();
+    }
+
+    public String getGroupName() {
+        return groupName;
+    }
+
+    public void setGroupName(String groupName) {
+        this.groupName = groupName;
+    }
+
+    public int getServerId() {
+        return serverId;
+    }
+
+    public void setServerId(int serverId) {
+        this.serverId = serverId;
+    }
+
+    public void setAssociatedId(int associatedId) {
+        this.associatedId = associatedId;
+    }
+
+    public int getAssociatedId() {
+        return associatedId;
     }
 
     public User getRecipient() {
