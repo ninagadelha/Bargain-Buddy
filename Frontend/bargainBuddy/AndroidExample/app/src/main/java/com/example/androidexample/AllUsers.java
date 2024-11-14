@@ -34,7 +34,7 @@ public class AllUsers extends AppCompatActivity {
 
     public static int pageNum = FriendsActivity.page;
 
-    String textForEachFriend = OptionsActivity.friendAcctName;
+    //String textForEachFriend = OptionsActivity.friendAcctName;
     String friendId = MainPageActivity.usersID;
 
     @Override
@@ -108,7 +108,7 @@ public class AllUsers extends AppCompatActivity {
 
 
         // Log for debugging
-        Log.d("FriendsActivity", "Friend Name: " + textForEachFriend);
+        //Log.d("FriendsActivity", "Friend Name: " + textForEachFriend);
         Log.d("FriendsActivity", "Friend ID: " + friendId);
     }
 
