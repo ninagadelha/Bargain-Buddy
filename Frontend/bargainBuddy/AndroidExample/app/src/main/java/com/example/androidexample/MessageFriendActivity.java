@@ -23,7 +23,7 @@ import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public class ws2Activity extends AppCompatActivity implements WebSocketListener {
+public class MessageFriendActivity extends AppCompatActivity implements WebSocketListener {
 
     private Button sendBtn;
     private EditText msgEdt;
@@ -52,7 +52,7 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(ws2Activity.this, OptionsActivity.class);
+                Intent intent = new Intent(MessageFriendActivity.this, OptionsActivity.class);
                 startActivity(intent);
             }
         });
@@ -74,7 +74,7 @@ public class ws2Activity extends AppCompatActivity implements WebSocketListener 
             }
         });
 
-        WebSocketManager1.getInstance().setWebSocketListener(ws2Activity.this);
+        WebSocketManager1.getInstance().setWebSocketListener(MessageFriendActivity.this);
 
         sendBtn.setOnClickListener(v -> {
             try {

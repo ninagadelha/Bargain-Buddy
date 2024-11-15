@@ -1,6 +1,6 @@
 package com.example.androidexample;
-import androidx.appcompat.app.AppCompatActivity;
 
+import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -12,7 +12,6 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.ImageView;
 import android.widget.Toast;
-
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
@@ -20,31 +19,71 @@ import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-//saftey
 public class WishlistActivity extends AppCompatActivity {
+
+    /**
+     * This int corresponds the user's Id, used to obtain the correct wishlist per user
+     */
     int id;
 
-    private TextView homeBTN, msgResponce2, tempBTN, getListBTN;
+    /**
+     * These are buttons. The homeBTN takes the user back to the homepgae and then getListBTN
+     * sends a GET request to obtain their wishlist.
+     */
+    private TextView homeBTN, getListBTN;
+
+    /**
+     * This URL is the base url used to build off to make more specific request (maps to backend)
+     */
     private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
 
+    /**
+     * This is the listView used to display the user's wishlist
+     */
     ListView listView;
-    //ArrayList<String> items;
+
+    /**
+     * This is an adpater used to help format the listView correctly
+     */
     ArrayAdapter<String> adapter;
+
+    /**
+     * This is the list (made up of Strings) that will be used to get all the Wishlist items
+     * and display them to the listView.
+     */
     ArrayList<String> UserWishlist = new ArrayList<>();
+
+    /**
+     * Used to add and remove items from the adapter/listView
+     */
     ArrayList<JSONObject> items = new ArrayList<>();
 
+    /**
+     * Input1 is where the user can write an item to their wishlist. Wlistname is the place a user
+     * can edit/update their wishlist name
+     */
     EditText input1, Wlistname;
+
+    /**
+     * Enter is used to add the item to the user's wishlist. updateWlist is used to update the
+     * listName after the new name is typed
+     */
     ImageView enter, updateWlist;
 
+    /**
+     * OnCreate methods sets up the basic view for the Wishlist activity. All buttons and field
+     * views are initialized here. The adapter sets up its connection with listView and all
+     * OnClickListeners are set to function. GET, PUT and POST requests are linked with correct buttons
+     * and toast is set with prompts when triggered.
+     * @param savedInstanceState
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -122,9 +161,15 @@ public class WishlistActivity extends AppCompatActivity {
                 startActivity(intent1);
             }
         });
-
     }
 
+    /**
+     * This method is used to remove an item from the listView, when the corresponding column
+     * is clicked. It triggers a DEL request and updates the adapter/listview after the request
+     * is done.
+     * @param remover
+     * @throws JSONException
+     */
     public void removeItem(int remover) throws JSONException {
         JSONObject item = items.get(remover);
         if(item == null)
@@ -135,11 +180,18 @@ public class WishlistActivity extends AppCompatActivity {
         listView.setAdapter(adapter);
     }
 
+    /**
+     * This method adds an item to the list and updates the adpater/listview
+     * @param item
+     */
     public void addItem(String item){
         UserWishlist.add(item);
         listView.setAdapter(adapter);
     }
 
+    /**
+     * This method is used to allow 'Toast' to be displayed whenever it is called in this class
+     */
     Toast t;
     private void makeToast(String s){
         if(t != null) t.cancel();
@@ -147,70 +199,12 @@ public class WishlistActivity extends AppCompatActivity {
         t.show();
     }
 
-//    private void makeGETrequest() {
-//
-//        ArrayList<Integer> UserUD =  new ArrayList<>();
-//        //ArrayList<String> UserWishlist = new ArrayList<>();
-//        //ArrayList<Integer> itemPrices = new ArrayList<>();
-////        int user = 4;
-////        final String URL = URL_JSON_ARRAY + "?userId=" + user;
-//        final String URL = URL_JSON_ARRAY + "allItems";
-//
-//        JsonArrayRequest jsonArrReq = new JsonArrayRequest(
-//                Request.Method.GET,
-//                URL,
-//                null, // Pass null as the request body since it's a GET request
-//                new Response.Listener<JSONArray>() {
-//                    @Override
-//                    public void onResponse(JSONArray response) {
-//                        Log.d("GET Response", response.toString());
-//                        try {
-//                            for (int i = 0; i < response.length(); i++) {
-//                                JSONObject item = response.getJSONObject(i);
-//                                int Userid = item.getInt("userId");
-//                                String itemName = item.getString("item"); // Adjust the key as per your JSON structure
-//                                //int itemPrice = item.getInt("price"); // Adjust the key as per your JSON structure
-//
-//                                UserWishlist.add(itemName);
-//                                adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, UserWishlist);
-//                                listView.setAdapter(adapter);
-//
-//                                //itemPrices.add(itemPrice);
-//                            }
-//                        } catch (JSONException e) {
-//                            e.printStackTrace();
-//                        }
-//                        //responceBox.setText(response.toString());
-//                    }
-//                },
-//                new Response.ErrorListener() {
-//                    @Override
-//                    public void onErrorResponse(VolleyError error) {
-//                        Log.e("GET Error", error.toString());
-//                    }
-//                }) {
-//            @Override
-//            public Map<String, String> getHeaders() {
-//                Map<String, String> headers = new HashMap<>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
-//                return headers;
-//            }
-//
-//            @Override
-//            protected Map<String, String> getParams() {
-//                Map<String, String> params = new HashMap<>();
-////                params.put("param1", "value1");
-////                params.put("param2", "value2");
-//                return params;
-//            }
-//        };
-//
-//        // Adding request to request queue
-//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
-//        ConfirmList();
-//    }
-
+    /**
+     * This GET request is triggered when the user clicks the 'get list' button. This request
+     * takes all items from a user's wishlist and displays each item in a different column in
+     * the listView/adapter.
+     * @param userId
+     */
     private void makeGETrequest(int userId) {
 
         ArrayList<Integer> UserUD =  new ArrayList<>();
@@ -266,16 +260,24 @@ public class WishlistActivity extends AppCompatActivity {
             }
         };
 
-        // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
         ConfirmList();
     }
 
+    /**
+     * This method is called after the GET request and displays Toast to let the user know their
+     * wishlist has been obtained
+     */
     private void ConfirmList() {
         Toast.makeText(getApplicationContext(), "Getting Wishlist", Toast.LENGTH_LONG).show();
     }
 
-
+    /**
+     * This DEL request is triggered in the 'deleteItem' method. When an item is clicked (to be
+     * deleted), this method sends the itemId (of the item wanting to be deleted) to the backend.
+     * Listview/adapter is updated in the 'deleteItem' method, after the request is finished.
+     * @param itemId
+     */
     public void makeDELETErequest(int itemId) {
         final String URL = URL_JSON_ARRAY + "items/" + itemId;
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, URL, null,
@@ -293,15 +295,24 @@ public class WishlistActivity extends AppCompatActivity {
                     }
                 });
 
-        // Add the request to the RequestQueue.
         Volley.newRequestQueue(this).add(jsonObjectRequest);
         DisplayMessage();
     }
 
+    /**
+     * This method is used to let the user know their item has been deleted. It is called at the
+     * end of the DEL request.
+     */
     private void DisplayMessage() {
         Toast.makeText(getApplicationContext(), "Item deleted", Toast.LENGTH_LONG).show();
     }
 
+    /**
+     * This POST request is called once once a user has input a new item (to be added to their
+     * wishlist) and hit the 'add' button. It takes the name of the item (sends it to the backend
+     * table) and displays the item on the listview/adapter.
+     * @param name
+     */
     private void makePOSTrequest(String name) {
         final String URL = URL_JSON_ARRAY + "items";
         JSONObject jsonObject = new JSONObject();
@@ -337,26 +348,25 @@ public class WishlistActivity extends AppCompatActivity {
         UpdateWishList();
     }
 
+    /**
+     * This method is called after the POST request, confirming to the user that their item has
+     * been added (wishlist has changed).
+     */
     private void UpdateWishList() {
         Toast.makeText(getApplicationContext(), "Updating Wishlist", Toast.LENGTH_LONG).show();
     }
 
-
-
+    /**
+     * This PUT request method is called when a user wants to update their wishlist name. The
+     * text the user wants to be their new list name is displayed on the Edit text field (where
+     * the user types to change the name). It simply sends a PUT request to update the name of the
+     * user's list.
+     * @param listname
+     */
     private void makePUTrequest(String listname) {
 //        int id = 0;
 //        final String URL = URL_JSON_ARRAY + "wishlist/" + "?userId=" + 4;
         JSONObject jsonObject = new JSONObject();
-//        try {
-//
-//            //input your API parameters
-//            jsonObject.put("userId", 4);
-//            jsonObject.put("item", id);
-//            jsonObject.put("price", 0);
-//
-//        } catch (JSONException e) {
-//            e.printStackTrace();
-//        }
 
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(Request.Method.GET,
                 URL_JSON_ARRAY + "wishlist" + "?userId=" + 4, null,
@@ -417,6 +427,10 @@ public class WishlistActivity extends AppCompatActivity {
         ChangeListName();
     }
 
+    /**
+     * This method is called at the end of the PUT request, confirming to the user that their
+     * list name has been changes
+     */
     private void ChangeListName() {
         Toast.makeText(getApplicationContext(), "Changing List name", Toast.LENGTH_LONG).show();
     }

@@ -119,6 +119,8 @@ public class MainPageActivity extends AppCompatActivity {
                         try {
                             responceMSG = response.getString("message");
 
+                            String res = response.getString("username");
+
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }

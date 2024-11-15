@@ -35,7 +35,7 @@ public class NewUserActivity extends AppCompatActivity {
     String email, usernameReg, password, custType, birthdayReg;
 
                                                             //http://coms-3090-027.class.las.iastate.edu:8080/
-    private static final String URL_JSON_ARRAY = "http://coms-3090-027.class.las.iastate.edu:8080/";
+    private static final String URL_CREATE_USER = "http://coms-3090-027.class.las.iastate.edu:8080/";
     //private static final String URL_POST_CREATE_USER = "https://30ff239d-c0f0-42fa-8e89-160851a9da12.mock.pstmn.io/post";
 
     @Override
@@ -151,7 +151,7 @@ public class NewUserActivity extends AppCompatActivity {
 //    }
 
     private void makePOSTrequest(String name, String password, int type, String email, String DOB) {
-        final String URL = URL_JSON_ARRAY + "createUser";
+        final String URL = URL_CREATE_USER + "createUser";
         JSONObject jsonObject = new JSONObject();
         try {
             // Input your API parameters
