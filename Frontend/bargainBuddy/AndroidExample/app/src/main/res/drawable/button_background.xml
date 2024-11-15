@@ -4,14 +4,14 @@
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
             <corners android:radius="8dp"/>
-            <solid android:color="@color/PrimaryDark"/>
+            <solid android:color="@color/R_PrimaryVarient"/>
         </shape>
     </item>
 
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="8dp"/>
-            <solid android:color="@color/Primary"/>
+            <solid android:color="@color/R_PrimaryVarient"/>
         </shape>
     </item>
 
