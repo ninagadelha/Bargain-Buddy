@@ -29,7 +29,7 @@ public class ConvoTypeActivity extends AppCompatActivity implements WebSocketLis
                 WebSocketManager1.getInstance().connectWebSocket(serverUrl);     //URL
                 WebSocketManager1.getInstance().setWebSocketListener((WebSocketListener) ConvoTypeActivity.this);
 
-                Intent intent = new Intent(ConvoTypeActivity.this, ws2Activity.class);
+                Intent intent = new Intent(ConvoTypeActivity.this, MessageFriendActivity.class);
                 startActivity(intent);
             }
         });
