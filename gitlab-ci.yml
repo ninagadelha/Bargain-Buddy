@@ -10,36 +10,36 @@ maven-build:
   tags:                 # to specify which runner to execute this job
     - springboot_tag    # change to your runner's tag
   script:               # what to execute for this job
-    - cd Backend        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - cd Backend/budgetBuddy        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
     - mvn package       # maven package
   artifacts:            # where to output the packaged jar file, change 'Backend' to to where you have the pom.xml
     paths:
-    - Backend/target/*.jar
+    - Backend/budgetBuddy/target/*.jar # change 'Backend' to where you have 'target' (do not add a / in the beginning)
   only:
     refs:
       - main            # only to trigger the pipeline when changes are pushed to 'main'
     changes:
-      - Backend/*       # more specifically - only when changes are made inside the 'Backend' folder
+      - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
 maven-test:             
   stage: maventest     # one of the stages listed above
   tags:
      - springboot_tag   # change to your runner's tag
   script:
-     - cd Backend       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+     - cd Backend/budgetBuddy       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
      - mvn test         # maven test
   only:
     refs:
       - main            # only to trigger the pipeline when changes are pushed to 'main'
     changes:
-      - Backend/*       # more specifically - only when changes are made inside the 'Backend' folder
+      - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
 auto-deploy:
   stage: mavendeploy    # one of the stages listed above
   tags:
   - springboot_tag      # change to your runner's tag
   script:               # script to run the deployment service you created
-    - cd Backend        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - cd Backend/budgetBuddy        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
     - sudo mv target/*.jar /target/web-demo.jar 
     - sudo systemctl stop system-web-demo
     - sudo systemctl start system-web-demo
@@ -47,28 +47,24 @@ auto-deploy:
     refs:
       - main            # only to trigger the pipeline when changes are pushed to 'main'
     changes:
-      - Backend/*       # more specifically - only when changes are made inside the 'Backend' folder
+      - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
-
-#Nina's CI/CD test case
 android-build:
-  image: afirefly/android-ci:java17 	# Docker image that has Android environments installed     gjandres/android-ci:latest
-  stage: androidbuild              		# one of the stages listed above
+  image: afirefly/android-ci:java17 # Docker image that has Android environments installed     gjandres/android-ci:latest
+  stage: androidbuild               # one of the stages listed above
   tags:
-   - Nina_Frontend_runner                   	# change to your runner's tag
-  before_script:                    		# enable gradlew, change 'Frontend' to where you have 'gradlew'
+   - android_tag                    # change to your runner's tag
+  before_script:                    # enable gradlew, change 'Frontend' to where you have 'gradlew'
     - export GRADLE_USER_HOME=`pwd`/.gradle
-    - chmod +x ./Frontend/gradlew
+    - chmod +x ./Frontend/bargainBuddy/AndroidExample/gradlew
   script:
-    - cd Frontend                   		# change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
-    - ./gradlew build               		# gradle build
+    - cd Frontend/bargainBuddy/AndroidExample                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+    - ./gradlew build               # gradle build
   only:
     refs:
-      - main          			# only to trigger the pipeline when changes are pushed to 'main'
+      - main                        # only to trigger the pipeline when changes are pushed to 'main'
     changes:
-      - Frontend/*    			# more specifically - only when changes are made inside the 'Frontend' folder
-#Nina's CI/CD test case
-
+      - Frontend/**/*               # more specifically - only when changes are made inside the 'Frontend' folder
 
 android-test:
   image: afirefly/android-ci:java17
@@ -77,12 +73,13 @@ android-test:
     - android_tag                   # change to your runner's tag
   before_script:                   # enable gradlew, change 'Frontend' to where you have 'gradlew'
      - export GRADLE_USER_HOME=`pwd`/.gradle
-     - chmod +x ./Frontend/gradlew
+     - chmod +x ./Frontend/bargainBuddy/AndroidExample/gradlew
   script:
-     - cd Frontend                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+     - cd Frontend/bargainBuddy/AndroidExample                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
      - ./gradlew test               # gradle test
   only:
     refs:
       - main          # only to trigger the pipeline when changes are pushed to 'main'
     changes:
-      - Frontend/*    # more specifically - only when changes are made inside the 'Frontend' folder
+      - Frontend/**/*               # more specifically - only when changes are made inside the 'Frontend' folder
+
