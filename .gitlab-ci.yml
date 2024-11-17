@@ -26,7 +26,7 @@ maven-test:
   tags:
      - springboot_tag   # change to your runner's tag
   script:
-     - cd Backend       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+     - cd Backend/budgetBuddy       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
      - mvn test         # maven test
   only:
     refs:
@@ -39,7 +39,7 @@ auto-deploy:
   tags:
   - springboot_tag      # change to your runner's tag
   script:               # script to run the deployment service you created
-    - cd Backend        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - cd Backend/budgetBuddy        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
     - sudo mv target/*.jar /target/web-demo.jar 
     - sudo systemctl stop system-web-demo
     - sudo systemctl start system-web-demo
