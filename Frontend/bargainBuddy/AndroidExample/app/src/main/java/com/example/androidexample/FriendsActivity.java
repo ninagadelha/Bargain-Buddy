@@ -1,12 +1,184 @@
 package com.example.androidexample;
 
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+
+public class FriendsActivity extends AppCompatActivity {
+    private static final String URL_GET_ALL_USERS = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users";
+    TextView homeBtn, addFriends, eachFriendTextView, nextFriend;
+    ArrayAdapter<String> adapter;
+    static ArrayList<String> friendsList = new ArrayList<>();
+    static ArrayList<String> userList = new ArrayList<>();
+    ListView listViewFriends;
+
+    //String textForEachFriend = OptionsActivity.friendAcctName;
+    String friendId = MainPageActivity.usersID;
+public static int page = 1;
+
+int pageNum = AllUsers.pageNum;
+    String newFriendName = AllUsers.friendName;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.friends_request);
+
+        // Initialize views
+        homeBtn = findViewById(R.id.returnHome);
+        addFriends = findViewById(R.id.addFriend);
+        eachFriendTextView = findViewById(R.id.eachFriend);
+        //eachFriendTextView.setText(textForEachFriend);
+        listViewFriends = findViewById(R.id.listViewFriends);
+       // nextFriend = findViewById(R.id.nextFriend);
+
+
+Bundle extras = getIntent().getExtras();
+       if (  page == 1){
+           makeToast("Nate is still you're friend");
+
+       }
+       else{
+
+           nextFriend.setText(newFriendName);
+           nextFriend.setVisibility(View.VISIBLE);
+       }
+
+
+        // Set text for eachFriend TextView
+//        if (textForEachFriend != null && !textForEachFriend.isEmpty()) {
+//            eachFriendTextView.setText(textForEachFriend);
+//            eachFriendTextView.setVisibility(View.VISIBLE);
+//        } else {
+//            eachFriendTextView.setVisibility(View.GONE);
+//            Log.d("FriendsActivity", "No friend name available");
+//        }
+
+        // Set up ListView adapter
+        adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, friendsList);
+        listViewFriends.setAdapter(adapter);
+
+        // Set click listener for home button
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(FriendsActivity.this, OptionsActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        // Set click listener for add friend button
+        addFriends.setOnClickListener(new View.OnClickListener() {
+            @Override
+           /* public void onClick(View view) {
+                // Implement add friend functionality here
+                Toast.makeText(FriendsActivity.this, "Add Friend clicked", Toast.LENGTH_SHORT).show();
+            }
+           */
+            public void onClick(View view) {
+                getAllUsers();
+            }
+
+        });
+
+        // Log for debugging
+        //Log.d("FriendsActivity", "Friend Name: " + textForEachFriend);
+        Log.d("FriendsActivity", "Friend ID: " + friendId);
+    }
+
+    private void getAllUsers() {
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, URL_GET_ALL_USERS, null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+
+                        for (int i = 0; i < response.length(); i++) {
+                            try {
+                                JSONObject userObject = response.getJSONObject(i);
+                                String userName = userObject.getString("username"); // Adjust this based on your API response
+                                userList.add(userName);
+
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                        updateFriendsList(userList);
+
+                        Toast.makeText(FriendsActivity.this, "Users loaded", Toast.LENGTH_SHORT).show();
+                        Intent intent = new Intent(FriendsActivity.this, AllUsers.class);
+                        startActivity(intent);
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("FriendsActivity", "Error: " + error.toString());
+                        Toast.makeText(FriendsActivity.this, "Error loading users", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        // Add the request to the RequestQueue
+        VolleySingleton.getInstance(this).addToRequestQueue(jsonArrayRequest);
+    }
+    // Method to update friends list (call this when you get new data)
+    private void updateFriendsList(ArrayList<String> newFriendsList) {
+        friendsList.clear();
+        friendsList.addAll(newFriendsList);
+        adapter.notifyDataSetChanged();
+    }
+
+    Toast t;
+    private void makeToast(String s){
+        if(t != null) t.cancel();
+        t = Toast.makeText(getApplicationContext(), s, Toast.LENGTH_SHORT);
+        t.show();
+    }
+}
+
+
+
+
+/*
+package com.example.androidexample;
+
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,6 +193,7 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 //testgit
@@ -29,10 +202,15 @@ import java.util.Map;
 public class FriendsActivity extends AppCompatActivity {
 
     EditText userName, userPassword;
-    TextView signinBtn, signupBtn, homeBtn, following, addFriends;
+    TextView signinBtn, signupBtn, homeBtn, following, addFriends, friend;
     String username, password;
     boolean isNULL;
+    ArrayAdapter<String> adapter;
+    static ArrayList<String> freiendsList = new ArrayList<>();
+    ListView ListViewFriends;
 
+    String textForEachFriend = OptionsActivity.friendAcctName;
+    String friendId =  MainPageActivity.usersID;
     //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
     private static final String URL_GET_FRIENDS = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/";
 
@@ -44,15 +222,23 @@ public class FriendsActivity extends AppCompatActivity {
 
         isNULL = true;
 
-       /* userName = findViewById(R.id.usernametext);
+       */
+/* userName = findViewById(R.id.usernametext);
         userPassword = findViewById(R.id.passwordtext);
         signinBtn = findViewById(R.id.login);
-        signupBtn = findViewById(R.id.signup);*/
+        signupBtn = findViewById(R.id.signup);*//*
+
         //following = findViewById(R.id.viewFriendList);
         homeBtn = findViewById(R.id.returnHome);
         addFriends = findViewById(R.id.addFriend);
+        ListViewFriends = findViewById(R.id.listViewFriends);
 
+        friend = findViewById(R.id.eachFriend);
 
+        friend.setText(textForEachFriend);
+
+        adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, freiendsList);
+        ListViewFriends.setAdapter(adapter);
 
 
         homeBtn.setOnClickListener(new View.OnClickListener() {
@@ -63,211 +249,17 @@ public class FriendsActivity extends AppCompatActivity {
             }
         });
 
+
+
     }
+
+
 
 }
 
-
-   /* private void makeJsonObjReq() {
-        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-                Request.Method.GET,
-                URL_GET_LOGIN,
-                null, // Pass null as the request body since it's a GET request
-                new Response.Listener<JSONObject>() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        Log.d("Volley Response", response.toString());
-                        try {
-                            // Parse JSON object data
-                            String name = response.getString("status");
-                            int debug = 1;
-
-                           // msgResponse.setText(name.toString());
-
-
-                            // Populate text views with the parsed data
-                            *//*tvName.setText(name);
-                            tvEmail.setText(email);
-                            tvPhone.setText(phone);*//*
-
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
-                    }
-                }
-        ) {
-            @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
-                return headers;
-            }
-
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
-            }
-        };
-
-        // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-    }
-*/
-    /*private void makeJsonObjReq(String name, String pass) {
-        final String URL = URL_GET_FRIENDS + "?username=" + name + "&password=" + pass;
-        Toast.makeText(getApplicationContext(), URL, Toast.LENGTH_LONG).show();
-        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-                Request.Method.GET,
-                URL,
-                null, // Pass null as the request body since it's a GET request
-                new Response.Listener<JSONObject>() {
-
-                    @Override
-
-                    public void onResponse(JSONObject response) {
-                        Log.d("Volley Response", response.toString());
-                        //Toast.makeText(getApplicationContext(), "blah", Toast.LENGTH_LONG).show();
-
-                        try {
-                            // Parse JSON object data
-                           //String name = response.getString("status");
-
-                            String name = response.getString("message");
-
-                            int debug = 1;
-
-                            if (name.equals("failure")) {
-                                Toast.makeText(getApplicationContext(), "invalid username and password", Toast.LENGTH_LONG).show();
-                            }
-                            else {
-                                Toast.makeText(getApplicationContext(), "Correct", Toast.LENGTH_LONG).show();
-                                SignIn();
-                            }
-                            *//* String passphrase = response.getString("password");
-                            msgResponse.setText(username );*//*
-                            // Populate text views with the parsed data
-                            *//*tvName.setText(name);
-                            tvEmail.setText(email);
-                            tvPhone.setText(phone);*//*
-
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
-                    }
-                }
-        ) {
-            @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
-                return headers;
-            }
-
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
-            }
-        };
-
-        // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-      // Toast.makeText(getApplicationContext(), "blah ", Toast.LENGTH_LONG).show();
-    }
 */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-
-    private void makeJsonObjReq() {
-        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-                Request.Method.GET,
-                URL_GET_LOGIN,
-                null, // Pass null as the request body since it's a GET request
-                new Response.Listener<JSONObject>() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        Log.d("Volley Response", response.toString());
-                        try {
-                            // Parse JSON object data
-                            String name = response.getString("status");
-                            //String email = response.getString("email");
-                            //String phone = response.getString("phone");
-
-                            // Populate text views with the parsed data
-                            // tvName.setText(na
-                            //tvEmail.setText(email);
-                            //tvPhone.setText(phone);
-
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
-                    }
-                }
-        ),
-        {
-            @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
-                return headers;
-            }
-
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
-            }
-        };
-    };
-
-    };
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-
-
-
-    }
-*/
 
 
 

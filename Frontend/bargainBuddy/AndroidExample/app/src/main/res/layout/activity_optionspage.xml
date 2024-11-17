@@ -11,140 +11,212 @@
 
     <ImageView
         android:id="@+id/image"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
+        android:layout_width="150sp"
+        android:layout_height="150sp"
         android:layout_centerHorizontal="true"
         android:src="@drawable/bargainbuddy"
         />
 
+
     <TextView
         android:id="@+id/shop"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="350sp"
+        android:layout_height="38sp"
         android:layout_below="@id/image"
-        android:text="Shop BargainBuddy"
-        android:textSize="24sp"
+        android:text="Shop Bargain Buddy"
+        android:textSize="20sp"
         android:gravity="center"
         android:padding="5dp"
         android:background="@drawable/button_background"
         android:textColor="@color/white"
-        android:layout_marginVertical="5dp"
+        android:layout_marginLeft="49sp"
+        android:layout_marginVertical="12sp"
+        />
+    <ImageView
+        android:id="@+id/shopIMG"
+        android:layout_width="50sp"
+        android:layout_height="50sp"
+        android:layout_alignLeft="@id/shop"
+        android:layout_marginVertical="156sp"
+        android:layout_marginLeft="-53sp"
+        android:src="@drawable/homepage_toshop" />
+
+    <TextView
+        android:id="@+id/purchase"
+        android:layout_width="350sp"
+        android:layout_height="38sp"
+        android:layout_below="@id/Friends"
+        android:text="View Purchase History"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:textColor="@color/white"
+        android:background="@drawable/button_background"
+        android:layout_marginLeft="49sp"
+        android:layout_marginVertical="12sp"
+        />
+    <ImageView
+        android:id="@+id/purchaseIMG"
+        android:layout_width="50sp"
+        android:layout_height="50sp"
+        android:layout_alignLeft="@id/purchase"
+        android:layout_marginVertical="256sp"
+        android:layout_marginLeft="-53sp"
+        android:src="@drawable/homepage_topurchases"
+        />
+
+    <TextView
+        android:id="@+id/wishList"
+        android:layout_width="350sp"
+        android:layout_height="38sp"
+        android:layout_below="@id/messages"
+        android:text="My Wishlist"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:background="@drawable/button_background"
+        android:textColor="@color/white"
+        android:layout_marginLeft="49sp"
+        android:layout_marginVertical="12sp"
+        />
+    <ImageView
+        android:id="@+id/wishlistIMG"
+        android:layout_width="50sp"
+        android:layout_height="50sp"
+        android:layout_alignLeft="@id/wishList"
+        android:layout_marginVertical="356sp"
+        android:layout_marginLeft="-53sp"
+        android:src="@drawable/homepage_towishlist"
+        />
+
+
+
+    <TextView
+        android:id="@+id/Friends"
+        android:layout_width="350sp"
+        android:layout_height="38sp"
+        android:layout_below="@id/shop"
+        android:text="Find Friends"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:background="@drawable/button_background"
+        android:textColor="@color/white"
+        android:layout_marginRight="49sp"
+        />
+    <ImageView
+        android:id="@+id/friendsIMG"
+        android:layout_width="50sp"
+        android:layout_height="50sp"
+        android:layout_alignRight="@id/Friends"
+        android:layout_marginVertical="206sp"
+        android:layout_marginRight="-53sp"
+        android:src="@drawable/homepage_tofriends"
         />
 
     <TextView
         android:id="@+id/messages"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/shop"
-        android:text="Conversations"
-        android:textSize="24sp"
+        android:layout_width="350sp"
+        android:layout_height="38sp"
+        android:layout_below="@id/purchase"
+        android:text="Messaging"
+        android:textSize="20sp"
         android:gravity="center"
         android:padding="5dp"
         android:background="@drawable/button_background"
         android:textColor="@color/white"
-        android:layout_marginVertical="5dp"/>
-
-    <TextView
-        android:id="@+id/wishList"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/messages"
-        android:text="View Wishlist"
-        android:textSize="24sp"
-        android:gravity="center"
-        android:padding="5dp"
-        android:background="@drawable/button_background"
-        android:textColor="@color/white"
-        android:layout_marginVertical="5dp"
+        android:layout_marginRight="49sp"
+        />
+    <ImageView
+        android:id="@+id/messageIMG"
+        android:layout_width="50sp"
+        android:layout_height="50sp"
+        android:layout_alignRight="@id/messages"
+        android:layout_marginVertical="309sp"
+        android:layout_marginRight="-53sp"
+        android:src="@drawable/homepage_tomessaging"
         />
 
     <TextView
         android:id="@+id/Posting"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="350sp"
+        android:layout_height="38sp"
         android:layout_below="@id/wishList"
-        android:layout_marginVertical="5dp"
         android:background="@drawable/button_background"
         android:gravity="center"
         android:padding="5dp"
-        android:text="Make a Post"
+        android:text="Share a Post"
         android:textColor="@color/white"
-        android:textSize="24sp" />
+        android:textSize="20sp"
+        android:layout_marginRight="49sp"
+        />
+    <ImageView
+        android:id="@+id/postIMG"
+        android:layout_width="50sp"
+        android:layout_height="50sp"
+        android:layout_below="@id/wishList"
+        android:layout_alignRight="@id/Posting"
+        android:layout_marginVertical="-8sp"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="-53dp"
+        android:src="@drawable/homepage_topost" />
 
-    <TextView
-        android:id="@+id/Friends"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/Posting"
-        android:text="See my Friends"
-        android:textSize="24sp"
-        android:gravity="center"
-        android:padding="5dp"
-        android:background="@drawable/button_background"
-        android:textColor="@color/white"
-        android:layout_marginVertical="5dp"/>
+
 
     <TextView
         android:id="@+id/Notifications"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/Friends"
-        android:text="Check Notifications"
-        android:textSize="24sp"
+        android:layout_width="95sp"
+        android:layout_height="60sp"
+        android:text="Notifications"
+        android:textSize="14sp"
         android:gravity="center"
         android:padding="5dp"
         android:background="@drawable/button_background"
         android:textColor="@color/white"
-        android:layout_marginVertical="5dp"/>
-
-    <TextView
-        android:id="@+id/purchase"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/Notifications"
-        android:text="Go to Purchase History"
-        android:textSize="24sp"
-        android:gravity="center"
-        android:padding="5dp"
-        android:textColor="@color/white"
-        android:background="@drawable/button_background"
-        android:layout_marginVertical="5dp"/>
+        android:layout_marginVertical="785sp"
+        android:layout_marginLeft="300sp"
+        />
 
     <TextView
         android:id="@+id/editAcc"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/purchase"
-        android:text="Edit Your Account"
-        android:textSize="24sp"
+        android:layout_width="95sp"
+        android:layout_height="60sp"
+        android:text="Account"
+        android:textSize="17sp"
         android:gravity="center"
         android:padding="5dp"
         android:textColor="@color/white"
         android:background="@drawable/button_background"
-        android:layout_marginVertical="5dp"/>
+        android:layout_marginVertical="785sp"
+        android:layout_marginLeft="200sp"
+        />
 
     <TextView
         android:id="@+id/returnHome"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginVertical="800dp"
+        android:layout_width="95sp"
+        android:layout_height="60sp"
         android:background="@drawable/button_background"
         android:gravity="center"
         android:padding="5dp"
-        android:text="Return to Options"
+        android:text="Homepage"
         android:textColor="@color/white"
-        android:textSize="24sp" />
+        android:textSize="17sp"
+        android:layout_marginVertical="785sp"
+        android:layout_marginLeft="100sp"
+        />
 
     <TextView
         android:id="@+id/signOut"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginVertical="750dp"
+        android:layout_width="95sp"
+        android:layout_height="60sp"
         android:background="@drawable/button_background"
         android:gravity="center"
         android:padding="5dp"
         android:text="Sign Out"
         android:textColor="@color/white"
-        android:textSize="24sp" />
+        android:textSize="17sp"
+        android:layout_marginVertical="785sp"
+        android:layout_marginLeft="0sp"
+        />
 
 </RelativeLayout>
