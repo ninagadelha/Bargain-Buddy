@@ -58,7 +58,7 @@ android-build:
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/bargainBuddy/androidExample/gradlew
   script:
-    - cd Frontend/bargainBuddy/androidExample                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+    - cd Frontend/bargainBuddy/androidExample/                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
     - ./gradlew build               # gradle build
   only:
     refs:
