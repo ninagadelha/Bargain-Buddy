@@ -47,16 +47,16 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_optionspage);
-        purchase = findViewById(R.id.purchase);
-        messagesBtn = findViewById(R.id.messages);
-        shopBtn = findViewById(R.id.shop);
-        homeBtn = findViewById(R.id.returnHome);
-        editAcct = findViewById(R.id.editAcc);
-        notifi = findViewById(R.id.Notifications);
-        signOut = findViewById(R.id.signOut);
-        postBtn = findViewById(R.id.Posting);
-        //viewMyFriendsBtn = findViewById(R.id.Friends);
-        wishListBtn = findViewById(R.id.wishList);
+//        purchase = findViewById(R.id.purchase);
+//        messagesBtn = findViewById(R.id.messages);
+//        shopBtn = findViewById(R.id.shop);
+//        homeBtn = findViewById(R.id.returnHome);
+//        editAcct = findViewById(R.id.editAcc);
+//        notifi = findViewById(R.id.Notifications);
+//        signOut = findViewById(R.id.signOut);
+//        postBtn = findViewById(R.id.Posting);
+//        //viewMyFriendsBtn = findViewById(R.id.Friends);
+//        wishListBtn = findViewById(R.id.wishList);
 
         shopBtn.setOnClickListener(new View.OnClickListener() {
             @Override

@@ -26,6 +26,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * WishlistActivity is used to store/edit a specific user's wishlist. The user is able to add items
+ * (future wants or can be used as a normal grocery list), to their list to store for later. The user
+ * is also able to remove/replace (edit) their list whenever they want. The user can also change the
+ * name of their wishlist. All information is saved in real time.
+ */
 public class WishlistActivity extends AppCompatActivity {
 
     /**
