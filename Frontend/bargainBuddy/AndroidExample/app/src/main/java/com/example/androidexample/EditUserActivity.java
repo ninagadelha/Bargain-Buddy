@@ -28,7 +28,7 @@ public class EditUserActivity extends AppCompatActivity {
     int userID;
 
 
-    private static final String URL_EDIT = "http://coms-3090-027.class.las.iastate.edu:8080/edit";
+    private static final String URL_EDIT_USER = "http://coms-3090-027.class.las.iastate.edu:8080/edit";
     //private static final String URL_EDIT = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/edit";
 
     @Override
@@ -116,7 +116,7 @@ public class EditUserActivity extends AppCompatActivity {
      * @param pass
      */
     private void makePUTReq( int id,  String field, String replacement, String pass) {
-        final String URL = URL_EDIT + "?id=" + id + "&field=" + field +"&replacement=" + replacement + "&pass=" + pass;
+        final String URL = URL_EDIT_USER + "?id=" + id + "&field=" + field +"&replacement=" + replacement + "&pass=" + pass;
         JSONObject jsonObject = new JSONObject();
         try {
             //input your API parameters

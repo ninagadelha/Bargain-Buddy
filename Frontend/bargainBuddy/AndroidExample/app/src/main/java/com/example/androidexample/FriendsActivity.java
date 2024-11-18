@@ -41,7 +41,7 @@ public class FriendsActivity extends AppCompatActivity {
     static ArrayList<String> userList = new ArrayList<>();
     ListView listViewFriends;
 
-    String textForEachFriend = OptionsActivity.friendAcctName;
+    //String textForEachFriend = OptionsActivity.friendAcctName;
     String friendId = MainPageActivity.usersID;
 
 
@@ -59,12 +59,16 @@ int pageNum = AllUsers.pageNum;
         homeBtn = findViewById(R.id.returnHome);
         addFriends = findViewById(R.id.addFriend);
         eachFriendTextView = findViewById(R.id.eachFriend);
-        eachFriendTextView.setText(textForEachFriend);
+
+       // eachFriendTextView.setText(textForEachFriend);
         nextFriend = findViewById(R.id.nextFriend);
         nextFriend2 =findViewById(R.id.nextFriend2);
         nextFriend3 = findViewById(R.id.nextFriend3);
         nextFriend4 = findViewById(R.id.nextFriend4);
       
+
+        //eachFriendTextView.setText(textForEachFriend);
+
        // nextFriend = findViewById(R.id.nextFriend);
 
 Intent intent = getIntent();
@@ -110,13 +114,13 @@ if (extras == null){
 
 
         // Set text for eachFriend TextView
-        if (textForEachFriend != null && !textForEachFriend.isEmpty()) {
-            eachFriendTextView.setText(textForEachFriend);
-            eachFriendTextView.setVisibility(View.VISIBLE);
-        } else {
-            eachFriendTextView.setVisibility(View.GONE);
-            Log.d("FriendsActivity", "No friend name available");
-        }
+//        if (textForEachFriend != null && !textForEachFriend.isEmpty()) {
+//            eachFriendTextView.setText(textForEachFriend);
+//            eachFriendTextView.setVisibility(View.VISIBLE);
+//        } else {
+//            eachFriendTextView.setVisibility(View.GONE);
+//            Log.d("FriendsActivity", "No friend name available");
+//        }
 
         // Set up ListView adapter
         adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, friendsList);
@@ -146,7 +150,7 @@ if (extras == null){
         });
 
         // Log for debugging
-        Log.d("FriendsActivity", "Friend Name: " + textForEachFriend);
+        //Log.d("FriendsActivity", "Friend Name: " + textForEachFriend);
         Log.d("FriendsActivity", "Friend ID: " + friendId);
         Log.d("FriendsActivity", "New Friend Name " + newFriendName);
     }
