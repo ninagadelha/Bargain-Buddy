@@ -64,7 +64,7 @@ int pageNum = AllUsers.pageNum;
         nextFriend2 =findViewById(R.id.nextFriend2);
         nextFriend3 = findViewById(R.id.nextFriend3);
         nextFriend4 = findViewById(R.id.nextFriend4);
-        //listViewFriends = findViewById(R.id.listViewFriends);
+      
        // nextFriend = findViewById(R.id.nextFriend);
 
 Intent intent = getIntent();
