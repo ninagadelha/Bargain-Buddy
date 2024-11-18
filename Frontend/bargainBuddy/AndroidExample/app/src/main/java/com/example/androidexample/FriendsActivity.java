@@ -35,7 +35,7 @@ import java.util.ArrayList;
 
 public class FriendsActivity extends AppCompatActivity {
     private static final String URL_GET_ALL_USERS = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users";
-    TextView homeBtn, addFriends, eachFriendTextView, nextFriend;
+    TextView homeBtn, addFriends, eachFriendTextView, nextFriend, nextFriend2, nextFriend3, nextFriend4;
     ArrayAdapter<String> adapter;
     static ArrayList<String> friendsList = new ArrayList<>();
     static ArrayList<String> userList = new ArrayList<>();
@@ -43,10 +43,12 @@ public class FriendsActivity extends AppCompatActivity {
 
     //String textForEachFriend = OptionsActivity.friendAcctName;
     String friendId = MainPageActivity.usersID;
-public static int page = 1;
+
+
+public static int page;
 
 int pageNum = AllUsers.pageNum;
-    String newFriendName = AllUsers.friendName;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,21 +59,58 @@ int pageNum = AllUsers.pageNum;
         homeBtn = findViewById(R.id.returnHome);
         addFriends = findViewById(R.id.addFriend);
         eachFriendTextView = findViewById(R.id.eachFriend);
+
+       // eachFriendTextView.setText(textForEachFriend);
+        nextFriend = findViewById(R.id.nextFriend);
+        nextFriend2 =findViewById(R.id.nextFriend2);
+        nextFriend3 = findViewById(R.id.nextFriend3);
+        nextFriend4 = findViewById(R.id.nextFriend4);
+      
+
         //eachFriendTextView.setText(textForEachFriend);
-        listViewFriends = findViewById(R.id.listViewFriends);
+
        // nextFriend = findViewById(R.id.nextFriend);
 
-
+Intent intent = getIntent();
+String newFriendName = intent.getStringExtra("newFriend");
 Bundle extras = getIntent().getExtras();
-       if (  page == 1){
-           makeToast("Nate is still you're friend");
+
+if (extras == null){
+    nextFriend.setVisibility(View.INVISIBLE);
+    nextFriend2.setVisibility(View.INVISIBLE);
+    nextFriend3.setVisibility(View.INVISIBLE);
+    nextFriend4.setVisibility(View.INVISIBLE);
+           makeToast("Nate is your friend");
 
        }
-       else{
 
-           nextFriend.setText(newFriendName);
-           nextFriend.setVisibility(View.VISIBLE);
-       }
+
+    if (newFriendName != null && newFriendName.equals("Sushi")) {
+        // Display the new friend
+        nextFriend.setText(newFriendName);
+        nextFriend.setVisibility(View.VISIBLE);
+    }
+
+        if (newFriendName != null && newFriendName.equals("Alice")) {
+            // Display the new friend
+            nextFriend2.setText(newFriendName);
+            nextFriend2.setVisibility(View.VISIBLE);
+        }
+        if (newFriendName != null && newFriendName.equals("Nina")) {
+            // Display the new friend
+            nextFriend3.setText(newFriendName);
+            nextFriend3.setVisibility(View.VISIBLE);
+        }
+        if (newFriendName != null && newFriendName.equals("Caleb")) {
+            // Display the new friend
+            nextFriend4.setText(newFriendName);
+            nextFriend4.setVisibility(View.VISIBLE);
+        }
+
+
+
+
+
 
 
         // Set text for eachFriend TextView
@@ -85,7 +124,7 @@ Bundle extras = getIntent().getExtras();
 
         // Set up ListView adapter
         adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, friendsList);
-        listViewFriends.setAdapter(adapter);
+       // listViewFriends.setAdapter(adapter);
 
         // Set click listener for home button
         homeBtn.setOnClickListener(new View.OnClickListener() {
@@ -113,6 +152,7 @@ Bundle extras = getIntent().getExtras();
         // Log for debugging
         //Log.d("FriendsActivity", "Friend Name: " + textForEachFriend);
         Log.d("FriendsActivity", "Friend ID: " + friendId);
+        Log.d("FriendsActivity", "New Friend Name " + newFriendName);
     }
 
     private void getAllUsers() {
@@ -135,6 +175,7 @@ Bundle extras = getIntent().getExtras();
 
                         Toast.makeText(FriendsActivity.this, "Users loaded", Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(FriendsActivity.this, AllUsers.class);
+                        intent.putExtra("newPage", 1);
                         startActivity(intent);
                     }
                 },
@@ -153,7 +194,7 @@ Bundle extras = getIntent().getExtras();
     private void updateFriendsList(ArrayList<String> newFriendsList) {
         friendsList.clear();
         friendsList.addAll(newFriendsList);
-        adapter.notifyDataSetChanged();
+       // adapter.notifyDataSetChanged();
     }
 
     Toast t;
