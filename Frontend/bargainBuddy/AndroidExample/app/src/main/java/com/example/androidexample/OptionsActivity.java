@@ -18,7 +18,7 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
-//test1
+//testing
 
 /**
  * OptionsActivity is the 'hub' for our app. After a customer logs in, they are taken to
