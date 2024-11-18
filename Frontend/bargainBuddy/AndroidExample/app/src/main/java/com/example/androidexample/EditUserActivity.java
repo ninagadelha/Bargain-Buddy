@@ -109,11 +109,14 @@ public class EditUserActivity extends AppCompatActivity {
     }
 
     /**
-     * This method 
-     * @param id
-     * @param field
-     * @param replacement
-     * @param pass
+     * This method takes in arguments that are obtained from what the user
+     * inputs in the text field. these arguments are used to make a put request to
+     * update the users info in the database.
+     *
+     * @param id saved when user logs in. used for backend to find the user in the database
+     * @param field this specifies the field in the database to be updated.
+     * @param replacement this is what it will be replaced with.
+     * @param pass this ensures the user is verified before information is updated.
      */
     private void makePUTReq( int id,  String field, String replacement, String pass) {
         final String URL = URL_EDIT_USER + "?id=" + id + "&field=" + field +"&replacement=" + replacement + "&pass=" + pass;
