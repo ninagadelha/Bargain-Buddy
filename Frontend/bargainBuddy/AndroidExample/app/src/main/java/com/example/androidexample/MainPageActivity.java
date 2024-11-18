@@ -138,9 +138,9 @@ public class MainPageActivity extends AppCompatActivity {
                                 String responseMSG2 = response.getString("username");
                                 String responseMSG3 = response.getString("password");
 
-                                if (responseMSG2.equals("John") && responseMSG3.equals("WACKY")) {
+
                                     SignIn();
-                                }
+
                             }
                            /* responseMSG = response.getString("id");
                             responseMSG2 = response.getString("username");

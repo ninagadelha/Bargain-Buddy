@@ -108,6 +108,13 @@ public class EditUserActivity extends AppCompatActivity {
 
     }
 
+    /**
+     * This method 
+     * @param id
+     * @param field
+     * @param replacement
+     * @param pass
+     */
     private void makePUTReq( int id,  String field, String replacement, String pass) {
         final String URL = URL_EDIT + "?id=" + id + "&field=" + field +"&replacement=" + replacement + "&pass=" + pass;
         JSONObject jsonObject = new JSONObject();
