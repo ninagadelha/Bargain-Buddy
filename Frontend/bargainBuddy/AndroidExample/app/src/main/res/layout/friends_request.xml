@@ -9,13 +9,12 @@
         android:id="@+id/returnHome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/messages"
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
         android:textColor="@color/white"
         android:layout_marginVertical="5dp"
-        android:background="@drawable/button_background"
+        android:background="@drawable/button"
         android:text="Home"
         android:clickable="true"/>
 
@@ -23,13 +22,12 @@
         android:id="@+id/signOut"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/messages"
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
         android:textColor="@color/white"
         android:layout_marginVertical="5dp"
-        android:background="@drawable/button_background"
+        android:background="@drawable/button"
         android:text="Sign Out"
         android:clickable="true"/>
 
@@ -37,13 +35,12 @@
         android:id="@+id/addFriend"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/messages"
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
         android:textColor="@color/white"
         android:layout_marginTop="500dp"
-        android:background="@drawable/button_background"
+        android:background="@drawable/button"
         android:text="Add A Friend"
         android:clickable="true"/>
 
@@ -56,7 +53,7 @@
         android:padding="5dp"
         android:textColor="@color/white"
         android:layout_marginVertical="-500dp"
-        android:background="@drawable/button_background"
+        android:background="@drawable/button"
         android:clickable="true"
         />
 
@@ -68,7 +65,7 @@
         android:gravity="center"
         android:padding="5dp"
         android:textColor="@color/white"
-        android:background="@drawable/button_background"
+        android:background="@drawable/button"
         android:visibility="invisible"
         android:clickable="true"
         />
