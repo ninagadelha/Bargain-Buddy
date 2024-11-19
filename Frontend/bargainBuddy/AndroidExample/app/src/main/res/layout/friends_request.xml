@@ -48,6 +48,8 @@
         android:id="@+id/eachFriend"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_below="@id/signOut"
+        android:layout_marginTop="10dp"
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
@@ -61,6 +63,7 @@
         android:id="@+id/nextFriend"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_below = "@id/eachFriend"
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
@@ -70,10 +73,53 @@
         android:clickable="true"
         />
 
-    <ListView
-        android:id="@+id/listViewFriends"
+    <TextView
+        android:id="@+id/nextFriend3"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_height="wrap_content"
+        android:layout_below = "@id/nextFriend2"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:textColor="@color/white"
+        android:layout_marginVertical="5dp"
+        android:background="@drawable/button_background"
+        android:clickable="true"
+        />
+    <TextView
+        android:id="@+id/nextFriend4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below = "@id/nextFriend3"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:textColor="@color/white"
+        android:layout_marginVertical="5dp"
+        android:background="@drawable/button_background"
+        android:clickable="true"
+        />
+
+    <TextView
+        android:id="@+id/addFriend"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/messages"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:textColor="@color/white"
+        android:layout_marginTop="200dp"
+        android:background="@drawable/button_background"
+        android:text="Add A Friend"
+        android:clickable="true"/>
+
+
+
+
+
+
+
+
 
 </LinearLayout>
