@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:padding="10dp"
     android:background="@color/R_PrimaryVarient"
-    tools:context=".MainPageActivity">
+    tools:context=".SigninActivity">
 
     <TextView
         android:id="@+id/titleText"
@@ -29,7 +29,7 @@
             android:id="@+id/add1"
             android:layout_width="30sp"
             android:layout_height="wrap_content"
-            android:src="@drawable/add_item"
+            android:src="@drawable/wishlist_additem"
             android:layout_marginEnd="8dp"/>
 
         <EditText

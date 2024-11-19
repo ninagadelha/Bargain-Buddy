@@ -2,11 +2,11 @@
 <RelativeLayout
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
-    tools:context=".MainPageActivity"
+    tools:context=".SigninActivity"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
     android:padding="10dp"
-    android:background="@color/R_PrimaryDark">
+    android:background="@color/blue">
 
     <ImageView
         android:id="@+id/logo"
@@ -24,7 +24,7 @@
         android:textSize="43sp"
         android:textColor="@color/navy"
         android:textStyle="bold"
-        android:fontFamily="@font/text3"
+        android:fontFamily="@font/btn_text"
         android:layout_marginTop="35dp"
         />
 
@@ -46,7 +46,7 @@
             android:textColor="@color/R_PrimaryDark"
             android:textSize="40sp"
             android:textStyle="bold"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:layout_marginTop="5dp"/>
 
         <TextView
@@ -57,7 +57,7 @@
             android:text="SHOP ALL PRODUCTS"
             android:textColor="@color/orange"
             android:textSize="20sp"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:layout_marginTop="45dp"/>
 
     </FrameLayout>
@@ -78,8 +78,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="FRIENDS"
-            android:textColor="@color/R_PrimaryDark"
-            android:fontFamily="@font/text3"
+            android:textColor="@color/blue"
+            android:fontFamily="@font/btn_text"
             android:textStyle="bold"
             android:textSize="40sp"
             android:layout_marginTop="5dp"/>
@@ -91,7 +91,7 @@
             android:layout_gravity="center"
             android:text="SEARCH AND ADD"
             android:textColor="@color/orange"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp"
             android:layout_marginTop="45dp"/>
 
@@ -112,9 +112,9 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="WISHLIST"
-            android:textColor="@color/R_PrimaryDark"
+            android:textColor="@color/blue"
             android:textSize="40sp"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textStyle="bold"
             android:layout_marginTop="5dp"/>
 
@@ -125,7 +125,7 @@
             android:layout_gravity="center"
             android:text="SAVE FUTURE BUYS"
             android:textColor="@color/orange"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp"
             android:layout_marginTop="45dp"/>
 
@@ -147,9 +147,9 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="MESSAGE"
-            android:textColor="@color/R_PrimaryDark"
+            android:textColor="@color/blue"
             android:textSize="40sp"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textStyle="bold"
             android:layout_marginTop="5dp"/>
 
@@ -160,7 +160,7 @@
             android:layout_gravity="center"
             android:text="CHAT WITH FRIENDS"
             android:textColor="@color/orange"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp"
             android:layout_marginTop="45dp"/>
 
@@ -181,8 +181,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="ORDERS"
-            android:textColor="@color/R_PrimaryDark"
-            android:fontFamily="@font/text3"
+            android:textColor="@color/blue"
+            android:fontFamily="@font/btn_text"
             android:textStyle="bold"
             android:textSize="40sp"
             android:layout_marginTop="5dp"/>
@@ -195,7 +195,7 @@
             android:textAlignment="center"
             android:text="VIEW\nPURCHASE HISTORY"
             android:textColor="@color/orange"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp"
             android:layout_marginTop="45dp"/>
 
@@ -217,8 +217,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="FEED"
-            android:textColor="@color/R_PrimaryDark"
-            android:fontFamily="@font/text3"
+            android:textColor="@color/blue"
+            android:fontFamily="@font/btn_text"
             android:textStyle="bold"
             android:textSize="40sp"
             android:layout_marginTop="5dp"/>
@@ -230,7 +230,7 @@
             android:layout_gravity="center"
             android:text="POST AND INTERACT"
             android:textColor="@color/orange"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp"
             android:layout_marginTop="45dp"/>
 
@@ -248,7 +248,7 @@
         android:id="@+id/signoutBTN_t"
         android:layout_width="95dp"
         android:layout_height="65dp"
-        android:background="@drawable/var_button"
+        android:background="@drawable/button_var"
         android:layout_below="@id/welcome_txt"
         android:layout_marginTop="700dp">
 
@@ -260,7 +260,7 @@
             android:text="SIGNOUT"
             android:textColor="@color/orange"
             android:textStyle="bold"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp" />
 
     </FrameLayout>
@@ -270,7 +270,7 @@
         android:id="@+id/accountBTN_t"
         android:layout_width="95dp"
         android:layout_height="65dp"
-        android:background="@drawable/var_button"
+        android:background="@drawable/button_var"
         android:layout_below="@id/welcome_txt"
         android:layout_marginTop="700dp"
         android:layout_marginLeft="100dp">
@@ -283,7 +283,7 @@
             android:text="ACCOUNT"
             android:textColor="@color/orange"
             android:textStyle="bold"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp" />
 
     </FrameLayout>
@@ -293,7 +293,7 @@
         android:id="@+id/homepageBTN_t"
         android:layout_width="95dp"
         android:layout_height="65dp"
-        android:background="@drawable/var_button"
+        android:background="@drawable/button_var"
         android:layout_below="@id/welcome_txt"
         android:layout_marginTop="700dp"
         android:layout_marginLeft="200dp">
@@ -306,7 +306,7 @@
             android:text="HOME"
             android:textColor="@color/orange"
             android:textStyle="bold"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp" />
 
     </FrameLayout>
@@ -316,7 +316,7 @@
         android:id="@+id/notiBTN_t"
         android:layout_width="95dp"
         android:layout_height="65dp"
-        android:background="@drawable/var_button"
+        android:background="@drawable/button_var"
         android:layout_below="@id/welcome_txt"
         android:layout_marginTop="700dp"
         android:layout_marginLeft="300dp">
@@ -329,7 +329,7 @@
             android:text="NOTIs"
             android:textColor="@color/orange"
             android:textStyle="bold"
-            android:fontFamily="@font/text3"
+            android:fontFamily="@font/btn_text"
             android:textSize="20sp" />
 
     </FrameLayout>

@@ -4,22 +4,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 import org.java_websocket.handshake.ServerHandshake;
-import com.android.volley.AuthFailureError;
-import com.android.volley.Request;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.VolleyLog;
-import com.android.volley.toolbox.JsonObjectRequest;
-import org.json.JSONException;
-import org.json.JSONObject;
-import java.util.HashMap;
-import java.util.Map;
 
 //testing
 
@@ -30,7 +17,7 @@ import java.util.Map;
  * usually an option to take the user back here. This can be thought of as the homepage
  * @author Nina Gadelha
  */
-public class OptionsActivity extends AppCompatActivity implements WebSocketListener {
+public class HomepageActivity extends AppCompatActivity implements WebSocketListener {
 
     /**
      * All TextView buttons are only used to take a user from this page to another.
@@ -83,7 +70,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_store.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, RetailerShopActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, RetailerShopActivity.class);
                 startActivity(intent);
             }
         });
@@ -91,7 +78,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_friends.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, SigninActivity.class);
                 startActivity(intent);
             }
         });
@@ -99,7 +86,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_wishlist.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, WishlistActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, WishlistActivity.class);
                 startActivity(intent);
             }
         });
@@ -107,7 +94,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_message.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, ConvoTypeActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, ConvoTypeActivity.class);
                 startActivity(intent);
             }
         });
@@ -115,7 +102,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_orders.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, SigninActivity.class);
                 startActivity(intent);
             }
         });
@@ -123,7 +110,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_feed.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, PostActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, PostActivity.class);
                 startActivity(intent);
             }
         });
@@ -131,7 +118,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_signout_T.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, SigninActivity.class);
                 startActivity(intent);
             }
         });
@@ -139,7 +126,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_account_T.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, EditUserActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, EditUserActivity.class);
                 startActivity(intent);
             }
         });
@@ -147,7 +134,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTN_homepage_t.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, OptionsActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, HomepageActivity.class);
                 startActivity(intent);
             }
         });
@@ -155,7 +142,7 @@ public class OptionsActivity extends AppCompatActivity implements WebSocketListe
         BTB_noti_t.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(OptionsActivity.this, NotificationsActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, NotificationsActivity.class);
                 startActivity(intent);
             }
         });

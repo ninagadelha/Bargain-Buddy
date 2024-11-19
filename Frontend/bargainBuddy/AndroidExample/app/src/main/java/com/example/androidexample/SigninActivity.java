@@ -3,13 +3,12 @@ package com.example.androidexample;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
-import android.widget.TextView;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import com.android.volley.AuthFailureError;
@@ -24,11 +23,11 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import java.util.HashMap;
 import java.util.Map;
 
-public class MainPageActivity extends AppCompatActivity {
+public class SigninActivity extends AppCompatActivity {
 
     private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/";
     EditText userName, userPassword;
-    TextView signinBtn, signupBtn, homeBtn;
+    FrameLayout signinBtn, signupBtn, homeBtn;
     public static String username, password, email, usersID;
     boolean isNULL;
 
@@ -42,9 +41,8 @@ public class MainPageActivity extends AppCompatActivity {
 
         userName = findViewById(R.id.usernametext);
         userPassword = findViewById(R.id.passwordtext);
-        signinBtn = findViewById(R.id.login);
-        signupBtn = findViewById(R.id.signup);
-        homeBtn = findViewById(R.id.returnHome);
+        signinBtn = findViewById(R.id.signin_BTN);
+        signupBtn = findViewById(R.id.signup_BTN);
 
         isNULL = true;
 
@@ -66,23 +64,15 @@ public class MainPageActivity extends AppCompatActivity {
                 }
 
                 //makeJsonObjReq(username, password);
-                SignIn();
-                //SignInRetailer();
+                //SignIn();
+                SignInRetailer();
             }
         });
 
         signupBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(MainPageActivity.this, NewUserActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        homeBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(MainPageActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(SigninActivity.this, NewUserActivity.class);
                 startActivity(intent);
             }
         });
@@ -91,13 +81,13 @@ public class MainPageActivity extends AppCompatActivity {
 
     private void SignIn() {
         Toast.makeText(getApplicationContext(), "Customer sign in", Toast.LENGTH_LONG).show();
-        Intent intent = new Intent(MainPageActivity.this, OptionsActivity.class);
+        Intent intent = new Intent(SigninActivity.this, HomepageActivity.class);
         startActivity(intent);
     }
 
     private void SignInRetailer(){
         Toast.makeText(getApplicationContext(), "Retailer sign in", Toast.LENGTH_LONG).show();
-        Intent intent1 = new Intent(MainPageActivity.this, RetailerOptionsActivity.class);
+        Intent intent1 = new Intent(SigninActivity.this, RetailerHomepageActivity.class);
         startActivity(intent1);
     }
 

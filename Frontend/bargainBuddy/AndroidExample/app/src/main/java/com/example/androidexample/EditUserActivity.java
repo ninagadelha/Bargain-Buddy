@@ -101,7 +101,7 @@ public class EditUserActivity extends AppCompatActivity {
        returnHome.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(EditUserActivity.this, OptionsActivity.class);
+                Intent intent = new Intent(EditUserActivity.this, HomepageActivity.class);
                 startActivity(intent);
             }
         });

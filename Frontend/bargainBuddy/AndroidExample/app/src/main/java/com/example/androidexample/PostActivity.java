@@ -24,21 +24,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.android.volley.Request;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
 import com.android.volley.VolleyLog;
-import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.bumptech.glide.Glide;
 
 import org.java_websocket.handshake.ServerHandshake;
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class PostActivity extends AppCompatActivity implements WebSocketListener {
     private static final String URL_POST_CREATE = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/post/create";
@@ -50,7 +44,7 @@ public class PostActivity extends AppCompatActivity implements WebSocketListener
     Button postBtn, selectImageBtn;
     ImageView imagePreview;
     String postMessage;
-    String author = MainPageActivity.username;
+    String author = SigninActivity.username;
     int postID;
     boolean isImageSelected = false;
     ArrayAdapter<String> adapter;
@@ -116,12 +110,12 @@ public class PostActivity extends AppCompatActivity implements WebSocketListener
         listViewPosts.setAdapter(adapter);
 
         homeBtn.setOnClickListener(view -> {
-            Intent intent = new Intent(PostActivity.this, OptionsActivity.class);
+            Intent intent = new Intent(PostActivity.this, HomepageActivity.class);
             startActivity(intent);
         });
 
         signOut.setOnClickListener(view -> {
-            Intent intent = new Intent(PostActivity.this, MainPageActivity.class);
+            Intent intent = new Intent(PostActivity.this, SigninActivity.class);
             startActivity(intent);
         });
 
