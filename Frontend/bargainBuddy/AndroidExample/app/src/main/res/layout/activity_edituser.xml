@@ -85,7 +85,7 @@
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
-        android:background="@drawable/button_background"
+        android:background="@drawable/button"
         android:textColor="@color/white"
         android:layout_marginVertical="10dp"
         />
@@ -99,7 +99,7 @@
         android:textSize="24sp"
         android:gravity="center"
         android:padding="5dp"
-        android:background="@drawable/button_background"
+        android:background="@drawable/button"
         android:textColor="@color/white"
         android:layout_marginVertical="700dp"
         />
