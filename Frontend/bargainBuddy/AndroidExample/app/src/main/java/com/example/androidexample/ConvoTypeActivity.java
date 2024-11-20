@@ -45,7 +45,7 @@ public class ConvoTypeActivity extends AppCompatActivity implements WebSocketLis
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(ConvoTypeActivity.this, SigninActivity.class);
+                Intent intent = new Intent(ConvoTypeActivity.this, HomepageActivity.class);
                 startActivity(intent);
             }
         });

@@ -31,7 +31,7 @@ public class AllUsers extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.all_users);
 
-        FriendsActivity.page = 2;
+
         // Initialize views
         homeBtn = findViewById(R.id.returnHome);
         userone = findViewById(R.id.user1);
@@ -47,17 +47,62 @@ public class AllUsers extends AppCompatActivity {
         userthree.setText(listOfUsers.get(2));
         userfour.setText(listOfUsers.get(3));
 
-        friendName = (String) userone.getText();
+
         userone.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View view) {
+                FriendsActivity.page = 2;
+                friendName = userone.getText().toString();
+
                 Intent intent = new Intent(AllUsers.this, FriendsActivity.class);
-                intent.putExtra("newFriend", 1);
+                intent.putExtra("newFriend", friendName);
                 startActivity(intent);
             }
         });
 
+        usertwo.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                FriendsActivity.page = 2;
+                friendName = usertwo.getText().toString();
+
+                Intent intent = new Intent(AllUsers.this, FriendsActivity.class);
+                intent.putExtra("newFriend", friendName);
+                startActivity(intent);
+            }
+        });
+
+        userthree.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                FriendsActivity.page = 2;
+                friendName = userthree.getText().toString();
+
+                Intent intent = new Intent(AllUsers.this, FriendsActivity.class);
+                intent.putExtra("newFriend", friendName);
+                startActivity(intent);
+            }
+        });
+
+
+        userfour.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                FriendsActivity.page = 2;
+                friendName = userfour.getText().toString();
+
+                Intent intent = new Intent(AllUsers.this, FriendsActivity.class);
+                intent.putExtra("newFriend", friendName);
+                startActivity(intent);
+            }
+        });
+
+
+        Log.d("AllUsers", "Friend ID: " + friendName);
 
         /*LinearLayout container = findViewById(R.id.container);
         TextView[] textViews = new TextView[4]; // Create an array of 5 TextViews

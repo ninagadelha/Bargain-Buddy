@@ -4,6 +4,12 @@ package application.WebAPI;
 
 //WebAPI controller for Ebay developer API
 
+import application.Posts.PostDTO;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -20,6 +26,16 @@ public class APIController {
     @Autowired
     private EbayAuth auth;
 
+
+    @Operation(summary = "Gets items in the product catalog")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200",
+                    description = "Successfully retrieved items in catalog",
+                    content = @Content),
+            @ApiResponse(responseCode = "500",
+                    description = "Token authentication error",
+                    content = @Content)
+    })
     @GetMapping(path = "/searchProducts")
     public String searchItems(@RequestParam String query) throws Exception {
         String url = "https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=" + query;

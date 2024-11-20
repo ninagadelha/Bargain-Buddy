@@ -78,7 +78,7 @@ public class HomepageActivity extends AppCompatActivity implements WebSocketList
         BTN_friends.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(HomepageActivity.this, SigninActivity.class);
+                Intent intent = new Intent(HomepageActivity.this, FriendsActivity.class);
                 startActivity(intent);
             }
         });

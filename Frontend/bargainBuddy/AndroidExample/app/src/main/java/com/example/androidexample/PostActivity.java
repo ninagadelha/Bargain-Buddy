@@ -55,21 +55,45 @@ public class PostActivity extends AppCompatActivity implements WebSocketListener
 
     //Image Adapter Class
     private class ImageAdapter extends BaseAdapter {
+        /**
+         *
+         * @return returns the number of images in the gridview
+         */
         @Override
         public int getCount() {
             return 1;
         }
 
+        /**
+         * this method is not used for implementing the grid view for the images.
+         * @param position this parameter specifies the index that the image object that will be returned is
+         * @return this returns 0 because there are no images in the array using a hard coded image
+         */
         @Override
         public Object getItem(int position) {
             return 0;
         }
 
+        /**
+         *
+         * @param position
+         * @return
+         */
         @Override
         public long getItemId(int position) {
             return position;
         }
 
+        /**
+         * This method creates an image view that will be used when it is called in the post
+         * request method.
+         *
+         * @param position
+         * @param convertView if this is null an image view will be displayed, otherwise it will
+         *                    be converted to whatever the is specified i.e. TextView etc.
+         * @param parent
+         * @return returns the image view that is created
+         */
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
             ImageView imageView;
@@ -109,11 +133,19 @@ public class PostActivity extends AppCompatActivity implements WebSocketListener
         adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, postList);
         listViewPosts.setAdapter(adapter);
 
+        /**
+         * This is a button that is linked to a textview. It returns you to the options page when
+         * it is clicked
+         */
+
         homeBtn.setOnClickListener(view -> {
             Intent intent = new Intent(PostActivity.this, HomepageActivity.class);
             startActivity(intent);
         });
 
+        /**
+         * the signout button will take you to the login/singup page when clicked.
+         */
         signOut.setOnClickListener(view -> {
             Intent intent = new Intent(PostActivity.this, SigninActivity.class);
             startActivity(intent);
@@ -162,7 +194,7 @@ public class PostActivity extends AppCompatActivity implements WebSocketListener
         });
 
     }
-    private void showImageSelectionDialog() {
+    /*private void showImageSelectionDialog() {
         // Inflate the GridView layout
         View dialogView = getLayoutInflater().inflate(R.layout.post_activity, null);
         GridView gridView = dialogView.findViewById(R.id.gridView);
@@ -192,8 +224,18 @@ public class PostActivity extends AppCompatActivity implements WebSocketListener
             // Dismiss the dialog
             dialog.dismiss();
         });
-    }
+    }*/
 
+    /**
+     * this method is the volley request that is made to the backend when a user attempts to make a post. The information for the
+     * caption, author id, and/or retailer id are passed as parameters. This is then saved in table in the backend.
+     *
+     * @param caption this is the actual text that the user enters and then is displayed when they hit post
+     *                it is saved in an edit text view and the string is obtained and used as the parameter.
+     * @param authorID this is what is used to find the authors name in the database.
+     *                 Then it the authors name is displayed below the post. The authors name is usually saved when they log in
+     * @param retailerID this is what is used to find the retailer that made the post. If they are logged in as a retailer this is used instead of author id.
+     */
     private void postRequest(String caption, int authorID, int retailerID) {
         JSONObject jsonObject = new JSONObject();
         try {
@@ -231,6 +273,12 @@ public class PostActivity extends AppCompatActivity implements WebSocketListener
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 
+    /**
+     * This method sends a delete request to the backend to remove the post from the table.
+     * @param position this parameter specifies which post in the posts array should be
+     *                 removed.
+     *
+     */
     public void makeDELETErequest(final int position) {
         String URL = URL_POST_DELETE + "?postId=" + postID;
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.DELETE, URL, null,
