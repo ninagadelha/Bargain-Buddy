@@ -21,8 +21,6 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
 
 /**
  * RetailerShopActivity is a page only Retailers (users with type 2) have access to. Here, they
@@ -110,7 +108,7 @@ public class RetailerShopActivity extends AppCompatActivity {
         });
 
         homeBtn.setOnClickListener(view -> {
-            Intent intent = new Intent(RetailerShopActivity.this, MainPageActivity.class);
+            Intent intent = new Intent(RetailerShopActivity.this, SigninActivity.class);
             startActivity(intent);
         });
 

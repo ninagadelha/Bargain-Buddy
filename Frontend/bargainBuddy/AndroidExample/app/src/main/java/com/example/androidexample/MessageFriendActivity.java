@@ -52,7 +52,7 @@ public class MessageFriendActivity extends AppCompatActivity implements WebSocke
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(MessageFriendActivity.this, OptionsActivity.class);
+                Intent intent = new Intent(MessageFriendActivity.this, HomepageActivity.class);
                 startActivity(intent);
             }
         });

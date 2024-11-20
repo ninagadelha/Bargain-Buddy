@@ -55,7 +55,7 @@ public class DeleteUserActivity extends AppCompatActivity {
                     return;
                 }
 
-                Intent intent5 = new Intent(DeleteUserActivity.this, MainPageActivity.class);
+                Intent intent5 = new Intent(DeleteUserActivity.this, SigninActivity.class);
                 startActivity(intent5);
 
                 //deleteData(idKey);
@@ -66,7 +66,7 @@ public class DeleteUserActivity extends AppCompatActivity {
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(DeleteUserActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(DeleteUserActivity.this, SigninActivity.class);
                 startActivity(intent);
             }
         });

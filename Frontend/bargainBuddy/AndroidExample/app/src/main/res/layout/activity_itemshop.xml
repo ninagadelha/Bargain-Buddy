@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:padding="10dp"
     android:background="@color/R_PrimaryVarient"
-    tools:context=".MainPageActivity"
+    tools:context=".SigninActivity"
     android:orientation="vertical">
 
     <RelativeLayout
@@ -29,7 +29,7 @@
             android:layout_toRightOf="@+id/addNewItem"
             android:layout_marginLeft="7sp"
             android:layout_centerVertical="true"
-            android:src="@drawable/add_item"/>
+            android:src="@drawable/wishlist_additem"/>
 
     </RelativeLayout>
 

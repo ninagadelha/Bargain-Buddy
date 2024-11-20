@@ -5,21 +5,10 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
-import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.android.volley.Request;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonArrayRequest;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.util.ArrayList;
 
@@ -35,7 +24,7 @@ public class AllUsers extends AppCompatActivity {
     public static int pageNum = FriendsActivity.page;
 
     //String textForEachFriend = OptionsActivity.friendAcctName;
-    String friendId = MainPageActivity.usersID;
+    String friendId = SigninActivity.usersID;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -144,7 +133,7 @@ public class AllUsers extends AppCompatActivity {
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(AllUsers.this, OptionsActivity.class);
+                Intent intent = new Intent(AllUsers.this, HomepageActivity.class);
                 startActivity(intent);
             }
         });

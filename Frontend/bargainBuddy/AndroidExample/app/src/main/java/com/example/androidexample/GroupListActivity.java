@@ -136,7 +136,7 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
 
                 WebSocketManager2.getInstance().connectWebSocket(serverUrl);     //URL
                 WebSocketManager2.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);
-                Intent intent = new Intent(GroupListActivity.this, FoodChat.class);
+                Intent intent = new Intent(GroupListActivity.this, Groupchat_food.class);
                 startActivity(intent);
             }
         });
@@ -148,7 +148,7 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
 
                 WebSocketManager3.getInstance().connectWebSocket(serverUrl);     //URL
                 WebSocketManager3.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);
-                Intent intent = new Intent(GroupListActivity.this, ClothesChat.class);
+                Intent intent = new Intent(GroupListActivity.this, Groupchat_clothes.class);
                 startActivity(intent);
             }
         });
@@ -160,7 +160,7 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
 
                 WebSocketManager4.getInstance().connectWebSocket(serverUrl);     //URL
                 WebSocketManager4.getInstance().setWebSocketListener((WebSocketListener) GroupListActivity.this);
-                Intent intent = new Intent(GroupListActivity.this, ClothesChat.class);
+                Intent intent = new Intent(GroupListActivity.this, Groupchat_clothes.class);
                 startActivity(intent);
             }
         });
@@ -169,7 +169,7 @@ public class GroupListActivity extends AppCompatActivity implements WebSocketLis
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(GroupListActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(GroupListActivity.this, SigninActivity.class);
                 startActivity(intent);
             }
         });

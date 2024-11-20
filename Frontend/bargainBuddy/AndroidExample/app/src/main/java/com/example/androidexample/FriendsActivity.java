@@ -9,25 +9,14 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import android.widget.EditText;
-import android.widget.TextView;
-import android.widget.Toast;
-
-import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.JsonObjectRequest;
 
-import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -42,12 +31,10 @@ public class FriendsActivity extends AppCompatActivity {
     ListView listViewFriends;
 
     //String textForEachFriend = OptionsActivity.friendAcctName;
-    String friendId = MainPageActivity.usersID;
 
-
-public static int page;
-
-int pageNum = AllUsers.pageNum;
+    String friendId = SigninActivity.usersID;
+    public static int page = 1;
+    int pageNum = AllUsers.pageNum;
 
 
     @Override
@@ -62,7 +49,7 @@ int pageNum = AllUsers.pageNum;
 
        // eachFriendTextView.setText(textForEachFriend);
         nextFriend = findViewById(R.id.nextFriend);
-        nextFriend2 =findViewById(R.id.nextFriend2);
+        //nextFriend2 =findViewById(R.id.nextFriend2);
         nextFriend3 = findViewById(R.id.nextFriend3);
         nextFriend4 = findViewById(R.id.nextFriend4);
       
@@ -130,7 +117,7 @@ if (extras == null){
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(FriendsActivity.this, OptionsActivity.class);
+                Intent intent = new Intent(FriendsActivity.this, HomepageActivity.class);
                 startActivity(intent);
             }
         });

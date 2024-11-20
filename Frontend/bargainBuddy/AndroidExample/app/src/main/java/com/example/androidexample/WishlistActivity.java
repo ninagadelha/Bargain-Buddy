@@ -43,7 +43,7 @@ public class WishlistActivity extends AppCompatActivity {
      * These are buttons. The homeBTN takes the user back to the homepgae and then getListBTN
      * sends a GET request to obtain their wishlist.
      */
-    private TextView homeBTN, getListBTN;
+    private TextView homeBTN;
 
     /**
      * This URL is the base url used to build off to make more specific request (maps to backend)
@@ -81,7 +81,7 @@ public class WishlistActivity extends AppCompatActivity {
      * Enter is used to add the item to the user's wishlist. updateWlist is used to update the
      * listName after the new name is typed
      */
-    ImageView enter, updateWlist;
+    ImageView enter, updateWlist, getListBTN;
 
     /**
      * OnCreate methods sets up the basic view for the Wishlist activity. All buttons and field
@@ -105,7 +105,7 @@ public class WishlistActivity extends AppCompatActivity {
         adapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, UserWishlist);
         listView.setAdapter(adapter);
         homeBTN = findViewById(R.id.returnHomeBTN);
-        getListBTN = findViewById(R.id.getWishlist1);
+        getListBTN = findViewById(R.id.getlist);
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -163,10 +163,12 @@ public class WishlistActivity extends AppCompatActivity {
         homeBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent1 = new Intent(WishlistActivity.this, MainPageActivity.class);
+                Intent intent1 = new Intent(WishlistActivity.this, HomepageActivity.class);
                 startActivity(intent1);
             }
         });
+
+        makeGETrequest(4);
     }
 
     /**
@@ -220,7 +222,7 @@ public class WishlistActivity extends AppCompatActivity {
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
                 Request.Method.GET,
                 URL,
-                null, // Pass null as the request body since it's a GET request
+                null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
@@ -231,7 +233,7 @@ public class WishlistActivity extends AppCompatActivity {
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject item = response.getJSONObject(i);
                                 int Userid = item.getInt("userId");
-                                String itemName = item.getString("item"); // Adjust the key as per your JSON structure
+                                String itemName = item.getString("item");
 
                                 UserWishlist.add(itemName);
                                 items.add(item);

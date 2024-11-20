@@ -17,7 +17,7 @@ import org.java_websocket.handshake.ServerHandshake;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ToysChat extends AppCompatActivity implements WebSocketListener {
+public class Groupchat_clothes extends AppCompatActivity implements WebSocketListener {
 
     private Button sendBtn;
     private EditText msgEdt;
@@ -46,7 +46,7 @@ public class ToysChat extends AppCompatActivity implements WebSocketListener {
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(ToysChat.this, OptionsActivity.class);
+                Intent intent = new Intent(Groupchat_clothes.this, HomepageActivity.class);
                 startActivity(intent);
             }
         });
@@ -66,7 +66,7 @@ public class ToysChat extends AppCompatActivity implements WebSocketListener {
             }
         });
 
-        WebSocketManager3.getInstance().setWebSocketListener(ToysChat.this);
+        WebSocketManager3.getInstance().setWebSocketListener(Groupchat_clothes.this);
 
         sendBtn.setOnClickListener(v -> {
             try {

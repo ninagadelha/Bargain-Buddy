@@ -23,7 +23,7 @@ public class MessagingActivity extends AppCompatActivity {
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(MessagingActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(MessagingActivity.this, SigninActivity.class);
                 startActivity(intent);
             }
         });

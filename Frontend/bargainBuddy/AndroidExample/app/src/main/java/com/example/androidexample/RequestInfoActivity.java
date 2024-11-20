@@ -63,7 +63,7 @@ public class RequestInfoActivity extends AppCompatActivity {
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(RequestInfoActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(RequestInfoActivity.this, SigninActivity.class);
                 startActivity(intent);
             }
         });

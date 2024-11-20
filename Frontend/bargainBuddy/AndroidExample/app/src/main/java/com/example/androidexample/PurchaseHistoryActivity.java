@@ -3,7 +3,6 @@ package com.example.androidexample;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
@@ -56,7 +55,7 @@ public class PurchaseHistoryActivity extends AppCompatActivity {
         homeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(PurchaseHistoryActivity.this, OptionsActivity.class);
+                Intent intent = new Intent(PurchaseHistoryActivity.this, HomepageActivity.class);
                 startActivity(intent);
             }
         });
@@ -64,7 +63,7 @@ public class PurchaseHistoryActivity extends AppCompatActivity {
         signOut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(PurchaseHistoryActivity.this, MainPageActivity.class);
+                Intent intent = new Intent(PurchaseHistoryActivity.this, SigninActivity.class);
                 startActivity(intent);
             }
         });

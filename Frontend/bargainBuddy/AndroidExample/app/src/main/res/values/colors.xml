@@ -12,12 +12,13 @@
 
 <!--    Logo match-->
     <color name="R_Primary">#34D2FD</color>
-    <color name="R_PrimaryDark">#2196F3</color>
     <color name="R_PrimaryAccent">#25d366</color>
+    <color name="R_PrimaryDark">#2196F3</color>
     <color name="R_PrimaryVarient">#3F5061</color>
 
     <color name="navy">#202854</color>
     <color name="orange">#FF7600</color>
+    <color name="blue">#2196F3</color>
 
 
 <!--    3A4690-->

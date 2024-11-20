@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:padding="10dp"
+    android:background="@color/navy"
+    tools:context=".SigninActivity"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@drawable/bargainbuddy"
+        android:layout_marginLeft="310dp"
+        />
+
+    <TextView
+        android:id="@+id/welcome_txt"
+        android:layout_width="350dp"
+        android:layout_height="120dp"
+        android:text="WELCOME TO\nBARGAIN BUDDY"
+        android:textSize="45sp"
+        android:textColor="@color/blue"
+        android:textStyle="bold"
+        android:fontFamily="@font/btn_text"
+        android:layout_marginTop="50dp"
+        />
+
+    <FrameLayout
+        android:id="@+id/checkshop_BTN"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:background="@drawable/button_inv"
+        android:layout_below="@id/welcome_txt"
+        android:layout_marginTop="70dp">
+
+        <TextView
+            android:id="@+id/checkshop_txt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="UPDATE SHOP"
+            android:textColor="@color/blue"
+            android:textStyle="bold"
+            android:fontFamily="@font/btn_text"
+            android:textSize="40sp"
+            android:layout_marginTop="-10dp"/>
+
+        <TextView
+            android:id="@+id/checkshop_subtxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="CHANGE STOCK AND EDIT PRICES"
+            android:textColor="@color/navy"
+            android:fontFamily="@font/btn_text"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"/>
+
+    </FrameLayout>
+
+
+    <FrameLayout
+        android:id="@+id/homepage_BTN"
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:background="@drawable/button_inv"
+        android:layout_below="@id/welcome_txt"
+        android:layout_marginTop="560dp">
+
+        <TextView
+            android:id="@+id/homepage_txt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="RETURN TO LOGIN"
+            android:textColor="@color/blue"
+            android:textStyle="bold"
+            android:fontFamily="@font/btn_text"
+            android:textSize="45sp" />
+
+    </FrameLayout>
+
+
+
+</RelativeLayout>
