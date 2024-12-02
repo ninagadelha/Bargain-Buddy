@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 //safety
+//testing for pipeline
 
 public class SigninActivity extends AppCompatActivity {
 
@@ -36,7 +37,6 @@ public class SigninActivity extends AppCompatActivity {
 
     //private static final String URL_GET_LOGIN = "http://coms-3090-027.class.las.iastate.edu:8080/users/login/string";
     private static final String URL_GET_LOGIN = "https://5fee2f0b-d2a0-4115-83a7-70da98a9da45.mock.pstmn.io/users/login/json";
-
 
 
     @Override
